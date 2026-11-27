@@ -1,0 +1,39 @@
+# Windows metadata
+desktop.ini
+Thumbs.db
+
+# Local portfolio planning and evidence notes
+AVATAR_RIGGING_REQUIREMENTS.md
+MISSING_ASSETS.md
+PORTFOLIO_CONTENT_INVENTORY.md
+PROJECT_EVIDENCE.md
+
+# Redundant source archives and unused reference exports
+assets/*.zip
+assets/Hii Zi Wei old version.pdf
+assets/VeriCargo Slide.pdf
+assets/PORTFOLIO UI/
+assets/SKYLER_OS_Avatar_Pose_Pack_Formal/
+assets/SKYLER_OS_Formal_Expression_Action_Pack/
+assets/SKYLER_OS_Avatar_Pose_Pack/avatar/png/
+assets/SKYLER_OS_Avatar_Pose_Pack/avatar/pose-map.json
+assets/SKYLER_OS_Avatar_Pose_Pack/README.txt
+assets/SKYLER_OS_Casual_Expression_Action_Pack/avatar-casual-expansion/png/
+assets/SKYLER_OS_Casual_Expression_Action_Pack/avatar-casual-expansion/pose-map.json
+assets/SKYLER_OS_Casual_Expression_Action_Pack/avatar-casual-expansion/preview.png
+assets/SKYLER_OS_Casual_Expression_Action_Pack/avatar-casual-expansion/source-sheet.png
+assets/SKYLER_OS_Casual_Expression_Action_Pack/avatar-casual-expansion/README.txt
+
+# Original working artwork already represented by optimized portfolio covers
+assets/AQUASHIFT LOGO 2.png
+assets/AQUASHIFT LOGO.png
+assets/AQUASHIFT banner 2.png
+assets/LOGIWISE LOGO VERTICAL.png
+assets/LOGIWISE LOGO.png
+assets/Multi-Agent AI Routing with LoRA Fine-Tuning and OCR-Text Processing for University.png
+img/skyler-avatar-v1.png
+img/skyler-avatar-v2.png
+img/skyler-avatar-v3-casual.png
+
+# Local scratch
+tmp/

@@ -1,0 +1,37 @@
+{
+  "University Workflow Intelligence": {
+    "cover": "01-university-workflow-intelligence.png",
+    "sourceType": "existing",
+    "source": "assets/Multi-Agent AI Routing with LoRA Fine-Tuning and OCR-Text Processing for University.png",
+    "fit": "cover"
+  },
+  "VeriCargo": {
+    "cover": "02-vericargo.png",
+    "sourceType": "generated",
+    "source": "assets/VeriCargo Slide.pdf is the available source deck; a web-optimised raster card cover was generated",
+    "fit": "cover"
+  },
+  "LogiWise": {
+    "cover": "03-logiwise.png",
+    "sourceType": "existing",
+    "source": "assets/LOGIWISE LOGO.png",
+    "fit": "contain"
+  },
+  "AquaShift": {
+    "cover": "04-aquashift.png",
+    "sourceType": "existing",
+    "source": "assets/AQUASHIFT banner 2.png",
+    "fit": "cover"
+  },
+  "Regional LLM League": {"cover": "05-regional-llm-league.png", "sourceType": "generated", "fit": "cover"},
+  "Giftos E-commerce Platform": {"cover": "06-giftos-ecommerce.png", "sourceType": "generated", "fit": "cover"},
+  "Jabil Tariff Co-Pilot": {"cover": "07-jabil-tariff-copilot.png", "sourceType": "generated", "fit": "cover"},
+  "Chin Hin AI Hackathon": {"cover": "08-chin-hin-ai-hackathon.png", "sourceType": "generated", "fit": "cover"},
+  "SignifyAI": {"cover": "09-signifyai.png", "sourceType": "generated", "fit": "cover"},
+  "EduBridge Career OS": {"cover": "10-edubridge-career-os.png", "sourceType": "generated", "fit": "cover"},
+  "NYPD Crime Pattern Analysis": {"cover": "11-nypd-crime-analysis.png", "sourceType": "generated", "fit": "cover"},
+  "IT Salary Prediction": {"cover": "12-it-salary-prediction.png", "sourceType": "generated", "fit": "cover"},
+  "Promotion DBMS": {"cover": "13-promotion-dbms.png", "sourceType": "generated", "fit": "cover"},
+  "Automated Leave System": {"cover": "14-automated-leave-system.png", "sourceType": "generated", "fit": "cover"},
+  "AMD Hybrid AI Agent": {"cover": "15-amd-hybrid-ai-agent.png", "sourceType": "generated", "fit": "cover"}
+}
