@@ -1,0 +1,22 @@
+{
+  "slug": "university-workflow-intelligence",
+  "title": "University Workflow Intelligence (Multi-Agent AI Routing FYP)",
+  "published": true,
+  "cover": "assets/project-covers/01-university-workflow-intelligence.png",
+  "assets": [
+    {
+      "id": "university-workflow-intelligence-cover",
+      "path": "assets/project-covers/01-university-workflow-intelligence.png",
+      "type": "image",
+      "title": "University Workflow Intelligence (Multi-Agent AI Routing FYP) Cover",
+      "alt": "University Workflow Intelligence (Multi-Agent AI Routing FYP) project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "university-workflow-intelligence"
+      ]
+    }
+  ]
+}

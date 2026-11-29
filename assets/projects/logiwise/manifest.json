@@ -1,0 +1,22 @@
+{
+  "slug": "logiwise",
+  "title": "LogiWise",
+  "published": true,
+  "cover": "assets/project-covers/03-logiwise.png",
+  "assets": [
+    {
+      "id": "logiwise-cover",
+      "path": "assets/project-covers/03-logiwise.png",
+      "type": "image",
+      "title": "LogiWise Cover",
+      "alt": "LogiWise project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "logiwise"
+      ]
+    }
+  ]
+}

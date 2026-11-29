@@ -10,10 +10,20 @@
   const next = projects[(index + 1) % projects.length];
   const github = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .7Z"/></svg>';
   const repositoryButtons = project.repositories.map(repo => `<a class="detail-button repository-button" href="${repo.url}" target="_blank" rel="noopener" aria-label="${repo.label} for ${project.title} on GitHub, opens in a new tab">${github}<span>${repo.label}</span></a>`).join('');
+
+  // Render approved additional media from generated ASSETS_INDEX if present (never shows empty galleries)
+  const extraAssets = (window.ASSETS_INDEX?.projects?.[project.slug]?.assets || []).filter(a => a.approvedForPublic && !a.cover && a.type === 'image');
+  const galleryHTML = extraAssets.length ? `
+    <section class="detail-narrative">
+      <p class="detail-meta">PROJECT GALLERY</p>
+      <h2>Screenshots &amp; Architecture.</h2>
+      <div class="detail-gallery-grid">${extraAssets.map(a => `<figure><img src="../../${a.path}" alt="${a.alt || project.title}" loading="lazy">${a.caption ? `<figcaption>${a.caption}</figcaption>` : ''}</figure>`).join('')}</div>
+    </section>` : '';
+
   mount.innerHTML = `
     <a class="back-link" href="../../home.html#work">Back to selected work</a>
     <section class="detail-hero">
-      <div class="detail-copy"><p class="detail-meta">${project.meta}</p><h1>${project.title}</h1><p class="detail-lead">${project.description}</p><div class="detail-actions">${repositoryButtons}</div></div>
+      <div class="detail-copy"><p class="detail-meta">${project.meta}</p><h1>${project.title}</h1><p class="detail-lead">${project.overview || project.description}</p><div class="detail-actions">${repositoryButtons}</div></div>
       <button class="detail-cover" type="button" aria-label="Expand ${project.title} cover image"><img src="../../${project.cover}" alt="${project.alt}" style="view-transition-name:project-${project.slug}"><span>Open image</span></button>
     </section>
     <section class="detail-grid" aria-label="Project summary">
@@ -21,7 +31,16 @@
       <article><span>PROJECT EVIDENCE</span><strong>${project.outcome}</strong></article>
       <article><span>TECHNICAL FOCUS</span><div class="detail-tags">${project.tags.map(tag => `<em>${tag}</em>`).join('')}</div></article>
     </section>
-    <section class="detail-narrative"><p class="detail-meta">CASE STUDY / VERIFIED SCOPE</p><h2>From problem to working workflow.</h2><div><p>${project.description}</p><p>This page presents the public-safe project scope currently supported by Skyler's portfolio evidence. Repository access is shown only when a verified public source is available.</p></div></section>
+    <section class="detail-narrative">
+      <p class="detail-meta">PROJECT DESCRIPTION / CASE STUDY</p>
+      <h2>From problem to working workflow.</h2>
+      <div class="detail-case-blocks">
+        ${project.problem ? `<div><h3>Problem Statement</h3><p>${project.problem}</p></div>` : ''}
+        ${project.solution ? `<div><h3>Proposed Solution</h3><p>${project.solution}</p></div>` : ''}
+        ${project.contributions ? `<div><h3>My Role &amp; Contributions</h3><p>${project.contributions}</p></div>` : ''}
+      </div>
+    </section>
+    ${galleryHTML}
     <nav class="project-pagination" aria-label="Adjacent projects"><a href="../${previous.slug}/"><small>Previous project</small><strong>${previous.title}</strong></a><a href="../${next.slug}/"><small>Next project</small><strong>${next.title}</strong></a></nav>
     <dialog class="image-dialog"><button type="button" aria-label="Close expanded image">Close</button><img src="../../${project.cover}" alt="${project.alt}"></dialog>`;
   const dialog = mount.querySelector('.image-dialog');

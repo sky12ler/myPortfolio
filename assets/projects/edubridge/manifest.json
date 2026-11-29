@@ -1,0 +1,22 @@
+{
+  "slug": "edubridge-career-os",
+  "title": "EduBridge Career OS",
+  "published": true,
+  "cover": "assets/project-covers/10-edubridge-career-os.png",
+  "assets": [
+    {
+      "id": "edubridge-career-os-cover",
+      "path": "assets/project-covers/10-edubridge-career-os.png",
+      "type": "image",
+      "title": "EduBridge Career OS Cover",
+      "alt": "EduBridge Career OS project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "edubridge-career-os"
+      ]
+    }
+  ]
+}

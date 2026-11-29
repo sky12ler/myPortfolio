@@ -1,0 +1,22 @@
+{
+  "slug": "automated-leave-system",
+  "title": "Automated Leave System",
+  "published": true,
+  "cover": "assets/project-covers/14-automated-leave-system.png",
+  "assets": [
+    {
+      "id": "automated-leave-system-cover",
+      "path": "assets/project-covers/14-automated-leave-system.png",
+      "type": "image",
+      "title": "Automated Leave System Cover",
+      "alt": "Automated Leave System project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "automated-leave-system"
+      ]
+    }
+  ]
+}

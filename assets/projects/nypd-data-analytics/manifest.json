@@ -1,0 +1,22 @@
+{
+  "slug": "nypd-crime-pattern-analysis",
+  "title": "NYPD Crime Pattern Analysis",
+  "published": true,
+  "cover": "assets/project-covers/11-nypd-crime-analysis.png",
+  "assets": [
+    {
+      "id": "nypd-crime-pattern-analysis-cover",
+      "path": "assets/project-covers/11-nypd-crime-analysis.png",
+      "type": "image",
+      "title": "NYPD Crime Pattern Analysis Cover",
+      "alt": "NYPD Crime Pattern Analysis project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "nypd-crime-pattern-analysis"
+      ]
+    }
+  ]
+}

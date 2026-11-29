@@ -1,0 +1,22 @@
+{
+  "slug": "aquashift",
+  "title": "AquaShift",
+  "published": true,
+  "cover": "assets/project-covers/04-aquashift.png",
+  "assets": [
+    {
+      "id": "aquashift-cover",
+      "path": "assets/project-covers/04-aquashift.png",
+      "type": "image",
+      "title": "AquaShift Cover",
+      "alt": "AquaShift project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "aquashift"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "chin-hin-ai-hackathon",
+  "title": "Chin Hin AI Hackathon",
+  "published": true,
+  "cover": "assets/project-covers/08-chin-hin-ai-hackathon.png",
+  "assets": [
+    {
+      "id": "chin-hin-ai-hackathon-cover",
+      "path": "assets/project-covers/08-chin-hin-ai-hackathon.png",
+      "type": "image",
+      "title": "Chin Hin AI Hackathon Cover",
+      "alt": "Chin Hin AI Hackathon project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "chin-hin-ai-hackathon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "regional-llm-league",
+  "title": "Regional LLM League",
+  "published": true,
+  "cover": "assets/project-covers/05-regional-llm-league.png",
+  "assets": [
+    {
+      "id": "regional-llm-league-cover",
+      "path": "assets/project-covers/05-regional-llm-league.png",
+      "type": "image",
+      "title": "Regional LLM League Cover",
+      "alt": "Regional LLM League project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "regional-llm-league"
+      ]
+    }
+  ]
+}

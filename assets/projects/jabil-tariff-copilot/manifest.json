@@ -1,0 +1,22 @@
+{
+  "slug": "jabil-tariff-copilot",
+  "title": "Jabil Tariff Co-Pilot",
+  "published": true,
+  "cover": "assets/project-covers/07-jabil-tariff-copilot.png",
+  "assets": [
+    {
+      "id": "jabil-tariff-copilot-cover",
+      "path": "assets/project-covers/07-jabil-tariff-copilot.png",
+      "type": "image",
+      "title": "Jabil Tariff Co-Pilot Cover",
+      "alt": "Jabil Tariff Co-Pilot project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "jabil-tariff-copilot"
+      ]
+    }
+  ]
+}

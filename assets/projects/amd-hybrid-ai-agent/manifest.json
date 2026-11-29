@@ -1,0 +1,22 @@
+{
+  "slug": "amd-hybrid-ai-agent",
+  "title": "AMD Hybrid AI Agent",
+  "published": true,
+  "cover": "assets/project-covers/15-amd-hybrid-ai-agent.png",
+  "assets": [
+    {
+      "id": "amd-hybrid-ai-agent-cover",
+      "path": "assets/project-covers/15-amd-hybrid-ai-agent.png",
+      "type": "image",
+      "title": "AMD Hybrid AI Agent Cover",
+      "alt": "AMD Hybrid AI Agent project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "amd-hybrid-ai-agent"
+      ]
+    }
+  ]
+}

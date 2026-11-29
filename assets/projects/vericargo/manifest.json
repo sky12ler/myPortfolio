@@ -1,0 +1,22 @@
+{
+  "slug": "vericargo",
+  "title": "VeriCargo",
+  "published": true,
+  "cover": "assets/project-covers/02-vericargo.png",
+  "assets": [
+    {
+      "id": "vericargo-cover",
+      "path": "assets/project-covers/02-vericargo.png",
+      "type": "image",
+      "title": "VeriCargo Cover",
+      "alt": "VeriCargo project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "vericargo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "giftos-ecommerce-platform",
+  "title": "Giftos E-commerce Platform",
+  "published": true,
+  "cover": "assets/project-covers/06-giftos-ecommerce.png",
+  "assets": [
+    {
+      "id": "giftos-ecommerce-platform-cover",
+      "path": "assets/project-covers/06-giftos-ecommerce.png",
+      "type": "image",
+      "title": "Giftos E-commerce Platform Cover",
+      "alt": "Giftos E-commerce Platform project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "giftos-ecommerce-platform"
+      ]
+    }
+  ]
+}

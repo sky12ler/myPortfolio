@@ -1,0 +1,10 @@
+{
+  "name": "skyler-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Skyler Hii Zi Wei portfolio asset synchronisation and validation scripts",
+  "scripts": {
+    "assets:sync": "node tools/assets-sync.js",
+    "assets:validate": "node tools/assets-validate.js"
+  }
+}

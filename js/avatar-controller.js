@@ -237,11 +237,27 @@
 
   if (!home.destroyed) {
     home.visible = true;
-    home.playWelcome();
+    if (document.documentElement.classList.contains('intro-pending')) {
+      addEventListener('intro:reveal', () => home.playWelcome(), { once: true });
+    } else {
+      home.playWelcome();
+    }
   }
+
+  let inkPaused = false;
+  addEventListener('ink:prepare', () => {
+    inkPaused = true;
+    cancelAnimationFrame(frame);
+  });
+  const resumeAfterInk = () => {
+    inkPaused = false;
+    if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(animate);
+  };
+  addEventListener('ink:complete', resumeAfterInk);
+  addEventListener('ink:cancel', resumeAfterInk);
 
   document.addEventListener('visibilitychange', () => {
     cancelAnimationFrame(frame);
-    if (!document.hidden && !reducedMotion) frame = requestAnimationFrame(animate);
+    if (!document.hidden && !reducedMotion && !inkPaused) frame = requestAnimationFrame(animate);
   });
 })();

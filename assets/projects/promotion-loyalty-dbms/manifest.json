@@ -1,0 +1,22 @@
+{
+  "slug": "promotion-dbms",
+  "title": "Promotion DBMS",
+  "published": true,
+  "cover": "assets/project-covers/13-promotion-dbms.png",
+  "assets": [
+    {
+      "id": "promotion-dbms-cover",
+      "path": "assets/project-covers/13-promotion-dbms.png",
+      "type": "image",
+      "title": "Promotion DBMS Cover",
+      "alt": "Promotion DBMS project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "promotion-dbms"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "it-salary-prediction",
+  "title": "IT Salary Prediction",
+  "published": true,
+  "cover": "assets/project-covers/12-it-salary-prediction.png",
+  "assets": [
+    {
+      "id": "it-salary-prediction-cover",
+      "path": "assets/project-covers/12-it-salary-prediction.png",
+      "type": "image",
+      "title": "IT Salary Prediction Cover",
+      "alt": "IT Salary Prediction project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "it-salary-prediction"
+      ]
+    }
+  ]
+}

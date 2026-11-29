@@ -7,6 +7,13 @@ AVATAR_RIGGING_REQUIREMENTS.md
 MISSING_ASSETS.md
 PORTFOLIO_CONTENT_INVENTORY.md
 PROJECT_EVIDENCE.md
+ASSET-COLLECTION-CHECKLIST.md
+ASSET-INVENTORY.md
+ASSET-MIGRATION-MAP.md
+CONTENT-VERIFICATION.md
+LEADERSHIP-EVENT-INVENTORY.md
+PROJECT-CONTENT-INVENTORY.md
+WORLD-ASSET-CHECKLIST.md
 
 # Redundant source archives and unused reference exports
 assets/*.zip
@@ -37,3 +44,6 @@ img/skyler-avatar-v3-casual.png
 
 # Local scratch
 tmp/
+
+# Transcript copies pending verified redaction
+assets/documents/academic-transcript/*.pdf

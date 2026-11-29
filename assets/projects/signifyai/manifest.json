@@ -1,0 +1,22 @@
+{
+  "slug": "signifyai",
+  "title": "SignifyAI",
+  "published": true,
+  "cover": "assets/project-covers/09-signifyai.png",
+  "assets": [
+    {
+      "id": "signifyai-cover",
+      "path": "assets/project-covers/09-signifyai.png",
+      "type": "image",
+      "title": "SignifyAI Cover",
+      "alt": "SignifyAI project cover",
+      "order": 1,
+      "cover": true,
+      "approvedForPublic": true,
+      "downloadable": false,
+      "relatedEntries": [
+        "signifyai"
+      ]
+    }
+  ]
+}
