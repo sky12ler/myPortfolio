@@ -1,10 +1,15 @@
 /*
- * SKYLER Achievements — Open-Layout Curved Milestone Trail + Walking Cat ("BYTE")
+ * SKYLER Achievements — Open-Layout Curved Milestone Trail + Walking Cat ("Oreny" & "Bluey")
  * -----------------------------------------------------------------------------
  * Replaces the rigid boxed .competition-panel list with an open-layout S-curved
- * SVG milestone trail directly on the section background. Clicking any milestone
- * walks BYTE along the SVG path (getTotalLength / getPointAtLength), highlights
- * the active golden path, and expands the competition's verified details inline.
+ * SVG milestone trail directly on the section background.
+ *  - Clicking any milestone (1st, 2nd, 3rd ... 8th) expands its verified details,
+ *    synchronously compensates scroll position for any collapsed panel above it,
+ *    frames the active milestone + cat inside the viewport safe focus band, and
+ *    walks Oreny (Dark) or Bluey (Light) along the SVG curve to stop right beside
+ *    the active node in the trophy pose.
+ *  - Scrolling manually through the timeline also updates the active focus point
+ *    and walks Oreny/Bluey along the trail to stay coordinated with the viewport.
  */
 (() => {
   const SKY = window.SKY || (window.SKY = {});
@@ -170,11 +175,12 @@
   const walker = document.createElement('div');
   walker.className = 'at-walker lj-walker';
   walker.setAttribute('aria-hidden', 'true');
-  const setWalkerPose = pose => {
+  const setWalkerPose = (pose, frameIdx = 1) => {
     walker.dataset.pose = pose;
-    if (SKY.mascot?.catSVG) walker.innerHTML = SKY.mascot.catSVG(pose);
+    walker.dataset.frame = String(frameIdx);
+    if (SKY.mascot?.catSVG) walker.innerHTML = SKY.mascot.catSVG(pose, undefined, frameIdx);
   };
-  setWalkerPose('celebrating');
+  setWalkerPose('trophy');
 
   const list = document.createElement('ol');
   list.className = 'at-milestones';
@@ -213,11 +219,16 @@
   timeline.replaceWith(trail);
 
   let activeIdx = 0;
+  let walkerIdx = 0;
   let pathLen = 0;
   let nodeLengths = [];
   let walkerLen = 0;
+  let walkerSide = 1; // +1 = right of node (for left-column cards), -1 = left of node (for right-column cards)
   let walkRaf = 0;
   let walkGen = 0;
+  let userSelectLockUntil = 0;
+
+  const getOpenSideForIndex = (idx) => (items[idx]?.li.classList.contains('is-left') ? 1 : -1);
 
   function renderDetail(item) {
     const { m, detail } = item;
@@ -245,9 +256,15 @@
         ${mediaHTML}
       </div>
     `;
+
+    // Recompute SVG curve if an image inside the newly expanded detail changes height on load
+    const img = detail.querySelector('img');
+    if (img && !img.complete) {
+      img.addEventListener('load', () => rebuildPath(walkRaf !== 0), { once: true });
+    }
   }
 
-  function rebuildPath() {
+  function rebuildPath(keepWalker = false) {
     const r = trail.getBoundingClientRect();
     if (!r.width || !r.height) return;
     svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
@@ -261,7 +278,7 @@
     for (let i = 1; i < pts.length; i++) {
       const p0 = pts[i - 1], p1 = pts[i];
       const midY = (p0.y + p1.y) * 0.5;
-      const sway = isMobile() ? 12 : 28;
+      const sway = isMobile() ? 10 : 28;
       d += ` C ${(p0.x + (i % 2 ? sway : -sway)).toFixed(1)} ${midY.toFixed(1)}, ${(p1.x - (i % 2 ? sway : -sway)).toFixed(1)} ${midY.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
     }
     pathBase.setAttribute('d', d);
@@ -270,8 +287,8 @@
 
     nodeLengths = pts.map(pt => {
       let bestL = 0, bestD = Infinity;
-      for (let s = 0; s <= 140; s++) {
-        const l = (s / 140) * pathLen;
+      for (let s = 0; s <= 160; s++) {
+        const l = (s / 160) * pathLen;
         const p = pathBase.getPointAtLength(l);
         const dist = Math.hypot(p.x - pt.x, p.y - pt.y);
         if (dist < bestD) { bestD = dist; bestL = l; }
@@ -279,10 +296,11 @@
       return bestL;
     });
 
-    updateActivePath(nodeLengths[activeIdx] || 0);
-    if (!walkRaf) {
-      walkerLen = nodeLengths[activeIdx] || 0;
-      positionWalker(walkerLen, 0);
+    if (!keepWalker && !walkRaf) {
+      walkerLen = nodeLengths[walkerIdx] ?? nodeLengths[activeIdx] ?? 0;
+      walkerSide = getOpenSideForIndex(walkerIdx);
+      updateActivePath(walkerLen);
+      positionWalker(walkerLen, 0, walkerSide);
     }
   }
 
@@ -291,67 +309,130 @@
     pathActive.style.strokeDashoffset = `${Math.max(0, pathLen - len)}`;
   }
 
-  function positionWalker(len, dirX = 0) {
+  function positionWalker(len, dirX = 0, side = walkerSide) {
     if (!pathLen) return;
-    const p = pathBase.getPointAtLength(Math.max(0, Math.min(pathLen, len)));
-    const item = items[activeIdx];
-    const isLeftCard = item?.li.classList.contains('is-left');
-    // Place cat on the open opposite side of the node on desktop, or cleanly above the node on mobile
-    const offsetX = isMobile() ? 0 : (isLeftCard ? 66 : -66);
-    const offsetY = isMobile() ? -50 : -18;
-    walker.style.transform = `translate3d(${(p.x + offsetX).toFixed(1)}px, ${(p.y + offsetY).toFixed(1)}px, 0) scaleX(${dirX < -0.4 ? -1 : 1})`;
+    const clampedLen = Math.max(0, Math.min(pathLen, len));
+    const p = pathBase.getPointAtLength(clampedLen);
+    const mob = isMobile();
+    // On desktop, place cat on the open opposite side of the active card, vertically centered with the star node.
+    // On mobile, place cat just above and right of the star node (+18px X, -36px Y) so it is 100% inside the viewport and never clipped.
+    const offsetX = mob ? 4 : side * 68;
+    const offsetY = mob ? -38 : 0;
+    const flipX = dirX < -0.4 ? -1 : 1;
+    walker.style.transform = `translate3d(${(p.x + offsetX).toFixed(1)}px, ${(p.y + offsetY).toFixed(1)}px, 0) scaleX(${flipX})`;
   }
 
   function walkTo(targetIdx) {
+    walkerIdx = targetIdx;
     const targetLen = nodeLengths[targetIdx] ?? 0;
+    const targetSide = getOpenSideForIndex(targetIdx);
+
     if (SKY.flags?.reduced || !pathLen) {
       walkerLen = targetLen;
+      walkerSide = targetSide;
       updateActivePath(targetLen);
-      positionWalker(targetLen, 0);
-      setWalkerPose('celebrating');
+      positionWalker(targetLen, 0, targetSide);
+      setWalkerPose('trophy', 1);
       return;
     }
 
     const myGen = ++walkGen;
     cancelAnimationFrame(walkRaf);
     const startLen = walkerLen;
+    const startSide = walkerSide;
     const delta = targetLen - startLen;
+
     if (Math.abs(delta) < 4) {
       walkerLen = targetLen;
+      walkerSide = targetSide;
       updateActivePath(targetLen);
-      positionWalker(targetLen, 0);
-      setWalkerPose('celebrating');
+      positionWalker(targetLen, 0, targetSide);
+      setWalkerPose('trophy', 1);
       return;
     }
 
-    setWalkerPose('walking');
+    setWalkerPose('walking', 1);
     walker.classList.add('is-walking');
-    const dur = Math.round(420 + (Math.abs(delta) / Math.max(1, pathLen)) * 750);
+    const dur = Math.round(420 + (Math.abs(delta) / Math.max(1, pathLen)) * 740);
     const t0 = performance.now();
+    let lastFrame = 1;
 
     function step(now) {
       if (walkGen !== myGen) return;
       const t = Math.min(1, (now - t0) / dur);
       const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       walkerLen = startLen + delta * ease;
-      const pCurr = pathBase.getPointAtLength(walkerLen);
+      walkerSide = startSide + (targetSide - startSide) * ease;
+
+      const frameIdx = (Math.floor((now - t0) / 68) % 8) + 1;
+      if (frameIdx !== lastFrame) {
+        lastFrame = frameIdx;
+        const img = walker.querySelector('.sky-mascot-img');
+        if (img && SKY.mascot?.getWalkFrameUrl) {
+          img.src = SKY.mascot.getWalkFrameUrl(frameIdx);
+          walker.dataset.frame = String(frameIdx);
+        }
+      }
+
+      const pCurr = pathBase.getPointAtLength(Math.max(0, Math.min(pathLen, walkerLen)));
       const pNext = pathBase.getPointAtLength(Math.min(pathLen, Math.max(0, walkerLen + (delta > 0 ? 4 : -4))));
       updateActivePath(walkerLen);
-      positionWalker(walkerLen, pNext.x - pCurr.x);
-      if (t < 1) walkRaf = requestAnimationFrame(step);
-      else {
+      positionWalker(walkerLen, pNext.x - pCurr.x, walkerSide);
+
+      if (t < 1) {
+        walkRaf = requestAnimationFrame(step);
+      } else {
         walkRaf = 0;
+        walkerLen = targetLen;
+        walkerSide = targetSide;
         walker.classList.remove('is-walking');
-        setWalkerPose('celebrating');
-        positionWalker(targetLen, 0);
+        setWalkerPose('trophy', 1);
+        positionWalker(targetLen, 0, targetSide);
       }
     }
     walkRaf = requestAnimationFrame(step);
   }
 
-  function selectMilestone(idx, shouldWalk = true) {
-    const toggleSame = idx === activeIdx && shouldWalk && !items[idx].detail.hidden;
+  // Ensure the active milestone node & cat companion stay clearly visible in the viewport
+  // without requiring the user to scroll upward when an earlier detail panel collapses.
+  function keepNodeAndCatInView(idx, prevNodeTop) {
+    const node = items[idx]?.node;
+    if (!node) return;
+    const vh = window.innerHeight || 800;
+    const mob = isMobile();
+
+    // 1. Synchronously compensate any upward layout shift caused by collapsing a previous item above idx
+    if (typeof prevNodeTop === 'number') {
+      const afterTop = node.getBoundingClientRect().top;
+      const layoutShift = afterTop - prevNodeTop;
+      if (Math.abs(layoutShift) > 2) {
+        window.scrollBy(0, layoutShift);
+      }
+    }
+
+    // 2. Check if the active node + cat sit outside the comfortable visible focus zone
+    const rectAfterAnchor = node.getBoundingClientRect();
+    const minSafeTop = mob ? 126 : 148; // clear sticky header + cat head
+    const maxSafeTop = mob ? vh * 0.56 : vh * 0.58;
+    const idealTop = mob ? Math.max(140, Math.min(196, vh * 0.25)) : Math.max(168, Math.min(240, vh * 0.28));
+
+    if (rectAfterAnchor.top < minSafeTop || rectAfterAnchor.top > maxSafeTop) {
+      const adjustY = rectAfterAnchor.top - idealTop;
+      window.scrollBy(0, adjustY);
+    }
+  }
+
+  function selectMilestone(idx, shouldWalk = true, opts = {}) {
+    if (idx < 0 || idx >= items.length) return;
+    const fromUser = opts.fromUser !== false && shouldWalk;
+    if (fromUser) {
+      userSelectLockUntil = performance.now() + 950;
+    }
+
+    const prevNodeTop = fromUser ? items[idx].node.getBoundingClientRect().top : null;
+    const toggleSame = idx === activeIdx && shouldWalk && !items[idx].detail.hidden && opts.allowCollapse;
     activeIdx = idx;
+
     items.forEach((it, i) => {
       const sel = i === idx && !toggleSame;
       it.li.classList.toggle('is-active', sel);
@@ -364,25 +445,75 @@
         it.detail.hidden = true;
       }
     });
-    requestAnimationFrame(() => {
-      rebuildPath();
-      if (shouldWalk) walkTo(idx);
-    });
+
+    if (fromUser) {
+      keepNodeAndCatInView(idx, prevNodeTop);
+    }
+
+    rebuildPath(shouldWalk);
+    if (shouldWalk) {
+      walkTo(idx);
+    }
   }
 
   items.forEach((it, idx) => {
-    it.node.addEventListener('click', () => selectMilestone(idx, true));
-    it.trigger.addEventListener('click', () => selectMilestone(idx, true));
+    it.node.addEventListener('click', () => selectMilestone(idx, true, { fromUser: true, allowCollapse: false }));
+    it.trigger.addEventListener('click', () => selectMilestone(idx, true, { fromUser: true, allowCollapse: true }));
   });
+
+  // Scroll-driven active milestone follower: when the user scrolls down or up through the
+  // timeline manually, keep the cat walking to the milestone currently in the viewport focus zone.
+  let scrollFocusRaf = 0;
+  function updateScrollFocus() {
+    scrollFocusRaf = 0;
+    if (performance.now() < userSelectLockUntil) return;
+    const vh = window.innerHeight || 800;
+    const trailRect = trail.getBoundingClientRect();
+    if (trailRect.bottom < 160 || trailRect.top > vh - 120) return;
+
+    const focusY = vh * (isMobile() ? 0.34 : 0.36);
+    let bestIdx = -1;
+    let bestDist = Infinity;
+
+    items.forEach((it, idx) => {
+      const nr = it.node.getBoundingClientRect();
+      // Only consider nodes that are visibly within the active reading window
+      if (nr.top < 78 || nr.top > vh * 0.76) return;
+      const dist = Math.abs(nr.top - focusY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== -1 && bestIdx !== walkerIdx) {
+      items.forEach((it, i) => {
+        it.li.classList.toggle('is-scroll-focus', i === bestIdx);
+      });
+      walkTo(bestIdx);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollFocusRaf) scrollFocusRaf = requestAnimationFrame(updateScrollFocus);
+  }, { passive: true });
 
   if (window.ResizeObserver) {
     let t = 0;
-    const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(rebuildPath, 80); });
+    const ro = new ResizeObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(() => rebuildPath(walkRaf !== 0), 60);
+    });
     ro.observe(trail);
   }
-  if (document.fonts?.ready) document.fonts.ready.then(rebuildPath);
+  if (document.fonts?.ready) document.fonts.ready.then(() => rebuildPath(walkRaf !== 0));
 
-  SKY.on?.('theme:change', () => setWalkerPose(walker.dataset.pose || 'celebrating'));
-  selectMilestone(0, false);
-  SKY.achievementTrail = { select: selectMilestone, rebuildPath, getActiveIndex: () => activeIdx };
+  SKY.on?.('theme:change', () => setWalkerPose(walker.dataset.pose || 'trophy', Number(walker.dataset.frame || 1)));
+  selectMilestone(0, false, { fromUser: false });
+  SKY.achievementTrail = {
+    select: (idx, shouldWalk = true) => selectMilestone(idx, shouldWalk, { fromUser: true, allowCollapse: false }),
+    rebuildPath,
+    getActiveIndex: () => activeIdx,
+    getWalkerIndex: () => walkerIdx
+  };
 })();

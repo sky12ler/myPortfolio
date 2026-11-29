@@ -1,7 +1,68 @@
 {
-  "name": "BYTE",
-  "breed": "Orange British Shorthair",
-  "renderer": "inline-svg",
-  "approvedForPublic": true,
-  "assets": []
+  "mascots": {
+    "dark": {
+      "id": "oreny",
+      "name": "Oreny",
+      "breed": "Golden-Orange British Shorthair",
+      "theme": "dark",
+      "baseDir": "assets/branding/mascot/oreny",
+      "reference": "assets/branding/mascot/oreny/reference/character-sheet.webp",
+      "poses": {
+        "cloud-sitting": "assets/branding/mascot/oreny/poses/cloud-sitting.webp",
+        "coffee": "assets/branding/mascot/oreny/poses/cafe-drinking-coffee.webp",
+        "sleeping": "assets/branding/mascot/oreny/poses/bed-sleeping.webp",
+        "stretching": "assets/branding/mascot/oreny/poses/stretching.webp",
+        "working": "assets/branding/mascot/oreny/poses/laptop-working.webp",
+        "airplane": "assets/branding/mascot/oreny/poses/airplane-pilot.webp",
+        "engineer": "assets/branding/mascot/oreny/poses/engineer.webp",
+        "curious": "assets/branding/mascot/oreny/poses/gallery-looking-up.webp",
+        "trophy": "assets/branding/mascot/oreny/poses/trophy.webp",
+        "graduation": "assets/branding/mascot/oreny/poses/graduation.webp",
+        "waving": "assets/branding/mascot/oreny/poses/waving.webp"
+      },
+      "walkingSprites": [
+        "assets/branding/mascot/oreny/sprites/walking-01.webp",
+        "assets/branding/mascot/oreny/sprites/walking-02.webp",
+        "assets/branding/mascot/oreny/sprites/walking-03.webp",
+        "assets/branding/mascot/oreny/sprites/walking-04.webp",
+        "assets/branding/mascot/oreny/sprites/walking-05.webp",
+        "assets/branding/mascot/oreny/sprites/walking-06.webp",
+        "assets/branding/mascot/oreny/sprites/walking-07.webp",
+        "assets/branding/mascot/oreny/sprites/walking-08.webp"
+      ],
+      "walkingSheet": "assets/branding/mascot/oreny/sprites/walking-sheet.webp"
+    },
+    "light": {
+      "id": "bluey",
+      "name": "Bluey",
+      "breed": "Blue-Grey British Shorthair",
+      "theme": "light",
+      "baseDir": "assets/branding/mascot/bluey",
+      "reference": "assets/branding/mascot/bluey/reference/character-sheet.webp",
+      "poses": {
+        "cloud-sitting": "assets/branding/mascot/bluey/poses/cloud-sitting.webp",
+        "coffee": "assets/branding/mascot/bluey/poses/cafe-drinking-coffee.webp",
+        "sleeping": "assets/branding/mascot/bluey/poses/bed-sleeping.webp",
+        "stretching": "assets/branding/mascot/bluey/poses/stretching.webp",
+        "working": "assets/branding/mascot/bluey/poses/laptop-working.webp",
+        "airplane": "assets/branding/mascot/bluey/poses/airplane-pilot.webp",
+        "engineer": "assets/branding/mascot/bluey/poses/engineer.webp",
+        "curious": "assets/branding/mascot/bluey/poses/gallery-looking-up.webp",
+        "trophy": "assets/branding/mascot/bluey/poses/trophy.webp",
+        "graduation": "assets/branding/mascot/bluey/poses/graduation.webp",
+        "waving": "assets/branding/mascot/bluey/poses/waving.webp"
+      },
+      "walkingSprites": [
+        "assets/branding/mascot/bluey/sprites/walking-01.webp",
+        "assets/branding/mascot/bluey/sprites/walking-02.webp",
+        "assets/branding/mascot/bluey/sprites/walking-03.webp",
+        "assets/branding/mascot/bluey/sprites/walking-04.webp",
+        "assets/branding/mascot/bluey/sprites/walking-05.webp",
+        "assets/branding/mascot/bluey/sprites/walking-06.webp",
+        "assets/branding/mascot/bluey/sprites/walking-07.webp",
+        "assets/branding/mascot/bluey/sprites/walking-08.webp"
+      ],
+      "walkingSheet": "assets/branding/mascot/bluey/sprites/walking-sheet.webp"
+    }
+  }
 }

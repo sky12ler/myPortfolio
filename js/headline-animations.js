@@ -241,17 +241,31 @@
     if (window.innerWidth < 360) { runCharacterReveal(entry, gen); return; }
     const dur = durMs(entry.cfg, 1.15);
     const stagger = Math.round((entry.cfg.stagger ?? 0.035) * 1000);
-    const text = entry.origText;
+
+    // Extract words while preserving accent <span> membership and ensuring word separation
+    const wordTokens = [];
+    const tmp = document.createElement('div');
+    tmp.innerHTML = entry.origHTML;
+    [...tmp.childNodes].forEach(node => {
+      const isAccent = node.nodeType === 1 && node.tagName === 'SPAN';
+      const txt = (node.textContent || '').trim();
+      if (!txt) return;
+      txt.split(/\s+/).forEach(w => {
+        if (w) wordTokens.push({ word: w, isAccent });
+      });
+    });
+
+    const fullText = wordTokens.map(t => t.word).join(' ');
     const sr = document.createElement('span');
     sr.className = 'hl-sr-only';
-    sr.textContent = text;
+    sr.textContent = fullText;
 
     const wrap = document.createDocumentFragment();
     wrap.append(sr);
     const cells = [];
-    text.split(' ').forEach((word, wi, arr) => {
+    wordTokens.forEach(({ word, isAccent }, wi, arr) => {
       const wSpan = document.createElement('span');
-      wSpan.className = 'hl-flap-word';
+      wSpan.className = isAccent ? 'hl-flap-word is-accent' : 'hl-flap-word';
       wSpan.setAttribute('aria-hidden', 'true');
       [...word].forEach(ch => {
         const cell = document.createElement('span');

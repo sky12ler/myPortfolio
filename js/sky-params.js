@@ -79,7 +79,8 @@ window.SKYLER_PARAMS = {
   },
   mascot: {
     enabled: true,
-    name: 'BYTE',
+    darkName: 'Oreny',
+    lightName: 'Bluey',
     magneticButtons: true
   },
   dock: { breakpoint: 950 }

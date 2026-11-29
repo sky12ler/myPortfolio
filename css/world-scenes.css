@@ -1,225 +1,1273 @@
 /*
- * SKYLER Immersive Dual-Theme Storytelling World ("A Journey of Curiosity")
+ * SKYLER Immersive Dual-Theme Full-Bleed Storytelling World ("A Journey of Curiosity")
  * -----------------------------------------------------------------------------
- *  - Dark Mode: "Midnight Journey" (stars, constellations, warm café, night study)
- *  - Light Mode: "Daydream Journey" (pastel sky, cream clouds, morning café, sunset)
- *  Subtle 3-7% SVG patterns & smooth cross-section atmospheric transitions.
+ *  FUNDAMENTAL PRINCIPLE:
+ *    The environment is the background. The card is an object inside the environment.
+ *    The cat is a character living inside the environment.
+ *
+ *  TYPOGRAPHY & READABILITY ARCHITECTURE:
+ *    - Independent Dark Mode & Light Mode semantic typography tokens
+ *    - Scene-specific accent & technical color overrides for all 9 environments
+ *    - Local directional gradient scrims & refined editorial surfaces (24-32px desktop,
+ *      20-24px tablet, 16-20px mobile padding; line-height: 1.65)
+ *    - High-contrast protection for all headline animations, small labels, CGPA stats,
+ *      buttons, navigation, and project detail pages.
  */
 
-:root {
+/* ---------------- 1. Global Independent Dark & Light Typography Tokens ---------------- */
+:root,
+html[data-theme="dark"] {
   --world-sky-dark: #101827;
-  --world-surface-dark: #1b283f;
+  --world-surface-dark: #18253a;
+  --world-gold: #e8af62;
+  --world-glow: #f7da91;
   --world-sky-light: #c8dff2;
   --world-surface-light: #f7f1e5;
+  --world-blue: #8ba7c2;
+  --world-coffee: #ddbb89;
+
+  /* Semantic Dark Mode Typography Tokens */
+  --text-primary: #fff8ed;
+  --text-secondary: #e2e8f0;
+  --text-muted: #c0cfdf;
+  --text-accent: #ffd166;
+  --text-technical: #9ad4ff;
+  --text-on-accent: #141f30;
+
+  /* Default Scene Tokens (Dark) */
+  --scene-text-primary: var(--text-primary);
+  --scene-text-secondary: var(--text-secondary);
+  --scene-text-muted: var(--text-muted);
+  --scene-accent: var(--text-accent);
+  --scene-technical: var(--text-technical);
+
+  /* Local Scrim & Editorial Card Surfaces (Dark) */
+  --local-surface-bg: rgba(11, 19, 32, 0.84);
+  --local-surface-bg-soft: rgba(11, 19, 32, 0.72);
+  --local-surface-border: rgba(255, 248, 237, 0.15);
+  --local-surface-shadow: 0 18px 42px rgba(4, 8, 16, 0.42);
+  --local-pill-bg: rgba(11, 19, 32, 0.86);
+}
+
+html[data-theme="light"] {
+  /* Semantic Light Mode Typography Tokens — deep navy, charcoal, espresso & bronze (never pale yellow on cream!) */
+  --text-primary: #152638;
+  --text-secondary: #2c3e50;
+  --text-muted: #465769;
+  --text-accent: #7a4506;
+  --text-technical: #0e5878;
+  --text-on-accent: #152638;
+
+  /* Override global accent tokens in Light Mode for guaranteed WCAG AA contrast */
+  --accent-ink: #7a4506;
+  --cyan-ink: #0e5878;
+
+  /* Default Scene Tokens (Light) */
+  --scene-text-primary: var(--text-primary);
+  --scene-text-secondary: var(--text-secondary);
+  --scene-text-muted: var(--text-muted);
+  --scene-accent: var(--text-accent);
+  --scene-technical: var(--text-technical);
+
+  /* Local Scrim & Editorial Card Surfaces (Light) */
+  --local-surface-bg: rgba(253, 249, 241, 0.90);
+  --local-surface-bg-soft: rgba(253, 249, 241, 0.82);
+  --local-surface-border: rgba(23, 43, 61, 0.16);
+  --local-surface-shadow: 0 16px 36px rgba(36, 48, 64, 0.12);
+  --local-pill-bg: rgba(253, 249, 241, 0.92);
+}
+
+/* ---------------- 2. Scene-Specific Typography Palette Overrides ---------------- */
+/* Scene 00: Home — The Sky */
+#top {
+  --scene-text-primary: #fff8ed;
+  --scene-text-secondary: #e6eef8;
+  --scene-text-muted: #c5d4e6;
+  --scene-accent: #ffd460;
+  --scene-technical: #9fd8ff;
+}
+html[data-theme="light"] #top {
+  --scene-text-primary: #13263a;
+  --scene-text-secondary: #293c52;
+  --scene-text-muted: #44586e;
+  --scene-accent: #6e3d06;
+  --scene-technical: #0d5676;
+}
+
+/* Scene 01: Profile — Cozy Cat Café (Cream & golden amber in Dark; Espresso brown & charcoal in Light) */
+#about {
+  --scene-text-primary: #fff9f0;
+  --scene-text-secondary: #ede4d8;
+  --scene-text-muted: #d5c7b6;
+  --scene-accent: #ffcf6e;
+  --scene-technical: #f4be72;
+}
+html[data-theme="light"] #about {
+  --scene-text-primary: #1e1814;
+  --scene-text-secondary: #362c25;
+  --scene-text-muted: #52443a;
+  --scene-accent: #703904;
+  --scene-technical: #5a3612;
+}
+
+/* Scene 02: Technology — Cozy Study Room (Warm white & soft cyan in Dark; Deep slate & muted blue in Light) */
+#stack {
+  --scene-text-primary: #f7faff;
+  --scene-text-secondary: #e1eaf5;
+  --scene-text-muted: #c0cfe0;
+  --scene-accent: #82d6ff;
+  --scene-technical: #ffd166;
+}
+html[data-theme="light"] #stack {
+  --scene-text-primary: #152738;
+  --scene-text-secondary: #2b3e52;
+  --scene-text-muted: #46596d;
+  --scene-accent: #0d5575;
+  --scene-technical: #6d4108;
+}
+
+/* Scene 03: Projects — Cloud Explorer (Cloud white & golden yellow in Dark; Deep navy & aviation blue in Light) */
+#work {
+  --scene-text-primary: #f8fbff;
+  --scene-text-secondary: #e3ecf7;
+  --scene-text-muted: #c2d1e3;
+  --scene-accent: #ffd564;
+  --scene-technical: #96d6ff;
+}
+html[data-theme="light"] #work {
+  --scene-text-primary: #12263a;
+  --scene-text-secondary: #283c52;
+  --scene-text-muted: #43576d;
+  --scene-accent: #0c5375;
+  --scene-technical: #6e4107;
+}
+
+/* Scene 04: Experience — Engineering Lab (Ivory & technical cyan in Dark; Charcoal & deep engineering blue in Light) */
+#experience {
+  --scene-text-primary: #f5f9ff;
+  --scene-text-secondary: #e0eaf5;
+  --scene-text-muted: #bfd0e2;
+  --scene-accent: #78d4ff;
+  --scene-technical: #ffd268;
+}
+html[data-theme="light"] #experience {
+  --scene-text-primary: #152535;
+  --scene-text-secondary: #2b3c4e;
+  --scene-text-muted: #45576a;
+  --scene-accent: #0d5272;
+  --scene-technical: #6b4008;
+}
+
+/* Scene 05: Leadership — Hanging Memory Gallery (Warm cream & amber in Dark; Coffee brown & deep charcoal in Light) */
+#leadership {
+  --scene-text-primary: #fff8ee;
+  --scene-text-secondary: #ece3d6;
+  --scene-text-muted: #d2c5b4;
+  --scene-accent: #ffCD6B;
+  --scene-technical: #f2bc74;
+}
+html[data-theme="light"] #leadership {
+  --scene-text-primary: #201a16;
+  --scene-text-secondary: #382e28;
+  --scene-text-muted: #52453d;
+  --scene-accent: #6c3804;
+  --scene-technical: #583512;
+}
+
+/* Scene 06: Achievements — Milestone Adventure Trail (Luminous gold & ivory in Dark; Dark bronze & forest/navy in Light) */
+#achievements {
+  --scene-text-primary: #fff9ef;
+  --scene-text-secondary: #e4ecf5;
+  --scene-text-muted: #c4d2e2;
+  --scene-accent: #ffd460;
+  --scene-technical: #98d5ff;
+}
+html[data-theme="light"] #achievements {
+  --scene-text-primary: #142736;
+  --scene-text-secondary: #293d4e;
+  --scene-text-muted: #435768;
+  --scene-accent: #6b4005;
+  --scene-technical: #145448;
+}
+
+/* Scene 07: Education — The Little Academy (Warm ivory & muted gold in Dark; Deep academic navy & brown in Light) */
+#achievements .achievement-panel-viewport,
+.cgpa-transcript-bar {
+  --scene-text-primary: #fff8ed;
+  --scene-text-secondary: #e8e2d8;
+  --scene-text-muted: #cfc5b8;
+  --scene-accent: #f6ca6a;
+  --scene-technical: #a6d4f5;
+}
+html[data-theme="light"] #achievements .achievement-panel-viewport,
+html[data-theme="light"] .cgpa-transcript-bar {
+  --scene-text-primary: #162638;
+  --scene-text-secondary: #2d3e50;
+  --scene-text-muted: #48586a;
+  --scene-accent: #683b06;
+  --scene-technical: #174e6e;
+}
+
+/* Scene 08: Contact — Dreamy Horizon (Moonlight white & warm gold in Dark; Deep plum/navy & coffee brown in Light) */
+#contact {
+  --scene-text-primary: #fff8f0;
+  --scene-text-secondary: #eae4f2;
+  --scene-text-muted: #cfc7dc;
+  --scene-accent: #ffd26a;
+  --scene-technical: #b6d6ff;
+}
+html[data-theme="light"] #contact {
+  --scene-text-primary: #1d192b;
+  --scene-text-secondary: #342e46;
+  --scene-text-muted: #4e4663;
+  --scene-accent: #68350e;
+  --scene-technical: #3d2c56;
+}
+
+/* ---------------- 3. Apply Scene-Aware Tokens to All Typography Elements ---------------- */
+html,
+body {
+  overflow-x: clip;
+  color: var(--text-primary);
 }
 
 .section,
-.contact {
+.contact,
+.cinematic-hero,
+.achievements-section,
+.leadership-section {
   position: relative;
-  overflow-x: clip;
+  isolation: isolate;
+  overflow: visible !important;
+  background: transparent !important;
+  color: var(--scene-text-primary);
 }
+
+.section h2,
+.contact h2,
+.cinematic-hero h1,
+.experience h2,
+.detail-copy h1 {
+  color: var(--scene-text-primary);
+}
+
+/* Highlighted accent words in headlines (e.g. "real workflows.", "problem.", "Building momentum.") */
+.section h2 span:not(.hl-flap-word):not(.hl-flap-cell):not(.hl-word-clip):not(.hl-word-inner):not(.hl-line-clip):not(.hl-line-inner):not(.hl-sr-only),
+#about .about-story h2 span,
+#stack .section-head h2 span,
+#leadership .section-head h2 span,
+#achievements .section-head h2 > span:not(.hl-flap-word) {
+  color: var(--scene-accent) !important;
+}
+
+/* Ensure animated word/line wrappers inside h2 span inherit the scene accent color */
+.section h2 span .hl-word-inner,
+.section h2 span .hl-line-inner,
+.section h2 span .hl-char {
+  color: inherit;
+}
+
+/* Section Numbers (.label), Eyebrows (.kicker), Metadata (.meta) */
+.section .label,
+.contact .label,
+.cinematic-hero .hero-version,
+.cinematic-hero .cinema-eyebrow,
+.section .kicker,
+.section .meta,
+.detail-copy .eyebrow {
+  color: var(--scene-accent) !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cinematic-hero .cinema-full-name {
+  color: var(--scene-accent) !important;
+  font-weight: 700;
+}
+
+.cinematic-hero .cinema-role strong {
+  color: var(--scene-text-primary);
+}
+
+.cinematic-hero .cinema-role span {
+  color: var(--scene-text-secondary);
+}
+
+/* Body descriptions & subtitles */
+.section-head > p,
+.about-copy,
+.about-copy p,
+.hero-copy-cinema .hero-lead,
+.experience .role,
+.contact > p:not(.label),
+.detail-copy > p {
+  color: var(--scene-text-secondary) !important;
+  line-height: 1.65;
+}
+
+/* Academic statistics (.facts in #about) */
+#about .facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: var(--local-surface-bg);
+  border: 1px solid var(--local-surface-border);
+  box-shadow: var(--local-surface-shadow);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] #about .facts {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(30, 24, 20, 0.15);
+}
+
+#about .facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#about .facts strong {
+  color: var(--scene-accent) !important;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+#about .facts span {
+  color: var(--scene-text-secondary) !important;
+  font: 600 0.74rem/1.35 var(--font-tech);
+  letter-spacing: 0.04em;
+}
+
+/* CGPA Transcript Bar inside #about */
+#about .cgpa-transcript-bar {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: rgba(8, 14, 24, 0.54);
+  border: 1px solid var(--local-surface-border);
+}
+
+html[data-theme="light"] #about .cgpa-transcript-bar {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(30, 24, 20, 0.16);
+  box-shadow: 0 8px 20px rgba(30, 24, 20, 0.06);
+}
+
+#about .cgpa-transcript-meta strong {
+  color: var(--scene-text-primary) !important;
+}
+
+#about .cgpa-transcript-meta span {
+  color: var(--scene-text-secondary) !important;
+}
+
+/* ---------------- 4. Local Directional Scrims & Generous Card Padding ---------------- */
+/* Soften global grid/noise overlays so full-bleed illustrated environments shine through clearly */
+.cinematic-hero .cinematic-grid,
+#about .atom-grid {
+  opacity: 0.14 !important;
+}
+
+/* Hero left text column: soft feather-edged radial directional scrim protecting headline, name & roles
+   without any hard rectangular card border cutting behind the human avatar, plus a refined translucent
+   surface on .hero-lead */
+.hero-copy-cinema {
+  position: relative;
+  padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 26px);
+  border-radius: 32px;
+  background: radial-gradient(
+    ellipse 98% 92% at 38% 46%,
+    rgba(10, 17, 29, 0.82) 0%,
+    rgba(10, 17, 29, 0.56) 60%,
+    rgba(10, 17, 29, 0) 100%
+  );
+  border: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .hero-copy-cinema {
+  background: radial-gradient(
+    ellipse 98% 92% at 38% 46%,
+    rgba(253, 249, 241, 0.90) 0%,
+    rgba(253, 249, 241, 0.64) 60%,
+    rgba(253, 249, 241, 0) 100%
+  );
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.hero-copy-cinema .hero-lead {
+  padding: 20px 24px !important;
+  border-radius: 20px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(8px) !important;
+  line-height: 1.65 !important;
+}
+
+/* Profile (#about):
+   1. Soft feather-edged radial directional scrim on .about-story protecting 01 / PROFILE,
+      THE HUMAN IN THE LOOP and the main headline without creating a floor-to-ceiling wall.
+   2. Refined translucent card surface on .about-copy with generous 24-32px desktop padding
+      (20-24px tablet, 18-20px mobile) so body paragraphs have ample breathing room.
+   3. Independent high-contrast card surfaces on .facts (3.96 CGPA) and .cgpa-transcript-bar. */
+#about .about-story {
+  padding: clamp(18px, 2vw, 24px);
+  border-radius: 30px;
+  background: radial-gradient(
+    ellipse 104% 92% at 46% 24%,
+    rgba(12, 18, 28, 0.88) 0%,
+    rgba(12, 18, 28, 0.64) 55%,
+    rgba(12, 18, 28, 0) 100%
+  );
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="light"] #about .about-story {
+  background: radial-gradient(
+    ellipse 104% 92% at 46% 24%,
+    rgba(253, 249, 241, 0.94) 0%,
+    rgba(253, 249, 241, 0.74) 55%,
+    rgba(253, 249, 241, 0) 100%
+  );
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Generous 24-32px internal padding on .about-copy so body descriptions never sit close to card edges */
+#about .about-copy {
+  padding: clamp(24px, 2.8vw, 32px) !important;
+  margin: 18px 0 0 !important;
+  border-radius: 24px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+#about .about-copy p {
+  margin: 0 0 14px;
+  line-height: 1.68;
+}
+
+#about .about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Headers (.section-head in #work, #stack, #leadership, #achievements):
+   Protect BOTH the left headline block and the right description block with local surfaces
+   and generous 24-30px padding while keeping surrounding scenery visible */
+.section-head > div:first-child {
+  padding: clamp(20px, 2.4vw, 28px) clamp(24px, 2.8vw, 30px);
+  border-radius: 24px;
+  background: linear-gradient(
+    110deg,
+    var(--local-surface-bg) 0%,
+    var(--local-surface-bg-soft) 100%
+  );
+  border: 1px solid var(--local-surface-border);
+  box-shadow: var(--local-surface-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.section-head > div:first-child h2 {
+  margin-bottom: 4px;
+}
+
+.section-head > p {
+  padding: clamp(22px, 2.5vw, 28px) clamp(24px, 2.8vw, 30px) !important;
+  border-radius: 24px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(8px);
+  line-height: 1.65 !important;
+  align-self: center;
+}
+
+/* Experience (#experience): protect 03 / EXPERIENCE label, Jabil card and experience.log terminal */
+#experience > .label {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--local-pill-bg);
+  border: 1px solid var(--local-surface-border);
+  backdrop-filter: blur(6px);
+}
+
+#experience .experience-grid > div:first-child {
+  padding: clamp(24px, 2.8vw, 32px) !important;
+  border-radius: 24px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+#experience .terminal {
+  padding: clamp(22px, 2.5vw, 28px) !important;
+  border-radius: 24px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+#experience .terminal li {
+  color: var(--scene-text-secondary) !important;
+  line-height: 1.65;
+}
+
+#experience .terminal li b {
+  color: var(--scene-accent) !important;
+}
+
+html[data-theme="light"] #experience .terminal-bar {
+  color: var(--scene-text-muted) !important;
+  border-bottom-color: rgba(21, 40, 58, 0.14) !important;
+}
+
+/* Achievements (#achievements): protect subsection heading & milestone cards with 24-28px padding */
+#achievements .competition-panel > .subsection-heading {
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: var(--local-surface-bg);
+  border: 1px solid var(--local-surface-border);
+  backdrop-filter: blur(8px);
+}
+
+#achievements .competition-panel > .subsection-heading span {
+  color: var(--scene-text-secondary);
+  font-weight: 600;
+}
+
+#achievements .at-card-open {
+  padding: clamp(22px, 2.4vw, 28px) !important;
+  border-radius: 22px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+#achievements .at-date {
+  color: var(--scene-accent) !important;
+  font-weight: 700;
+}
+
+#achievements .at-title {
+  color: var(--scene-text-primary) !important;
+}
+
+#achievements .at-summary {
+  color: var(--scene-text-secondary) !important;
+  line-height: 1.62;
+}
+
+#achievements .at-outcome-pill {
+  color: var(--scene-accent) !important;
+  border-color: currentColor !important;
+  background: rgba(255, 209, 102, 0.12) !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] #achievements .at-outcome-pill {
+  background: rgba(107, 64, 5, 0.1) !important;
+}
+
+#achievements .at-cta {
+  color: var(--scene-technical) !important;
+  font-weight: 700;
+}
+
+#achievements .at-detail-copy p,
+#achievements .at-detail-copy ul,
+#achievements .at-detail-copy li {
+  color: var(--scene-text-secondary) !important;
+  line-height: 1.62;
+}
+
+#achievements .at-detail-meta {
+  color: var(--scene-accent) !important;
+  font-weight: 600;
+}
+
+/* Contact (#contact): protect left content block with a feather-edged directional scrim
+   that never overwrites background-clip:text on #contact > h2 during .hl-outline-sweep */
+#contact > .label,
+#contact > h2,
+#contact > p:not(.label),
+#contact > .actions {
+  max-width: 780px;
+}
+
+#contact > .label {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--local-pill-bg);
+  border: 1px solid var(--local-surface-border);
+  backdrop-filter: blur(6px);
+}
+
+#contact > h2 {
+  position: relative;
+  z-index: 1;
+  padding: 16px 24px;
+  border-radius: 24px;
+}
+
+#contact > h2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 24px;
+  background: radial-gradient(
+    ellipse 102% 96% at 38% 50%,
+    rgba(11, 19, 32, 0.86) 0%,
+    rgba(11, 19, 32, 0.62) 65%,
+    rgba(11, 19, 32, 0) 100%
+  );
+  pointer-events: none;
+}
+
+html[data-theme="light"] #contact > h2::before {
+  background: radial-gradient(
+    ellipse 102% 96% at 38% 50%,
+    rgba(253, 249, 241, 0.92) 0%,
+    rgba(253, 249, 241, 0.72) 65%,
+    rgba(253, 249, 241, 0) 100%
+  );
+}
+
+#contact > p:not(.label) {
+  padding: 20px 26px !important;
+  border-radius: 22px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Project Detail Pages (work/<slug>/index.html): protect .back-link, .detail-copy and narrative cards */
+.back-link {
+  display: inline-flex !important;
+  padding: 8px 18px !important;
+  margin-bottom: 18px !important;
+  border-radius: 999px !important;
+  background: var(--local-pill-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  color: var(--text-accent) !important;
+  backdrop-filter: blur(6px);
+}
+
+.detail-copy {
+  padding: clamp(24px, 2.8vw, 32px) !important;
+  border-radius: 26px !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  box-shadow: var(--local-surface-shadow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.detail-copy .detail-lead {
+  color: var(--text-secondary) !important;
+  line-height: 1.65 !important;
+}
+
+.detail-grid article,
+.detail-narrative {
+  padding: clamp(24px, 2.6vw, 30px) !important;
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  backdrop-filter: blur(8px);
+}
+
+.detail-grid article p,
+.detail-grid article li,
+.detail-narrative p,
+.detail-narrative li {
+  color: var(--text-secondary) !important;
+  line-height: 1.65;
+}
+
+/* ---------------- 5. Headline Animation Readability Protection ---------------- */
+/* Prevent descender clipping (p, g, y) during Multi-line & Staggered Word Mask Reveal */
+.hl-line-clip,
+.hl-word-clip {
+  padding-bottom: 0.16em !important;
+  margin-bottom: -0.12em !important;
+}
+
+/* Image-Filled Text (#work h2 & flagship detail h1): ensure strong stroke & legibility */
+.hl-image-fill,
+.hl-image-persist span {
+  -webkit-text-stroke: 1.25px var(--scene-accent) !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+}
+
+html[data-theme="light"] .hl-image-fill,
+html[data-theme="light"] .hl-image-persist span {
+  -webkit-text-stroke: 1.35px #12263a !important;
+  filter: drop-shadow(0 1px 6px rgba(255, 252, 245, 0.8));
+}
+
+/* Outline-to-Solid & Accent Sweep (#contact h2): ensure visible stroke during sweep & solid contrast after */
+.hl-outline-sweep {
+  -webkit-text-stroke: 1.6px var(--scene-text-primary, var(--text-primary)) !important;
+}
+
+.hl-outline-sweep span {
+  -webkit-text-stroke: 1.6px var(--scene-accent, var(--text-accent)) !important;
+}
+
+.hl-outline-persist span {
+  -webkit-text-stroke: 1.2px #fff8ed !important;
+  color: var(--scene-accent) !important;
+  -webkit-text-fill-color: var(--scene-accent) !important;
+}
+
+html[data-theme="light"] .hl-outline-persist span {
+  -webkit-text-stroke: 1px #1d192b !important;
+  color: #68350e !important;
+  -webkit-text-fill-color: #68350e !important;
+}
+
+/* Split-Flap Display (#achievements h2): high-contrast cells & subtle non-obscuring hinge */
+.hl-flap-word {
+  margin-right: 0.22em;
+}
+
+.hl-flap-cell,
+#achievements .section-head h2 .hl-flap-word:not(.is-accent) .hl-flap-cell {
+  background: #101928 !important;
+  color: #fff8ed !important;
+  border-color: rgba(255, 212, 96, 0.42) !important;
+}
+
+#achievements .section-head h2 .hl-flap-word.is-accent .hl-flap-cell {
+  color: #ffd460 !important;
+}
+
+html[data-theme="light"] .hl-flap-cell,
+html[data-theme="light"] #achievements .section-head h2 .hl-flap-word:not(.is-accent) .hl-flap-cell {
+  background: #fffdf8 !important;
+  color: #142736 !important;
+  border-color: rgba(107, 64, 5, 0.35) !important;
+}
+
+html[data-theme="light"] #achievements .section-head h2 .hl-flap-word.is-accent .hl-flap-cell {
+  color: #6b4005 !important;
+}
+
+.hl-flap-cell::after {
+  background: rgba(128, 128, 128, 0.16) !important;
+}
+
+/* ---------------- 6. Buttons, Filter Pills & Controls Contrast ---------------- */
+.button.primary,
+.transcript-dl-btn {
+  background: #ffd342 !important;
+  color: #111922 !important;
+  border-color: #ffd342 !important;
+  font-weight: 700;
+}
+
+.button.ghost {
+  background: var(--local-pill-bg) !important;
+  color: var(--scene-text-primary) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  backdrop-filter: blur(6px);
+}
+
+.button.ghost:hover,
+.button.ghost:focus-visible {
+  border-color: var(--scene-accent) !important;
+  color: var(--scene-accent) !important;
+}
+
+.filters,
+.tech-controls {
+  background: var(--local-surface-bg) !important;
+  border: 1px solid var(--local-surface-border) !important;
+  backdrop-filter: blur(8px);
+}
+
+.filters button,
+.tech-controls button {
+  color: var(--scene-text-secondary) !important;
+  font-weight: 600;
+}
+
+.filters button.active,
+.tech-controls button.active {
+  background: #ffd342 !important;
+  color: #111922 !important;
+  font-weight: 700;
+}
+
+/* ---------------- 7. Layer 0: Full-Bleed Scene Environment Architecture ---------------- */
 .section::before,
 .contact::before {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.04;
   background-repeat: repeat;
 }
 
-/* Scene 00: Home — The Sky */
-.cinematic-hero {
-  background:
-    radial-gradient(circle at 82% 16%, rgba(247, 218, 145, 0.14) 0, transparent 22%),
-    radial-gradient(circle at 54% 38%, rgba(255, 212, 71, 0.1) 0, transparent 32%),
-    linear-gradient(180deg, #0d1524 0%, #101827 72%, #151b2a 100%);
-}
-html[data-theme="light"] .cinematic-hero {
-  background:
-    radial-gradient(circle at 84% 18%, rgba(255, 245, 214, 0.72) 0, transparent 24%),
-    radial-gradient(circle at 24% 26%, rgba(255, 255, 255, 0.45) 0, transparent 28%),
-    linear-gradient(180deg, #c8dff2 0%, #dfeaf4 58%, #f7f1e5 100%);
+.scene-environment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  clip-path: inset(0);
+  background-color: var(--world-sky-dark);
 }
 
-/* Scene 01: About / Profile — Cat Café */
-#about {
-  background: radial-gradient(circle at 18% 22%, rgba(232, 175, 98, 0.08), transparent 48%), linear-gradient(180deg, #141a28 0%, #171b27 100%);
+html[data-theme="light"] .scene-environment {
+  background-color: var(--world-surface-light);
 }
+
+/* Sub-section full-bleed environment for Little Academy inside Credentials container */
+#achievements .achievement-panel-viewport.scene-host {
+  position: relative !important;
+  isolation: isolate !important;
+  border-radius: 26px !important;
+  overflow: hidden !important;
+  padding: 24px !important;
+  background-color: #121b2c !important;
+}
+
+html[data-theme="light"] #achievements .achievement-panel-viewport.scene-host {
+  background-color: #f5efe2 !important;
+}
+
+.achievement-panel-viewport > .scene-environment {
+  left: 0;
+  width: 100%;
+  transform: none;
+  z-index: 0;
+  border-radius: 26px;
+  clip-path: inset(0 round 26px);
+}
+
+.achievement-panel-viewport > *:not(.scene-environment) {
+  position: relative;
+  z-index: 2;
+}
+
+.achievement-panel-viewport > .scene-environment .scene-environment__art {
+  background-size: cover !important;
+  opacity: 0.92 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+#achievements .achievement-panel-viewport .credentials-panel {
+  background: rgba(11, 18, 30, 0.56) !important;
+  backdrop-filter: blur(4px);
+  border-radius: 22px;
+  padding: clamp(22px, 2.5vw, 30px) !important;
+}
+
+html[data-theme="light"] #achievements .achievement-panel-viewport .credentials-panel {
+  background: rgba(252, 248, 240, 0.72) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Project Detail Page full-bleed fixed background */
+.scene-environment.is-detail-env {
+  position: fixed;
+  inset: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: none;
+  z-index: -1;
+}
+
+.scene-environment.is-sticky-env .scene-environment__sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.scene-environment.is-fitted-env .scene-environment__sticky,
+.scene-environment.is-detail-env .scene-environment__sticky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.scene-environment__backdrop {
+  position: absolute;
+  inset: -6%;
+  background-image: var(--scene-image);
+  background-size: cover;
+  background-position: var(--scene-focus, center center);
+  background-repeat: no-repeat;
+  filter: blur(22px) saturate(1.22);
+  opacity: 0.92;
+  transform: scale(1.06);
+}
+
+.scene-environment__art {
+  position: absolute;
+  inset: 0;
+  background-image: var(--scene-image);
+  background-repeat: no-repeat;
+  background-position: var(--scene-focus, center center);
+  background-size: cover;
+  opacity: 0.88;
+  transform: translate3d(0, var(--scene-py, 0px), 0) scale(1.03);
+  will-change: transform;
+}
+
+.scene-environment[data-aspect="pano"] .scene-environment__art {
+  background-size: 100% 86%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+}
+
+.scene-environment__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(11, 17, 28, 0.50) 0%,
+      rgba(11, 17, 28, 0.16) 16%,
+      rgba(11, 17, 28, 0.20) 84%,
+      rgba(11, 17, 28, 0.54) 100%),
+    radial-gradient(circle at 50% 50%, rgba(11, 17, 28, 0.08) 0%, rgba(11, 17, 28, 0.30) 100%);
+}
+
+html[data-theme="light"] .scene-environment__scrim {
+  background:
+    linear-gradient(180deg,
+      rgba(247, 241, 229, 0.52) 0%,
+      rgba(247, 241, 229, 0.14) 16%,
+      rgba(247, 241, 229, 0.18) 84%,
+      rgba(247, 241, 229, 0.54) 100%),
+    radial-gradient(circle at 50% 50%, rgba(247, 241, 229, 0.06) 0%, rgba(247, 241, 229, 0.28) 100%);
+}
+
+/* ---------------- Scene Contextual SVG Subtle Patterns ---------------- */
 #about::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23e8af62' stroke-width='1.5'%3E%3Cellipse cx='32' cy='34' rx='9' ry='6' transform='rotate(-25 32 34)'/%3E%3Cpath d='M25 38c4-4 10-4 14-8'/%3E%3Ccircle cx='82' cy='74' r='4'/%3E%3Ccircle cx='91' cy='74' r='4'/%3E%3Ccircle cx='86' cy='83' r='6'/%3E%3C/svg%3E");
-}
-html[data-theme="light"] #about {
-  background: radial-gradient(circle at 18% 22%, rgba(221, 187, 137, 0.22), transparent 50%), linear-gradient(180deg, #f7f1e5 0%, #f3eadb 100%);
-}
-html[data-theme="light"] #about::before {
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%238a5d00' stroke-width='1.5'%3E%3Cellipse cx='32' cy='34' rx='9' ry='6' transform='rotate(-25 32 34)'/%3E%3Ccircle cx='82' cy='74' r='4'/%3E%3Ccircle cx='91' cy='74' r='4'/%3E%3Ccircle cx='86' cy='83' r='6'/%3E%3C/svg%3E");
-}
-
-/* Scene 02: Technology — Cozy Study Room */
-#stack {
-  background: radial-gradient(circle at 84% 18%, rgba(255, 212, 71, 0.07), transparent 44%), linear-gradient(180deg, #131b2b 0%, #101725 100%);
 }
 #stack::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%2361c4ff' stroke-width='1.4'%3E%3Crect x='24' y='24' width='26' height='18' rx='3'/%3E%3Cpath d='M86 84h28v18H86zM92 84v-5h16v5'/%3E%3C/svg%3E");
 }
-html[data-theme="light"] #stack {
-  background: radial-gradient(circle at 84% 18%, rgba(139, 167, 194, 0.16), transparent 45%), linear-gradient(180deg, #eef3f8 0%, #f7f1e5 100%);
-}
-
-/* Scene 03: Projects — Cloud Explorer */
-#work {
-  background: radial-gradient(circle at 75% 12%, rgba(97, 196, 255, 0.08), transparent 46%), linear-gradient(180deg, #10192a 0%, #121d30 100%);
-}
 #work::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' fill='none' stroke='%2361c4ff' stroke-width='1.3'%3E%3Cpath d='M22 48h42a10 10 0 0 0 0-20 14 14 0 0 0-27-3 11 11 0 0 0-15 23Z'/%3E%3Cpath d='M92 86l34-12-10 20-6-8-18 0Z' stroke-dasharray='4 4'/%3E%3C/svg%3E");
-}
-html[data-theme="light"] #work {
-  background: radial-gradient(circle at 75% 12%, rgba(200, 223, 242, 0.45), transparent 50%), linear-gradient(180deg, #dfeaf4 0%, #f5efe4 100%);
-}
-
-/* Scene 04: Experience — Engineering Lab */
-#experience {
-  background: linear-gradient(180deg, #111a29 0%, #0f1724 100%);
 }
 #experience::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23ffd447' stroke-width='1.2'%3E%3Cpath d='M20 20h30v20H20zM50 30h30v40h20'/%3E%3Ccircle cx='100' cy='70' r='4'/%3E%3C/svg%3E");
 }
-html[data-theme="light"] #experience {
-  background: linear-gradient(180deg, #f2ede2 0%, #e9e6dc 100%);
-}
-
-/* Scene 05: Leadership — Journey Landscape (behind preserved Flip Cards) */
-#leadership {
-  background: radial-gradient(circle at 20% 25%, rgba(255, 212, 71, 0.06), transparent 45%), linear-gradient(180deg, #101827 0%, #131e30 100%);
-}
 #leadership::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120' fill='none' stroke='%23e8af62' stroke-width='1.2'%3E%3Cpath d='M0 80q45-30 90 0t90 0'/%3E%3Cpath d='M0 100q45-30 90 0t90 0' stroke-dasharray='5 5'/%3E%3C/svg%3E");
-}
-html[data-theme="light"] #leadership {
-  background: radial-gradient(circle at 20% 25%, rgba(221, 187, 137, 0.2), transparent 48%), linear-gradient(180deg, #f4eee2 0%, #eaf0f6 100%);
-}
-
-/* Scene 06: Achievements — Hall of Milestones (Open Curved Trail) */
-#achievements {
-  background: radial-gradient(circle at 50% 15%, rgba(255, 212, 71, 0.08), transparent 48%), linear-gradient(180deg, #121b2c 0%, #0f1624 100%);
 }
 #achievements::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23ffd447' stroke-width='1.2'%3E%3Cpath d='M35 28l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'/%3E%3Ccircle cx='105' cy='92' r='6'/%3E%3C/svg%3E");
 }
-html[data-theme="light"] #achievements {
-  background: radial-gradient(circle at 50% 15%, rgba(255, 211, 66, 0.14), transparent 50%), linear-gradient(180deg, #f7f1e5 0%, #e9edf3 100%);
-}
-
-/* Scene 07: Contact — The Next Adventure */
-#contact {
-  background: radial-gradient(circle at 50% 88%, rgba(247, 218, 145, 0.12), transparent 52%), linear-gradient(180deg, #101827 0%, #0b111c 100%);
-}
 #contact::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' fill='none' stroke='%2361c4ff' stroke-width='1.2'%3E%3Cpath d='M28 52l42-16-14 26-8-10-20 0Z'/%3E%3Ccircle cx='118' cy='32' r='2'/%3E%3Ccircle cx='134' cy='76' r='2.5'/%3E%3C/svg%3E");
 }
-html[data-theme="light"] #contact {
-  background: linear-gradient(180deg, #e9edf3 0%, #f5dfd0 62%, #f7f1e5 100%);
-}
 
-
-/* ---------------- Midground Environmental Storytelling Props ---------------- */
-.world-mg {
+/* ---------------- Layer 1: Outer-Gutter Decorative Props ---------------- */
+.world-props-stage {
   position: absolute;
-  inset: auto;
-  z-index: 0;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0.14;
-  color: #ffd447;
-  transform: translate3d(0, var(--world-py, 0px), 0);
-  transition: opacity 0.35s ease;
 }
 
-html[data-theme="light"] .world-mg {
-  opacity: 0.16;
-  color: #6b532b;
-}
-
-.world-mg svg {
-  width: 100%;
+.world-prop {
+  position: absolute;
   height: auto;
+  width: clamp(40px, 3.6vw, 56px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+  will-change: transform;
+  opacity: 0.32;
+}
+
+html[data-theme="light"] .world-prop {
+  opacity: 0.38;
+  filter: drop-shadow(0 4px 10px rgba(32, 47, 72, 0.14));
+}
+
+.prop-gutter-left-mid  { top: 42%; left: 12px; }
+.prop-gutter-left-low  { bottom: 48px; left: 12px; }
+.prop-gutter-right-mid { top: 46%; right: 12px; }
+.prop-gutter-right-low { bottom: 48px; right: 12px; }
+
+/* ---------------- Layer 3: Contextual Oreny & Bluey Companions & Activity Pills ---------------- */
+.sky-mascot-figure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.sky-mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.42));
+  transition: transform 0.28s cubic-bezier(.22, .8, .2, 1);
+  user-select: none;
+}
+
+html[data-theme="light"] .sky-mascot-img {
+  filter: drop-shadow(0 10px 20px rgba(32, 47, 72, 0.22));
+}
+
+.sky-mascot-btn:hover .sky-mascot-img,
+.scene-mascot-btn:hover .sky-mascot-img {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.sky-mascot-btn {
+  width: clamp(136px, 11vw, 176px) !important;
+  height: clamp(136px, 11vw, 176px) !important;
+}
+
+.scene-mascot-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 20px auto;
+  padding: 10px 18px 10px 20px;
+  border-radius: 26px;
+  background: var(--local-surface-bg);
+  border: 1px solid var(--local-surface-border);
+  box-shadow: var(--local-surface-shadow);
+  backdrop-filter: blur(10px);
+  transform: translate3d(var(--mascot-shift-x, 0px), var(--mascot-shift-y, 0px), 0);
+  transition: transform 0.35s cubic-bezier(.22, .8, .2, 1);
+  pointer-events: auto;
+}
+
+.scene-mascot-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.scene-activity-kicker {
+  font: 700 0.58rem/1.2 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--scene-accent);
+}
+
+.scene-activity-title {
+  font: 700 0.94rem/1.25 'Space Grotesk', sans-serif;
+  color: var(--scene-text-primary);
+}
+
+.scene-activity-sub {
+  font: 500 0.76rem/1.4 'Manrope', sans-serif;
+  color: var(--scene-text-secondary);
+}
+
+.scene-mascot-prop {
+  width: clamp(38px, 3.5vw, 52px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+}
+
+.scene-mascot-btn {
+  width: clamp(118px, 9.2vw, 152px);
+  height: clamp(118px, 9.2vw, 152px);
+  margin: -10px -4px -10px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.scene-mascot-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  max-width: 250px;
+  z-index: 12;
+}
+
+.sky-mascot-inline.is-grad,
+.sky-mascot-inline.is-footer {
+  display: inline-flex;
+  width: 78px;
+  height: 78px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ---------------- Scroll-Driven Environmental Transition Bridges ---------------- */
+.world-scene-bridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.world-bridge-svg {
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
-.world-mg-sky {
-  top: 74px;
-  right: 4vw;
-  width: clamp(190px, 24vw, 310px);
+.wb-wave-back {
+  fill: rgba(232, 175, 98, 0.08);
+  transform: translateX(calc((var(--scene-p, 0.5) - 0.5) * -36px));
 }
 
-.world-mg-cafe {
-  top: 42px;
-  right: 5vw;
-  width: clamp(130px, 16vw, 200px);
+.wb-wave-front {
+  fill: rgba(14, 21, 34, 0.48);
+  transform: translateX(calc((var(--scene-p, 0.5) - 0.5) * 42px));
 }
 
-.world-mg-study {
-  top: 38px;
-  left: 4vw;
-  width: clamp(130px, 16vw, 200px);
+html[data-theme="light"] .wb-wave-back {
+  fill: rgba(139, 167, 194, 0.16);
 }
 
-.world-mg-explorer {
-  top: 28px;
-  right: 5vw;
-  width: clamp(160px, 20vw, 240px);
+html[data-theme="light"] .wb-wave-front {
+  fill: rgba(247, 241, 229, 0.56);
 }
 
-.world-mg-adventure {
-  top: 32px;
-  right: 6vw;
-  width: clamp(160px, 19vw, 230px);
+/* ---------------- Tablet (<= 1024px) & Mobile (<= 820px) Readability & Padding ---------------- */
+@media (max-width: 1280px) {
+  .world-props-stage {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  #about .about-copy,
+  .section-head > div:first-child,
+  .section-head > p,
+  #experience .experience-grid > div:first-child,
+  #experience .terminal,
+  #achievements .at-card-open,
+  .detail-copy {
+    padding: 20px 24px !important;
+  }
 }
 
 @media (max-width: 820px) {
-  .world-mg {
-    opacity: 0.08;
+  .scene-environment[data-aspect="pano"] .scene-environment__art {
+    background-size: auto 58%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+
+  .scene-environment[data-aspect="wide"] .scene-environment__art {
+    background-size: cover;
+  }
+
+  .hero-copy-cinema .hero-lead,
+  #about .about-copy,
+  .section-head > div:first-child,
+  .section-head > p,
+  #experience .experience-grid > div:first-child,
+  #experience .terminal,
+  #achievements .at-card-open,
+  #contact > h2,
+  #contact > p:not(.label),
+  .detail-copy,
+  .detail-grid article,
+  .detail-narrative {
+    padding: 18px 20px !important;
+    border-radius: 20px !important;
+  }
+
+  #about .facts {
+    padding: 14px 14px;
+    gap: 8px;
+  }
+
+  .sky-mascot-btn {
+    width: clamp(92px, 22vw, 116px) !important;
+    height: clamp(92px, 22vw, 116px) !important;
+  }
+
+  .scene-mascot-stage {
+    margin: 10px 0 14px auto;
+    padding: 8px 14px;
+    gap: 8px;
     transform: none !important;
   }
-  .world-mg-sky {
-    width: 140px;
-    top: 64px;
-    right: 12px;
+
+  .scene-mascot-btn {
+    width: clamp(84px, 20vw, 104px);
+    height: clamp(84px, 20vw, 104px);
+    margin: -6px 0;
   }
-  .world-mg-cafe,
-  .world-mg-study,
-  .world-mg-explorer,
-  .world-mg-adventure {
-    width: 110px;
-    top: 18px;
-    right: 12px;
-    left: auto;
+
+  .scene-mascot-prop {
+    width: 32px;
   }
-}
 
-/* ---------------- Project Detail Page World Patterns ---------------- */
-body[data-project-world]::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.055;
-  background-repeat: repeat;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%2361c4ff' stroke-width='1.2'%3E%3Ccircle cx='38' cy='38' r='8'/%3E%3Cpath d='M84 82h28v24H84z'/%3E%3C/svg%3E");
-}
+  .scene-activity-title {
+    font-size: 0.84rem;
+  }
 
-body[data-project-world*="vericargo"]::before,
-body[data-project-world*="logiwise"]::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill='none' stroke='%23ffd447' stroke-width='1.2'%3E%3Cpath d='M26 42l24-12 24 12v26L50 80 26 68V42Z'/%3E%3Cpath d='M86 106h38' stroke-dasharray='5 5'/%3E%3Ccircle cx='128' cy='106' r='4'/%3E%3C/svg%3E");
-}
+  .scene-activity-sub {
+    font-size: 0.70rem;
+  }
 
-body[data-project-world*="aquashift"]::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' fill='none' stroke='%2361c4ff' stroke-width='1.3'%3E%3Cpath d='M0 44q40-18 80 0t80 0'/%3E%3Cpath d='M0 84q40-18 80 0t80 0' stroke-dasharray='4 4'/%3E%3C/svg%3E");
-}
+  .sky-mascot-inline.is-grad,
+  .sky-mascot-inline.is-footer {
+    width: 60px;
+    height: 60px;
+  }
 
-body[data-project-world*="workflow"]::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%2361c4ff' stroke-width='1.2'%3E%3Crect x='22' y='26' width='24' height='18' rx='4'/%3E%3Crect x='92' y='84' width='26' height='18' rx='4'/%3E%3Cpath d='M46 35h32v58h14'/%3E%3C/svg%3E");
+  .world-scene-bridge {
+    height: 30px;
+  }
 }
