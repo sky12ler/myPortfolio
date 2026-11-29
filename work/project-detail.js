@@ -2,7 +2,7 @@
   const project = (window.PROJECTS || []).find(item => item.slug === document.body.dataset.projectSlug);
   const mount = document.querySelector('#project-detail');
   if (!project || !mount) { if (mount) mount.textContent = 'Project not found.'; return; }
-  document.title = `${project.title} · SKYLER.OS`;
+  document.title = `${project.title} · SKYLER`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', project.description);
   const projects = window.PROJECTS;
   const index = projects.indexOf(project);
