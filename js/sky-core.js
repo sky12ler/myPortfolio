@@ -162,6 +162,167 @@
     factsEl.after(bar);
   }
 
+  // 2b. Interactive Mechanical Sports Scoreboard for #about .facts (3.96 CGPA, 15 Selected Projects, 2026 B.CS (Hons))
+  function initMechanicalScoreboard() {
+    if (!factsEl || factsEl.dataset.msbReady === '1') return;
+    factsEl.dataset.msbReady = '1';
+    factsEl.classList.add('mech-scoreboard-grid');
+
+    const projCount = String((window.PROJECTS && window.PROJECTS.length) || 15);
+    const items = [
+      { id: 'cgpa', score: '3.96', masked: '?.??', label: 'CGPA', hasTranscript: hasTranscript },
+      { id: 'projects', score: projCount, masked: '??', label: 'selected projects', hasTranscript: false },
+      { id: 'grad', score: '2026', masked: '????', label: 'B.CS (Hons)', hasTranscript: false }
+    ];
+
+    const isRed = !!SKY.flags?.reduced;
+    const FLIP_POOL = ['0', '2', '4', '6', '7', '8', '9'];
+
+    function buildUnitHTML(initCh, targetCh) {
+      const isDot = targetCh === '.';
+      return `
+        <span class="msb-unit${isDot ? ' is-punct' : ''}" data-char="${initCh}" data-target="${targetCh}">
+          <span class="msb-half msb-upper" aria-hidden="true"><span class="msb-char">${initCh}</span></span>
+          <span class="msb-half msb-lower" aria-hidden="true"><span class="msb-char">${initCh}</span></span>
+          <span class="msb-flap-leaf" aria-hidden="true"><span class="msb-char">${initCh}</span></span>
+          <span class="msb-hinge" aria-hidden="true"><i class="msb-pin msb-pin-l"></i><i class="msb-pin msb-pin-r"></i></span>
+        </span>`;
+    }
+
+    factsEl.innerHTML = items.map(item => {
+      const initStr = isRed ? item.score : item.masked;
+      const unitsHTML = [...item.score].map((ch, idx) => buildUnitHTML(initStr[idx] || '?', ch)).join('');
+      const transcriptActionHTML = (item.id === 'cgpa' && item.hasTranscript)
+        ? `<a class="msb-transcript-action${isRed ? ' is-visible' : ''}" href="${transcriptHref}" target="_blank" rel="noopener" download="Hii-Zi-Wei-Academic-Transcript.pdf" aria-label="Download Academic Transcript PDF">${dlIcon}<span>Download Academic Transcript</span></a>`
+        : '';
+      return `
+        <div class="mech-scoreboard-card${isRed ? ' is-revealed' : ''}" data-score-id="${item.id}" data-revealed="${isRed ? 'true' : 'false'}">
+          <button type="button" class="mech-scoreboard-btn" aria-expanded="${isRed ? 'true' : 'false'}" aria-label="${item.label} scoreboard${isRed ? ': ' + item.score : ', concealed. Click to view score.'}">
+            <span class="msb-bezel-top" aria-hidden="true">
+              <i class="msb-rivet"></i>
+              <span class="msb-prompt">${isRed ? 'VERIFIED' : 'Click to View'}</span>
+              <i class="msb-rivet"></i>
+            </span>
+            <strong class="msb-digits" data-score="${item.score}">${unitsHTML}</strong>
+            <span class="msb-label">${item.label}</span>
+          </button>
+          ${transcriptActionHTML}
+        </div>`;
+    }).join('');
+
+    function flipUnitTo(unit, nextCh, stepDur = 135) {
+      return new Promise(resolve => {
+        const upperChar = unit.querySelector('.msb-upper .msb-char');
+        const lowerChar = unit.querySelector('.msb-lower .msb-char');
+        const leaf = unit.querySelector('.msb-flap-leaf');
+        const leafChar = leaf?.querySelector('.msb-char');
+        const prevCh = unit.dataset.char || '?';
+
+        if (!upperChar || !lowerChar || !leaf || !leafChar) {
+          unit.dataset.char = nextCh;
+          return resolve();
+        }
+
+        // Upper half immediately reveals the incoming character behind the folding leaf
+        leafChar.textContent = prevCh;
+        upperChar.textContent = nextCh;
+        unit.classList.remove('is-flipping');
+        void unit.offsetWidth;
+        unit.style.setProperty('--msb-step-dur', `${stepDur}ms`);
+        unit.classList.add('is-flipping');
+
+        setTimeout(() => {
+          lowerChar.textContent = nextCh;
+          leafChar.textContent = nextCh;
+          unit.dataset.char = nextCh;
+          unit.classList.remove('is-flipping');
+          resolve();
+        }, stepDur);
+      });
+    }
+
+    function revealCard(card) {
+      if (card.dataset.animating === '1') return;
+      const id = card.dataset.scoreId;
+      const item = items.find(it => it.id === id);
+      if (!item) return;
+
+      const btn = card.querySelector('.mech-scoreboard-btn');
+      const prompt = card.querySelector('.msb-prompt');
+      const units = [...card.querySelectorAll('.msb-unit')];
+
+      btn?.classList.add('is-pressing');
+      setTimeout(() => btn?.classList.remove('is-pressing'), 120);
+
+      if (SKY.flags?.reduced) {
+        units.forEach(u => {
+          const t = u.dataset.target;
+          u.dataset.char = t;
+          u.querySelectorAll('.msb-char').forEach(c => { c.textContent = t; });
+        });
+        card.classList.add('is-revealed');
+        card.dataset.revealed = 'true';
+        if (prompt) prompt.textContent = 'VERIFIED';
+        btn?.setAttribute('aria-expanded', 'true');
+        btn?.setAttribute('aria-label', `${item.label}: ${item.score}`);
+        const trAct = card.querySelector('.msb-transcript-action');
+        if (trAct) trAct.classList.add('is-visible');
+        return;
+      }
+
+      card.dataset.animating = '1';
+      if (prompt) prompt.textContent = 'FLIPPING…';
+
+      // Stagger each digit over ~680ms total duration (within 500-900ms requirement)
+      const promises = units.map((unit, idx) => new Promise(res => {
+        const targetCh = unit.dataset.target;
+        if (targetCh === '.') {
+          unit.dataset.char = '.';
+          unit.querySelectorAll('.msb-char').forEach(c => { c.textContent = '.'; });
+          return res();
+        }
+        setTimeout(async () => {
+          const mid1 = FLIP_POOL[(idx * 2 + 1) % FLIP_POOL.length];
+          const mid2 = FLIP_POOL[(idx * 3 + 4) % FLIP_POOL.length];
+          await flipUnitTo(unit, mid1, 130);
+          await flipUnitTo(unit, mid2, 130);
+          await flipUnitTo(unit, targetCh, 150);
+          res();
+        }, idx * 55);
+      }));
+
+      Promise.all(promises).then(() => {
+        card.dataset.animating = '0';
+        card.classList.add('is-revealed');
+        card.dataset.revealed = 'true';
+        if (prompt) prompt.textContent = 'VERIFIED';
+        btn?.setAttribute('aria-expanded', 'true');
+        btn?.setAttribute('aria-label', `${item.label}: ${item.score}`);
+
+        if (id === 'cgpa') {
+          const trAct = card.querySelector('.msb-transcript-action');
+          if (trAct) trAct.classList.add('is-visible');
+          const cgpaBar = aboutStory?.querySelector('.cgpa-transcript-bar');
+          if (cgpaBar) {
+            cgpaBar.classList.add('is-highlighted');
+            setTimeout(() => cgpaBar.classList.remove('is-highlighted'), 1800);
+          }
+        }
+      });
+    }
+
+    factsEl.querySelectorAll('.mech-scoreboard-card').forEach(card => {
+      const btn = card.querySelector('.mech-scoreboard-btn');
+      btn?.addEventListener('click', () => revealCard(card));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMechanicalScoreboard);
+  } else {
+    initMechanicalScoreboard();
+  }
+
   // 3. Independent Résumé + Transcript controls in Achievements Academic Recognition card
   const acadCard = document.querySelector('.academic-recognition');
   if (acadCard && hasTranscript && !acadCard.querySelector('.academic-doc-actions')) {

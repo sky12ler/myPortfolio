@@ -21,9 +21,9 @@
     anchorX: 0, anchorY: 0,
     ropeLen: 110,
     badgeW: 245, badgeH: 340,
-    safeMinX: 0, safeMaxX: 0, safeMaxY: 0,
+    safeMinX: 0, safeMaxX: 0, safeMinY: 0, safeMaxY: 0,
     maxSwingRad: 0.1, maxRotRad: 0.09,
-    dropStartY: -220
+    dropStartY: 16
   };
 
   // Physics state (clasp position in stage-local px, badge angle in rad)
@@ -113,84 +113,99 @@
     if (!initialized || !hero || !badge) return;
     const cfg = P();
     const vw = window.innerWidth;
-    const margin = cfg.protectMargin ?? 18;
-    const minW = cfg.minBadgeWidth ?? 118;
+    const margin = Math.max(16, cfg.protectMargin ?? 18);
+    const minW = cfg.minBadgeWidth ?? 124;
 
-    // Reset stacked class briefly to measure hero & avatar in natural layout
-    const wasStacked = stage.classList.contains('is-stacked');
-    if (wasStacked) stage.classList.remove('is-stacked');
-
-    const heroRect = hero.getBoundingClientRect();
-    const headerRect = headerEl ? headerEl.getBoundingClientRect() : { bottom: 64 };
-    const avatarRect = avatarEl ? avatarEl.getBoundingClientRect() : null;
-    const discRect = disciplinesEl ? disciplinesEl.getBoundingClientRect() : null;
-
-    // Account for action-pose expansion (-7% inset on .responsive-avatar[data-pose-type="action"])
-    const avatarRight = avatarRect ? avatarRect.right + Math.max(12, avatarRect.width * 0.04) : heroRect.left + heroRect.width * 0.62;
-    const topClear = Math.max(headerRect.bottom + 8, heroRect.top + 8) - heroRect.top;
-    const bottomLimit = discRect && vw > 820 ? (discRect.top - heroRect.top - 16) : (heroRect.height - 16);
-
-    const availLeft = (avatarRight - heroRect.left) + margin;
-    const availRight = heroRect.width - 16;
-    const availWidth = availRight - availLeft;
-    const availHeight = bottomLimit - topClear;
-
-    const useStacked = vw <= 820 || availWidth < minW + 16 || availHeight < 250;
+    const useStacked = vw <= 820;
 
     if (useStacked) {
       stage.classList.add('is-stacked');
       bounds.stacked = true;
       const stageRect = stage.getBoundingClientRect();
-      const targetW = Math.max(minW, Math.min(200, Math.round(stageRect.width * 0.46)));
+      const targetW = Math.max(136, Math.min(196, Math.round(stageRect.width * 0.46)));
       badge.style.width = `${targetW}px`;
       const bRect = badge.getBoundingClientRect();
       bounds.badgeW = bRect.width || targetW;
-      bounds.badgeH = bRect.height || targetW * 1.45;
+      bounds.badgeH = bRect.height || targetW * 1.42;
 
-      const stageH = Math.max(bounds.badgeH + 74, 280);
-      stage.style.height = `${Math.round(stageH)}px`;
+      const stageH = Math.round(bounds.badgeH + 64);
+      stage.style.height = `${stageH}px`;
 
-      bounds.anchorX = stageRect.width * 0.5;
+      const tier = tierParams(vw);
+      const maxRot = (tier.rot * Math.PI) / 180;
+      const rotHalfW = (bounds.badgeW * 0.5) * Math.cos(maxRot) + bounds.badgeH * Math.sin(maxRot) * 0.55;
+
+      // On mobile/tablet stacked mode, keep badge on the left-center of the stage so the right side stays clear for the hero cat & hammock scrollbar
+      const usableRight = stageRect.width - (vw <= 480 ? 84 : 110);
+      const centerTarget = Math.max(rotHalfW + 14, Math.min(stageRect.width * 0.44, usableRight - rotHalfW));
+
+      bounds.anchorX = centerTarget;
       bounds.anchorY = 4;
-      bounds.ropeLen = Math.max(42, stageH - bounds.badgeH - 18);
-      bounds.safeMinX = bounds.badgeW * 0.5 + 8;
-      bounds.safeMaxX = stageRect.width - bounds.badgeW * 0.5 - 8;
+      bounds.ropeLen = 38;
+      bounds.safeMinX = rotHalfW + 10;
+      bounds.safeMaxX = Math.max(bounds.safeMinX + 8, usableRight - rotHalfW);
+      bounds.safeMinY = 14;
       bounds.safeMaxY = stageH - bounds.badgeH - 6;
-      bounds.dropStartY = -(bounds.badgeH * 0.55);
+      bounds.dropStartY = 14;
     } else {
       stage.classList.remove('is-stacked');
       stage.style.height = '';
       bounds.stacked = false;
 
-      // Choose badge width that fits comfortably inside right-side collision-free zone
-      const preferredW = vw >= 1400 ? 252 : vw >= 1180 ? 225 : 185;
-      const maxFitW = Math.min(preferredW, Math.floor((availWidth - 22) * 0.94));
-      const targetW = Math.max(minW, maxFitW);
+      const heroRect = hero.getBoundingClientRect();
+      const avatarRect = avatarEl ? avatarEl.getBoundingClientRect() : null;
+      const copyRect = copyEl ? copyEl.getBoundingClientRect() : null;
+      const discRect = disciplinesEl ? disciplinesEl.getBoundingClientRect() : null;
+      const mascotEl = hero.querySelector('.sky-mascot-companion.is-hero');
+      const mascotRect = mascotEl ? mascotEl.getBoundingClientRect() : null;
+
+      // Measure actual visible right shoulder edge of the avatar figure (inner 78% of object-fit:contain box)
+      const avatarRight = avatarRect ? ((avatarRect.left - heroRect.left) + avatarRect.width * 0.78) : heroRect.width * 0.66;
+      const copyRight = copyRect ? (copyRect.right - heroRect.left) : heroRect.width * 0.43;
+
+      const topClear = (headerEl ? headerEl.offsetHeight : 74) + 12;
+      let bottomLimit = discRect ? (discRect.top - heroRect.top - 16) : (heroRect.height - 110);
+      if (mascotRect && mascotRect.width > 0 && (mascotRect.top - heroRect.top) > topClear + 180) {
+        bottomLimit = Math.min(bottomLimit, mascotRect.top - heroRect.top - 12);
+      }
+
+      // Reserve 74px on the right edge for the Sleeping Cat Hammock Scrollbar gutter
+      const rightGutter = vw >= 1280 ? 82 : 68;
+      const availLeft = Math.max(avatarRight + margin, copyRight + margin, heroRect.width * 0.68);
+      const availRight = heroRect.width - rightGutter;
+      const availWidth = Math.max(120, availRight - availLeft);
+      const availHeight = Math.max(220, bottomLimit - topClear);
+
+      // Scale badge width to fitboth available width AND available vertical height above the hero mascot
+      const preferredW = vw >= 1600 ? 226 : vw >= 1360 ? 204 : vw >= 1180 ? 184 : 152;
+      const maxByWidth = Math.floor(availWidth * 0.86);
+      const maxByHeight = Math.floor((availHeight - 48) / 1.44);
+      const targetW = Math.max(116, Math.min(preferredW, maxByWidth, maxByHeight));
       badge.style.width = `${targetW}px`;
 
       const bRect = badge.getBoundingClientRect();
       bounds.badgeW = bRect.width || targetW;
-      bounds.badgeH = bRect.height || targetW * 1.45;
+      bounds.badgeH = bRect.height || targetW * 1.42;
 
       const tier = tierParams(vw);
       const maxRot = (tier.rot * Math.PI) / 180;
-      // Rotated horizontal half-envelope so corners never touch the avatar
       const rotHalfW = (bounds.badgeW * 0.5) * Math.cos(maxRot) + bounds.badgeH * Math.sin(maxRot) * 0.55;
 
-      bounds.safeMinX = availLeft + rotHalfW + 6;
+      bounds.safeMinX = availLeft + rotHalfW + 4;
       bounds.safeMaxX = Math.max(bounds.safeMinX + 4, availRight - rotHalfW - 4);
       bounds.anchorX = (bounds.safeMinX + bounds.safeMaxX) * 0.5;
       bounds.anchorY = topClear;
 
-      const maxRope = Math.max(48, bottomLimit - bounds.anchorY - bounds.badgeH - 12);
-      const idealRope = Math.min(130, Math.max(54, availHeight * 0.24));
+      const maxRope = Math.max(32, bottomLimit - bounds.anchorY - bounds.badgeH - 8);
+      const idealRope = Math.min(72, Math.max(34, availHeight * 0.16));
       bounds.ropeLen = Math.min(idealRope, maxRope);
-      bounds.safeMaxY = bottomLimit - bounds.badgeH - 4;
-      bounds.dropStartY = bounds.anchorY - bounds.badgeH * 0.5 - (cfg.dropStartOffset ?? 60);
+      bounds.safeMinY = bounds.anchorY + 12;
+      bounds.safeMaxY = Math.max(bounds.safeMinY + 6, bottomLimit - bounds.badgeH - 4);
+      bounds.dropStartY = bounds.safeMinY;
     }
 
     const tier = tierParams(vw);
-    const maxSafeSwing = Math.atan2(Math.max(4, (bounds.safeMaxX - bounds.safeMinX) * 0.45), Math.max(40, bounds.ropeLen));
+    const maxSafeSwing = Math.atan2(Math.max(4, (bounds.safeMaxX - bounds.safeMinX) * 0.45), Math.max(34, bounds.ropeLen));
     bounds.maxSwingRad = Math.min((tier.deg * Math.PI) / 180, maxSafeSwing);
     bounds.maxRotRad = (tier.rot * Math.PI) / 180;
 
@@ -203,8 +218,8 @@
   }
 
   function placeAtRest() {
-    sim.cx = bounds.anchorX;
-    sim.cy = Math.min(bounds.anchorY + bounds.ropeLen, bounds.safeMaxY);
+    sim.cx = Math.max(bounds.safeMinX, Math.min(bounds.safeMaxX, bounds.anchorX));
+    sim.cy = Math.max(bounds.safeMinY, Math.min(bounds.anchorY + bounds.ropeLen, bounds.safeMaxY));
     sim.vx = 0;
     sim.vy = 0;
     sim.theta = 0;
@@ -216,6 +231,7 @@
   function clampToSafeZone() {
     if (sim.cx < bounds.safeMinX) { sim.cx = bounds.safeMinX; if (sim.vx < 0) sim.vx *= -0.35; }
     if (sim.cx > bounds.safeMaxX) { sim.cx = bounds.safeMaxX; if (sim.vx > 0) sim.vx *= -0.35; }
+    if (sim.cy < bounds.safeMinY) { sim.cy = bounds.safeMinY; if (sim.vy < 0) sim.vy *= -0.25; }
     if (sim.cy > bounds.safeMaxY) { sim.cy = bounds.safeMaxY; if (sim.vy > 0) sim.vy *= -0.25; }
     if (sim.theta > bounds.maxRotRad) { sim.theta = bounds.maxRotRad; sim.omega *= -0.3; }
     if (sim.theta < -bounds.maxRotRad) { sim.theta = -bounds.maxRotRad; sim.omega *= -0.3; }
@@ -366,7 +382,7 @@
       const targetY = (e.clientY - stageRect.top) - dragOffset.y;
       const prevX = sim.cx, prevY = sim.cy;
       sim.cx = Math.max(bounds.safeMinX, Math.min(bounds.safeMaxX, targetX));
-      sim.cy = Math.max(bounds.anchorY + 24, Math.min(bounds.safeMaxY, targetY));
+      sim.cy = Math.max(bounds.safeMinY, Math.min(bounds.safeMaxY, targetY));
       sim.vx = Math.max(-280, Math.min(280, (sim.cx - prevX) * 28));
       sim.vy = Math.max(-280, Math.min(280, (sim.cy - prevY) * 28));
       sim.theta = Math.max(-bounds.maxRotRad, Math.min(bounds.maxRotRad, (sim.cx - bounds.anchorX) * 0.0028));
@@ -392,11 +408,22 @@
       updateBounds();
       bindInteraction();
 
+      window.addEventListener('resize', () => api.updateBounds(), { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(() => api.updateBounds(), 120), { passive: true });
+      if (avatarEl) {
+        avatarEl.addEventListener('click', () => setTimeout(() => api.updateBounds(), 60));
+        const avImg = avatarEl.querySelector('img');
+        if (avImg && window.MutationObserver) {
+          const mo = new MutationObserver(() => api.updateBounds());
+          mo.observe(avImg, { attributes: true, attributeFilter: ['src', 'data-pose-type', 'class'] });
+        }
+      }
+
       if (window.ResizeObserver) {
         let timer = 0;
         ro = new ResizeObserver(() => {
           clearTimeout(timer);
-          timer = setTimeout(() => api.updateBounds(), 90);
+          timer = setTimeout(() => api.updateBounds(), 60);
         });
         ro.observe(hero);
         if (avatarEl) ro.observe(avatarEl);
