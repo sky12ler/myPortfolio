@@ -19,7 +19,7 @@ window.TECH_STACK = Object.freeze([
   {name:'MySQL',category:'data',logo:'assets/tech-logos/mysql.svg',projects:['Database and software coursework'],application:'Used for relational schema design, queries and application data work.'},
   {name:'Analytics',category:'data',logo:'assets/tech-logos/analytics.svg',projects:['NYPD Crime Analysis','Jabil internship'],application:'Applied to exploratory crime-pattern analysis and business dashboard work.'},
   {name:'JavaScript',category:'software',logo:'assets/tech-logos/javascript.svg',projects:['VeriCargo','Web application projects'],application:'Used for browser interfaces, workflow interactions and application logic.'},
-  {name:'Next.js',category:'software',logo:'assets/tech-logos/nextjs.svg',projects:['University Workflow Intelligence'],application:'Used for the private FYP application interface and integrated workflow experience.'},
+  {name:'Next.js',category:'software',logo:'assets/tech-logos/nextjs.svg',projects:['University Workflow Intelligence','VeriCargo'],application:'Used for the FYP interface and for VeriCargo’s earlier fixture-backed workflow prototype.'},
   {name:'FastAPI',category:'software',logo:'assets/tech-logos/fastapi.svg',projects:['AI service prototypes'],application:'Used to expose Python AI capabilities through structured service endpoints.'},
   {name:'Git',category:'software',logo:'assets/tech-logos/git.svg',projects:['Public portfolio repositories','Team projects'],application:'Used for version control, collaboration and maintaining project history.'},
   {name:'REST APIs',category:'software',logo:'assets/tech-logos/rest-api.svg',projects:['Cloud and AI workflow projects'],application:'Used to connect front ends, managed services and model-backed workflows.'},

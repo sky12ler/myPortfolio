@@ -17,6 +17,17 @@
       "relatedEntries": [
         "aquashift"
       ]
+    },
+    {
+      "id": "aquashift-proposed-milp-scheduler",
+      "path": "assets/projects/aquashift/architecture/SCHEDULER ALGO.png",
+      "type": "image",
+      "title": "Proposed scheduling optimisation model",
+      "alt": "AquaShift architecture diagram showing scheduler inputs, the proposed MILP model, and five possible decisions",
+      "caption": "Proposed MILP optimisation layer showing workload and water inputs, policy constraints, and the five decisions. The diagram describes the design proposal.",
+      "order": 2,
+      "approvedForPublic": true,
+      "downloadable": false
     }
   ]
 }

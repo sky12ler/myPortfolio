@@ -17,6 +17,17 @@
       "relatedEntries": [
         "vericargo"
       ]
+    },
+    {
+      "id": "vericargo-github-9db836ebfcbc",
+      "path": "assets/projects/vericargo/screenshots/9db836ebfcbc-vericargo_store_screenshot_1280x800.jpg",
+      "type": "image",
+      "title": "VeriCargo inbox and document workflow",
+      "alt": "VeriCargo inbox and document workflow",
+      "caption": "Public store screenshot showing the inbox classification summary, document comparison queue, and cases that require human review.",
+      "order": 2,
+      "approvedForPublic": true,
+      "downloadable": false
     }
   ]
 }

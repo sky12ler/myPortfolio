@@ -5,6 +5,9 @@
   "description": "Skyler Hii Zi Wei portfolio asset synchronisation and validation scripts",
   "scripts": {
     "assets:sync": "node tools/assets-sync.js",
-    "assets:validate": "node tools/assets-validate.js"
+    "assets:validate": "node tools/assets-validate.js",
+    "sync:projects:dry-run": "node tools/sync-github-project-assets.js plan",
+    "sync:projects": "node tools/sync-github-project-assets.js apply",
+    "sync:projects:report": "node tools/sync-github-project-assets.js report"
   }
 }
