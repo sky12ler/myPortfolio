@@ -377,9 +377,9 @@ window.ASSETS_INDEX = {
     "academic-transcript": {
       "id": "academic-transcript",
       "label": "Download Academic Transcript",
-      "path": null,
-      "approvedForPublic": false,
-      "downloadable": false
+      "path": "assets/documents/academic-transcript/Hii-Zi-Wei-Academic-Transcript.pdf",
+      "approvedForPublic": true,
+      "downloadable": true
     },
     "resume": {
       "id": "resume",

@@ -3,6 +3,6 @@
   "label": "Download Academic Transcript",
   "path": "assets/documents/academic-transcript/Hii-Zi-Wei-Academic-Transcript.pdf",
   "recommendedFilename": "Hii-Zi-Wei-Academic-Transcript.pdf",
-  "approvedForPublic": false,
-  "downloadable": false
+  "approvedForPublic": true,
+  "downloadable": true
 }

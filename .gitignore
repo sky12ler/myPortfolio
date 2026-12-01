@@ -45,5 +45,6 @@ img/skyler-avatar-v3-casual.png
 # Local scratch
 tmp/
 
-# Transcript copies pending verified redaction
+# Local source transcripts. The verified redacted portfolio copy is publishable.
 assets/documents/academic-transcript/*.pdf
+!assets/documents/academic-transcript/Hii-Zi-Wei-Academic-Transcript.pdf
