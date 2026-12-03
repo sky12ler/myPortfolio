@@ -117,7 +117,7 @@
   const isDetail = !!document.body.dataset.projectSlug;
   const prefix = isDetail ? '../../' : '';
   const resumeDoc = window.ASSETS_INDEX?.documents?.resume;
-  const resumeHref = prefix + (resumeDoc?.path || 'assets/Hii Zi Wei CV.pdf');
+  const resumeHref = prefix + (resumeDoc?.path || 'assets/latest cv/Hii Zi Wei CV.pdf');
   const transcript = window.ASSETS_INDEX?.documents?.['academic-transcript'];
   const hasTranscript = !!(transcript?.approvedForPublic && transcript?.downloadable && transcript?.path);
   const transcriptHref = hasTranscript ? (prefix + transcript.path) : null;

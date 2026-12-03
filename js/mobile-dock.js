@@ -43,7 +43,7 @@
     { id: 'leadership', label: 'Leadership', href: `${base}#leadership` },
     { id: 'achievements', label: 'Achievements', href: `${base}#achievements` },
     { id: 'contact', label: 'Contact', href: `${base}#contact` },
-    { id: 'cv', label: 'Résumé (PDF)', href: `${rootPrefix}assets/Hii Zi Wei CV.pdf`, external: true }
+    { id: 'cv', label: 'Résumé (PDF)', href: `${rootPrefix}assets/latest cv/Hii Zi Wei CV.pdf`, external: true }
   ];
 
   // Build DOM

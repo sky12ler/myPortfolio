@@ -1,5 +1,5 @@
 /*
- * SKYLER — Physics-Based REAL ME Identity Lanyard & Collision-Prevention System
+ * SKYLER â€” Physics-Based REAL ME Identity Lanyard & Collision-Prevention System
  * -----------------------------------------------------------------------------
  * Replaces the static .real-me-card with a connected woven lanyard, metallic
  * clasp, and identity badge driven by frame-rate-independent 2D rope + pendulum
@@ -43,7 +43,7 @@
     disciplinesEl = hero.querySelector('.hero-disciplines');
     headerEl = document.querySelector('.site-header');
 
-    const imgSrc = oldCard.querySelector('.real-photo img')?.getAttribute('src') || 'img/profile.png';
+    const imgSrc = oldCard.querySelector('.real-photo img')?.getAttribute('src') || 'img/profile.webp';
     const imgAlt = oldCard.querySelector('.real-photo img')?.getAttribute('alt') || 'Skyler Hii Zi Wei in professional attire';
     const bubbleHTML = oldCard.querySelector('.welcome-bubble')?.outerHTML || '';
 
@@ -67,7 +67,7 @@
       <path class="lanyard-strap-back" d="" />
       <path class="lanyard-strap-front" d="" />
       <path class="lanyard-strap-edge" d="" />
-      <text class="lanyard-strap-text"><textPath href="#lanyardTextPath" startOffset="12%">SKYLER • SKYLER • SKYLER •</textPath></text>
+      <text class="lanyard-strap-text"><textPath href="#lanyardTextPath" startOffset="12%">SKYLER â€¢ SKYLER â€¢ SKYLER â€¢</textPath></text>
       <g class="lanyard-clasp">
         <rect class="lanyard-clasp-metal" x="-7" y="-13" width="14" height="11" rx="3"/>
         <circle class="lanyard-clasp-metal" cx="0" cy="-1" r="4.5"/>

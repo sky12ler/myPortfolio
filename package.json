@@ -8,6 +8,12 @@
     "assets:validate": "node tools/assets-validate.js",
     "sync:projects:dry-run": "node tools/sync-github-project-assets.js plan",
     "sync:projects": "node tools/sync-github-project-assets.js apply",
-    "sync:projects:report": "node tools/sync-github-project-assets.js report"
+    "sync:projects:report": "node tools/sync-github-project-assets.js report",
+    "seo:generate": "node scripts/generate-seo.js",
+    "assets:optimise": "node scripts/optimise-assets.js",
+    "perf:measure": "node scripts/measure-performance.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }

@@ -353,7 +353,7 @@
     const transcript = window.ASSETS_INDEX?.documents?.['academic-transcript'];
     const transcriptHref = transcript?.approvedForPublic && transcript.downloadable ? transcript.path : null;
     const resumeDoc = window.ASSETS_INDEX?.documents?.resume;
-    const resumeHref = resumeDoc?.path || 'assets/Hii Zi Wei CV.pdf';
+    const resumeHref = resumeDoc?.path || 'assets/latest cv/Hii Zi Wei CV.pdf';
 
     const book = document.createElement('div');
     book.className = 'edu-storybook';

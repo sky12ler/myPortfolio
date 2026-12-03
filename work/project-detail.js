@@ -196,18 +196,119 @@
 
   const arch = ARCHITECTURES[project.slug] || defaultArch;
 
+  const flagOn = (k) => (typeof window.SKY?.flags?.isEnabled === 'function' ? window.SKY.flags.isEnabled(k) : true);
+
+  /* =========================================================================
+     PHASE 3 — VERIFIED METRICS, EVIDENCE LABELS & 5-CHAPTER STORY DATA
+     ========================================================================= */
+  const VERIFIED_METRICS = {
+    'university-workflow-intelligence': [
+      { value: '100%', label: 'Specialist Routing Accuracy', ctx: 'Development benchmark' },
+      { value: '76.98% → 88.29%', label: 'Required-Claim Coverage', ctx: 'Identical evidence conditions' },
+      { value: '0.163 → 0.019', label: 'Unsupported Claims / Answer', ctx: 'Controlled governance comparison' },
+      { value: '71.71%', label: 'Input-Token Reduction', ctx: 'OCR preprocessing experiment' },
+      { value: '1,600', label: 'Training Examples', ctx: 'Validated FYP final report' }
+    ],
+    'vericargo': [
+      { value: '~3 min', label: 'Per Comparison Case', ctx: 'Prototype evaluation' },
+      { value: '70–80%', label: 'Manual Review Time Saved', ctx: 'Source documentation estimate' },
+      { value: '95%', label: 'Match Detection Accuracy', ctx: 'Prototype test cases' },
+      { value: '90–95%', label: 'Mismatch Detection Accuracy', ctx: 'Prototype test cases' },
+      { value: '7 Fields', label: 'Canonical Shipping Schema', ctx: 'SI vs. Draft B/L check' }
+    ],
+    'aquashift': [
+      { value: '8 Sites', label: 'Modeled Data-Centre Sites', ctx: 'Browser simulation prototype' },
+      { value: '24', label: 'Deterministic Test Scenarios', ctx: 'Scheduler Test Lab' },
+      { value: '5 Actions', label: 'Control Outcomes', ctx: 'Run / Delay / Move / Limit / Escalate' }
+    ],
+    'amd-hybrid-ai-agent': [
+      { value: '8', label: 'Routed Task Categories', ctx: 'Deterministic local vs. cloud policy' },
+      { value: 'Hybrid', label: 'Inference Strategy', ctx: 'Local-first with cloud escalation' }
+    ],
+    'it-salary-prediction': [
+      { value: '8 Models', label: 'Classical ML Comparison', ctx: 'Structured career dataset' }
+    ]
+  };
+
+  function getEvidenceLabels(p) {
+    const labels = [];
+    if ((p.repositories || []).length > 0) labels.push({ kind: 'repo', text: 'Repository', title: 'Public approved source repository available' });
+    if (/private/i.test(p.outcome || '')) labels.push({ kind: 'private', text: 'Private', title: 'Supporting implementation exists but cannot be publicly disclosed' });
+    if (/concept|proposal/i.test(p.outcome || '') || /concept/i.test(p.description || '')) labels.push({ kind: 'concept', text: 'Concept', title: 'Proposed architecture or exploratory concept' });
+    if (/pending/i.test(p.outcome || '')) labels.push({ kind: 'pending', text: 'Evidence Pending', title: 'Additional evaluation evidence pending publication' });
+    if (!labels.length) labels.push({ kind: 'verified', text: 'Documented', title: 'Verified portfolio & report documentation' });
+    return labels;
+  }
+
+  const DEMO_SLUGS = new Set([
+    'university-workflow-intelligence',
+    'vericargo',
+    'aquashift',
+    'giftos-ecommerce-platform',
+    'amd-hybrid-ai-agent'
+  ]);
+
   const repositoryButtons = (project.repositories || []).length
     ? project.repositories.map(repo => `<a class="button primary" href="${repo.url}" target="_blank" rel="noopener">${repo.label} ↗</a>`).join('')
     : `<span class="detail-pill">${project.outcome}</span>`;
 
+  const shareBtnHtml = flagOn('projectSharing')
+    ? `<button type="button" class="button ghost p3-share-btn" data-p3-share aria-label="Share ${project.title} case study">🔗 Share Case Study</button>`
+    : '';
+
+  const evidenceHtml = flagOn('evidenceLabels')
+    ? `<div class="p3-evidence-row" aria-label="Project evidence status">${getEvidenceLabels(project).map(e => `<span class="p3-ev-badge is-${e.kind}" title="${e.title}">${e.text}</span>`).join('')}</div>`
+    : '';
+
+  const metricsList = VERIFIED_METRICS[project.slug] || [];
+  const metricsHtml = (flagOn('caseStudyMetrics') && metricsList.length)
+    ? `<section class="p3-metrics-strip" aria-label="Verified project metrics">
+         <div class="p3-metrics-head">
+           <span class="detail-meta">VERIFIED METRICS &amp; EVALUATION CONTEXT</span>
+           <small>Measured under documented benchmark/prototype scope — not universal production claims.</small>
+         </div>
+         <div class="p3-metrics-grid">
+           ${metricsList.map(m => `<article class="p3-metric-card"><strong>${m.value}</strong><span>${m.label}</span><em>${m.ctx}</em></article>`).join('')}
+         </div>
+       </section>`
+    : '';
+
+  const techChipsHtml = flagOn('connectedTechChips')
+    ? `<section class="p3-tech-used" aria-label="Technologies used in this project">
+         <span class="detail-meta">TECH USED · CLICK TO EXPLORE IN STACK</span>
+         <div class="p3-tech-chips">
+           ${(project.tags || []).map(tag => {
+             const tid = tag.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+             return `<a class="p3-tech-chip" href="../../home.html?tech=${encodeURIComponent(tid)}#stack">${tag} ↗</a>`;
+           }).join('')}
+         </div>
+       </section>`
+    : '';
+
   const chapters = [
-    { id: 'problem', label: 'Problem', body: project.problem },
-    { id: 'solution', label: 'Solution', body: project.solution },
-    { id: 'role', label: 'My Role', body: project.contributions }
+    { id: 'problem', label: '1. Problem', body: project.problem },
+    { id: 'constraints', label: '2. Constraints', body: project.limitations || 'Designed around real operational boundaries, data privacy, reproducibility, and human-in-the-loop accountability.' },
+    { id: 'decisions', label: '3. Key Decisions', body: `${project.solution}${project.architecture ? ' ' + project.architecture : ''}` },
+    { id: 'result', label: '4. Result', body: `${project.contributions} Verified outcome: ${project.outcome}.${project.evaluation ? ' ' + project.evaluation : ''}` },
+    { id: 'next', label: "5. What I'd Do Next", body: project.implementation ? `Expand beyond current scope (${project.implementation}) with automated regression suites, expanded real-world edge-case testing, and continuous monitoring.` : 'Expand automated evaluation coverage, harden edge-case fallbacks, and run longitudinal user testing before production rollout.' }
   ];
   if (project.architecture) chapters.push({ id: 'arch', label: 'Architecture', body: project.architecture });
   if (project.implementation) chapters.push({ id: 'impl', label: 'Implementation', body: project.implementation });
   if (project.evaluation) chapters.push({ id: 'eval', label: 'Evaluation', body: project.evaluation });
+
+  const readingProgressHtml = flagOn('readingProgress')
+    ? `<div class="p3-progress-bar" aria-hidden="true"><span class="p3-progress-fill" data-p3-fill></span></div>
+       <nav class="p3-chapter-bar" aria-label="Jump to case study section">
+         <a href="#p3-arch">Architecture</a>
+         ${DEMO_SLUGS.has(project.slug) ? '<a href="#p3-demo">Interactive Demo</a>' : ''}
+         <a href="#p3-notebook">5-Chapter Story</a>
+         ${galleryItems.length ? '<a href="#p3-gallery">Diagrams</a>' : ''}
+       </nav>`
+    : '';
+
+  const demoMountHtml = (flagOn('interactiveDemos') && DEMO_SLUGS.has(project.slug))
+    ? `<section class="p3-demo-host" id="p3-demo" data-demo-slug="${project.slug}" aria-label="Interactive simulation demo"></section>`
+    : '';
 
   const peelInsights = [
     { k: 'Engineering Decision', v: project.architecture || project.solution },
@@ -258,13 +359,15 @@
   `).join('');
 
   mount.innerHTML = `
+    ${readingProgressHtml}
     <a class="back-link" href="../../home.html#work" data-cloud-portal-back>← Back to all projects</a>
     <section class="detail-hero">
       <div>
         <p class="detail-meta">${project.meta}</p>
+        ${evidenceHtml}
         <h1>${project.title}</h1>
         <p class="detail-lead">${project.overview}</p>
-        <div class="detail-actions">${repositoryButtons}</div>
+        <div class="detail-actions">${repositoryButtons}${shareBtnHtml}</div>
       </div>
       <button class="detail-cover" type="button" data-zoom-src="../../${project.cover}" data-zoom-alt="${project.alt}" aria-label="Expand ${project.title} cover image">
         <img src="../../${project.cover}" alt="${project.alt}" style="view-transition-name:project-${project.slug}">
@@ -272,13 +375,17 @@
       </button>
     </section>
 
+    ${metricsHtml}
+
     <section class="detail-grid" aria-label="Project summary">
       <article><span>ROLE</span><strong>${project.role}</strong></article>
       <article><span>VERIFIED OUTCOME</span><strong>${project.outcome}</strong></article>
       <article><span>TECHNICAL FOCUS</span><div class="detail-tags">${project.tags.map(tag => `<em>${tag}</em>`).join('')}</div></article>
     </section>
 
-    <section class="detail-workflow-explorer arch-explorer ${arch.theme}" aria-label="${arch.heading}">
+    ${techChipsHtml}
+
+    <section class="detail-workflow-explorer arch-explorer ${arch.theme}" id="p3-arch" aria-label="${arch.heading}">
       <div class="dwe-head">
         <p class="detail-meta">${arch.envLabel}</p>
         <h2>${arch.heading}</h2>
@@ -322,7 +429,9 @@
       </div>
     </section>
 
-    <section class="detail-narrative detail-notebook">
+    ${demoMountHtml}
+
+    <section class="detail-narrative detail-notebook" id="p3-notebook">
       <div class="dn-header">
         <p class="detail-meta">CASE STUDY FIELD NOTEBOOK</p>
         <h2>From problem to working workflow.</h2>
@@ -355,9 +464,15 @@
 
     ${galleryHTML}
 
-    <nav class="project-pagination" aria-label="Adjacent projects">
-      <a href="../${previous.slug}/" data-cloud-portal-link><small>← Previous exhibit</small><strong>${previous.title}</strong></a>
-      <a href="../${next.slug}/" data-cloud-portal-link><small>Next exhibit →</small><strong>${next.title}</strong></a>
+    <nav class="project-pagination p3-prev-next" aria-label="Adjacent projects">
+      <a class="p3-pn-card" href="../${previous.slug}/" data-cloud-portal-link>
+        <img src="../../${previous.cover}" alt="" loading="lazy">
+        <span><small>← Previous · ${previous.meta}</small><strong>${previous.title}</strong></span>
+      </a>
+      <a class="p3-pn-card is-next" href="../${next.slug}/" data-cloud-portal-link>
+        <span><small>Next · ${next.meta} →</small><strong>${next.title}</strong></span>
+        <img src="../../${next.cover}" alt="" loading="lazy">
+      </a>
     </nav>
 
     <dialog class="image-dialog">
@@ -503,6 +618,61 @@
   dialog?.querySelector('.id-close-btn')?.addEventListener('click', closeZoom);
   dialog?.addEventListener('close', () => window.SKY?.mascot?.setHammockOverlayHidden?.(false));
   dialog?.addEventListener('click', event => { if (event.target === dialog) closeZoom(); });
+
+  /* ---- Wire Phase 3 Share Button, Reading Progress & Lazy Mini-Demos ---- */
+  const shareBtn = mount.querySelector('[data-p3-share]');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const canonical = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+      const notify = (msg) => {
+        let t = document.querySelector('.p1-toast');
+        if (!t) { t = document.createElement('div'); t.className = 'p1-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('is-visible'), 2400);
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: `${project.title} · SKYLER`, text: project.description, url: canonical });
+          notify('Shared case study!');
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(canonical);
+          notify('Canonical case-study link copied!');
+          return;
+        }
+      } catch (e) {}
+      notify(`Copy link: ${canonical}`);
+    });
+  }
+
+  const fillEl = mount.querySelector('[data-p3-fill]');
+  if (fillEl) {
+    const updateProgress = () => {
+      const rect = mount.getBoundingClientRect();
+      const total = Math.max(1, mount.offsetHeight - window.innerHeight);
+      const scrolled = Math.max(0, -rect.top);
+      const pct = Math.max(0, Math.min(100, (scrolled / total) * 100));
+      fillEl.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const demoHost = mount.querySelector('#p3-demo');
+  if (demoHost && DEMO_SLUGS.has(project.slug)) {
+    const s = document.createElement('script');
+    s.src = '../../js/project-demos.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
 
   /* ---- Wire P6 Lightweight Cloud Portal Arrival & Return ---- */
   try {

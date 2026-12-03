@@ -1,0 +1,1422 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-03T08:02:39.735Z",
+  "profile": {
+    "brand": "SKYLER",
+    "fullName": "Skyler Hii Zi Wei",
+    "headline": "AI Solutions Engineer Â· Cloud Engineer Â· Software Engineer",
+    "summary": "Connects models, data, cloud infrastructure, and human decisions into practical workflows that make complex systems useful in the real world.",
+    "currentlyBuilding": "LogiWise",
+    "location": "Singapore / Malaysia",
+    "availability": {
+      "status": "Open to work",
+      "from": "January 2027",
+      "label": "Open to work Â· From Jan 2027 Â· Singapore / Malaysia",
+      "roles": [
+        "AI Solutions Engineering",
+        "Cloud Engineering",
+        "Data Engineering",
+        "Software Engineering"
+      ]
+    }
+  },
+  "education": {
+    "institution": "Universiti Tunku Abdul Rahman (UTAR)",
+    "degree": "Bachelor of Computer Science (Honours)",
+    "honours": "First-Class Honours",
+    "period": "2023 â€“ 2026",
+    "cgpa": {
+      "value": 3.96,
+      "scale": 4,
+      "context": "Official academic transcript",
+      "source": "assets/documents/academic-transcript/academicTranscript end.pdf"
+    },
+    "recognitions": [
+      "100% UTAR Top Achiever Scholarship",
+      "President's List recipient across Bachelor of Computer Science and Foundation studies"
+    ]
+  },
+  "experience": [
+    {
+      "id": "jabil-gbs",
+      "company": "Jabil Global Business Services",
+      "role": "IT Intern",
+      "location": "Bayan Lepas, Malaysia",
+      "period": "Oct 2025 â€“ Jan 2026",
+      "contributions": [
+        "Supported business analysis and Power BI dashboard work.",
+        "Contributed to app-based assessment system development.",
+        "Explored LLM agent flows for classification and safety prediction.",
+        "Built exposure to RAG, GenAI and agentic AI patterns."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "logiwise-hack",
+      "date": "Nov 2026",
+      "title": "AWS Cendekiawan National Bedrock Hackathon",
+      "detail": "Built LogiWise as team leader, AI developer and solution designer."
+    },
+    {
+      "id": "jabil-ecp",
+      "date": "Jul 2026",
+      "title": "Jabil IT ECP Bootcamp 3.0",
+      "detail": "Top 5 finalist and Consolation Award for the Tariff Co-Pilot workflow."
+    },
+    {
+      "id": "chin-hin-hack",
+      "date": "Mar 2026",
+      "title": "Chin Hin AI Hackathon",
+      "detail": "Most Practical Award for two connected enterprise AI solutions."
+    },
+    {
+      "id": "tech4good-2025",
+      "date": "Jun 2025",
+      "title": "Tech4Good 2025",
+      "detail": "Healthcare track finalist with SignifyAI under team No Sleep No Gain."
+    },
+    {
+      "id": "aws-llm-league",
+      "date": "May 2025",
+      "title": "AWS Regional LLM League",
+      "detail": "Fine-tuned and evaluated a LLaMA 3.2 model through Amazon SageMaker."
+    },
+    {
+      "id": "ihax-2024",
+      "date": "Oct 2024",
+      "title": "I-HAX 24-Hour Hackathon",
+      "detail": "Best Pitching Award for Motherly, an AI maternal-health concept."
+    },
+    {
+      "id": "hackattack-2024",
+      "date": "Aug 2024",
+      "title": "HackAttack 2024",
+      "detail": "Placed 11th with a location-based virtual tour guide."
+    },
+    {
+      "id": "codenection-2024",
+      "date": "May 2024",
+      "title": "CodeNection Competitive Programming",
+      "detail": "Top 25 finalist, placed 22nd."
+    }
+  ],
+  "credentials": [
+    {
+      "id": "aws-cf",
+      "year": "2025",
+      "title": "AWS Academy Cloud Foundations",
+      "issuer": "AWS Academy Graduate"
+    },
+    {
+      "id": "muet",
+      "year": "2025",
+      "title": "MUET Band 4.5",
+      "issuer": "Malaysian University English Test"
+    },
+    {
+      "id": "ai-aware",
+      "year": "2024",
+      "title": "AI Aware Badge",
+      "issuer": "MyDIGITAL and Intel"
+    },
+    {
+      "id": "ai-appreciate",
+      "year": "2024",
+      "title": "AI Appreciate Badge",
+      "issuer": "MyDIGITAL and Intel"
+    },
+    {
+      "id": "adse",
+      "year": "2024",
+      "title": "ASEAN Data Science Explorers",
+      "issuer": "Data and analytics learning credential"
+    },
+    {
+      "id": "pln",
+      "year": "2024",
+      "title": "Programming League National",
+      "issuer": "PEKOM, Universiti Malaya"
+    }
+  ],
+  "documents": {
+    "resume": {
+      "label": "Download RÃ©sumÃ©",
+      "path": "assets/latest cv/Hii Zi Wei CV.pdf"
+    },
+    "transcript": {
+      "label": "Download Academic Transcript",
+      "path": "assets/documents/academic-transcript/academicTranscript end.pdf"
+    }
+  },
+  "links": {
+    "email": "cziwei0112@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/zi-wei-hii-b651532b0/",
+    "github": "https://github.com/sky12ler"
+  },
+  "sections": [
+    {
+      "id": "top",
+      "label": "Home â€” The Sky",
+      "selector": "#top"
+    },
+    {
+      "id": "about",
+      "label": "Profile â€” Cat CafÃ©",
+      "selector": "#about"
+    },
+    {
+      "id": "work",
+      "label": "Projects â€” Cloud Explorer",
+      "selector": "#work"
+    },
+    {
+      "id": "experience",
+      "label": "Experience â€” Engineering Lab",
+      "selector": "#experience"
+    },
+    {
+      "id": "stack",
+      "label": "Technology Stack â€” Study Room",
+      "selector": "#stack"
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership â€” Memory Gallery",
+      "selector": "#leadership"
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements â€” Milestone Adventure",
+      "selector": "#achievements"
+    },
+    {
+      "id": "certifications",
+      "label": "Certifications â€” Credential Passport",
+      "selector": ".cred-passport"
+    },
+    {
+      "id": "education",
+      "label": "Education â€” Academic Storybook",
+      "selector": ".edu-storybook"
+    },
+    {
+      "id": "contact",
+      "label": "Contact â€” Horizon",
+      "selector": "#contact"
+    }
+  ],
+  "projects": [
+    {
+      "id": "university-workflow-intelligence",
+      "number": 1,
+      "title": "University Workflow Intelligence",
+      "meta": "FLAGSHIP Â· MULTI-AGENT AI",
+      "category": [
+        "ai",
+        "data"
+      ],
+      "flagship": true,
+      "route": "work/university-workflow-intelligence/",
+      "cover": "assets/project-covers/01-university-workflow-intelligence.webp",
+      "alt": "University Workflow Intelligence project poster",
+      "shortDescription": "A governed multi-agent system combining routing, LoRA specialists, OCR and evidence-aware fallback workflows.",
+      "overview": "A Final Year Project building a governed multi-agent university assistant that routes student and administrative queries across Faculty, Finance, and Examination specialists with source citations and confidence-aware fallback handling.",
+      "problem": "University policies and procedural documents are spread across separate handbooks and portals, causing generic chatbots to hallucinate or omit critical procedural constraints.",
+      "solution": "Implemented an intent-routed multi-agent pipeline pairing LoRA-fine-tuned Qwen3-8B specialists with RAG citation grounding, OCR token reduction, and deterministic fallback thresholds.",
+      "contributions": "Designed the multi-agent routing architecture, prepared 1,600 training examples, implemented OCR preprocessing and confidence governance, and validated the final FYP report.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Qwen3-8B",
+        "LoRA",
+        "RAG",
+        "OCR"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "1,600 training examples Â· final report validated",
+      "metrics": [
+        {
+          "label": "Training Examples",
+          "value": 1600,
+          "unit": "examples",
+          "context": "Validated FYP report & adapter training set",
+          "source": "FYP Final Report"
+        }
+      ],
+      "repositories": []
+    },
+    {
+      "id": "vericargo",
+      "number": 2,
+      "title": "VeriCargo",
+      "meta": "DOCUMENT AI Â· WORKFLOW",
+      "category": [
+        "ai",
+        "cloud"
+      ],
+      "flagship": true,
+      "route": "work/vericargo/",
+      "cover": "assets/project-covers/02-vericargo.webp",
+      "alt": "VeriCargo document verification project cover",
+      "shortDescription": "A Gmail-native cargo-document verification workflow with evidence, deterministic comparison and human review.",
+      "overview": "A Gmail-native Chrome extension and Google Cloud Run verification workflow that extracts shipping fields from cargo documents, performs deterministic cross-document checks, and keeps human reviewers in control.",
+      "problem": "Logistics coordinators manually cross-check bills of lading, commercial invoices, and packing lists inside email threads, making verification slow and error-prone.",
+      "solution": "Built a Gemini-powered extraction and deterministic field-comparison pipeline backed by Cloud Run and Firestore, surfacing discrepancies with evidence and drafting review replies.",
+      "contributions": "Designed the document-verification workflow, deterministic comparison rules, evidence presentation, and Cloud Run / Firestore integration.",
+      "architecture": "The Manifest V3 side panel runs alongside Gmail. A Node.js service on Cloud Run synchronises the authorised inbox and stores workflow state in Firestore. The earlier Next.js prototype uses fixtures for UI development and workflow tests.",
+      "implementation": "The active extension classifies logistics email, compares seven canonical fields across the Shipping Instruction and Draft Bill of Lading, and directs uncertain cases to human review.",
+      "evaluation": null,
+      "limitations": "Reviewers verify extracted fields and suggested replies against the source documents before confirming or sending them.",
+      "tags": [
+        "Gemini",
+        "Cloud Run",
+        "Firestore"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Evidence-aware document workflow",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/yucodings/vericargo_extension"
+        }
+      ]
+    },
+    {
+      "id": "logiwise",
+      "number": 3,
+      "title": "LogiWise",
+      "meta": "LOGISTICS Â· AGENTIC AI",
+      "category": [
+        "ai",
+        "cloud"
+      ],
+      "flagship": false,
+      "route": "work/logiwise/",
+      "cover": "assets/project-covers/03-logiwise.webp",
+      "alt": "LogiWise project logo",
+      "shortDescription": "An AI workflow for extraction, recommendations, incident classification and operational decision support.",
+      "overview": "An agentic logistics decision-support system built for the AWS Cendekiawan National Bedrock Hackathon, covering SME courier quotation comparison and logistics incident prioritisation.",
+      "problem": "SMEs and logistics teams struggle with unstandardised courier quotations and high-volume incident reports that require rapid triage and customer communication.",
+      "solution": "Structured two coordinated AWS Bedrock / PartyRock workflows: an SME Shipping Assistant for quotation extraction and courier recommendation, and a Logistics Incident Assistant for batch priority queueing.",
+      "contributions": "Led the team as Team Leader, AI Developer, and Solution Designerâ€”architecting document extraction, incident classification, and human-review workflows.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Document AI",
+        "Agents",
+        "Workflow"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Leader Â· AI Developer Â· Solution Designer",
+      "metrics": [],
+      "repositories": []
+    },
+    {
+      "id": "aquashift",
+      "number": 4,
+      "title": "AquaShift",
+      "meta": "SUSTAINABILITY Â· MACHINE LEARNING",
+      "category": [
+        "ai",
+        "data"
+      ],
+      "flagship": false,
+      "route": "work/aquashift/",
+      "cover": "assets/project-covers/04-aquashift.webp",
+      "alt": "AquaShift water-aware AI data-centre scheduler banner",
+      "shortDescription": "A water-aware data-centre scheduling prototype with eight modeled sites and 24 deterministic scenarios.",
+      "overview": "A sustainability-focused workload scheduling prototype combining water-demand forecasting, water-balance risk analysis, and deterministic multi-site scheduling across eight modeled data-centre sites.",
+      "problem": "Conventional cloud workload schedulers optimise for latency and cost without accounting for local municipal water stress from cooling systems.",
+      "solution": "Built an ML forecasting and scheduling simulation pipeline across 8 modeled sites and 24 deterministic scenarios to evaluate water-aware workload shifting.",
+      "contributions": "Developed the machine-learning forecasting workflow, scenario simulation, and scheduling evaluation pipeline.",
+      "architecture": null,
+      "implementation": "The browser prototype lets operators vary weather, tank levels, reclaimed-water supply, leaks, workload, and site availability to test five scheduling outcomes: run, delay, move site, limit load, or escalate.",
+      "evaluation": "The Scheduler Test Lab runs 24 deterministic scenarios and can load an individual case into the simulator. The proposed mixed-integer optimisation layer models site eligibility, cooling capacity, deadlines, and protected water reserves.",
+      "limitations": null,
+      "tags": [
+        "ML workflow",
+        "Scheduling",
+        "Simulation"
+      ],
+      "role": "AI Solution & Workflow Engineer (Machine Learning)",
+      "outcome": "AI Solution & Workflow Engineer",
+      "metrics": [
+        {
+          "label": "Modeled Sites",
+          "value": 8,
+          "unit": "sites",
+          "context": "Browser simulation prototype",
+          "source": "GitHub AQUASHIFT"
+        },
+        {
+          "label": "Deterministic Scenarios",
+          "value": 24,
+          "unit": "scenarios",
+          "context": "Scheduler Test Lab validation",
+          "source": "GitHub AQUASHIFT"
+        }
+      ],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/AQUASHIFT"
+        }
+      ]
+    },
+    {
+      "id": "regional-llm-league",
+      "number": 5,
+      "title": "Regional LLM League",
+      "meta": "CLOUD AI Â· MODEL LIFECYCLE",
+      "category": [
+        "ai",
+        "cloud"
+      ],
+      "flagship": false,
+      "route": "work/regional-llm-league/",
+      "cover": "assets/project-covers/05-regional-llm-league.webp",
+      "alt": "Regional LLM League cloud model pipeline cover",
+      "shortDescription": "Fine-tuning and evaluation work across a SageMaker-based LLM development pipeline.",
+      "overview": "Hands-on cloud model-lifecycle project adapting and evaluating LLaMA 3.2 using Amazon SageMaker for the AWS Regional LLM League.",
+      "problem": "Fine-tuning open-weight language models requires structured dataset preparation, reproducible training runs, and disciplined evaluation beyond single-metric checks.",
+      "solution": "Configured an Amazon SageMaker training and evaluation pipeline for LLaMA 3.2 iteration and comparison.",
+      "contributions": "Prepared training and evaluation workflows for LLaMA 3.2 and documented model behaviour across pipeline runs.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "AWS",
+        "SageMaker",
+        "LLaMA 3.2"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Evaluation evidence pending publication",
+      "metrics": [],
+      "repositories": []
+    },
+    {
+      "id": "giftos-ecommerce-platform",
+      "number": 6,
+      "title": "Giftos E-commerce Platform",
+      "meta": "AWS Â· CLOUD ARCHITECTURE",
+      "category": [
+        "cloud"
+      ],
+      "flagship": false,
+      "route": "work/giftos-ecommerce-platform/",
+      "cover": "assets/project-covers/06-giftos-ecommerce.webp",
+      "alt": "Giftos E-commerce Platform cloud architecture cover",
+      "shortDescription": "A scalable AWS architecture spanning delivery, compute, storage, security and serverless services.",
+      "overview": "A cloud-native e-commerce platform architected on AWS using CloudFront edge delivery, EC2 compute, S3 storage, and Lambda serverless workflows.",
+      "problem": "Online storefronts need resilient scaling, low-latency global media delivery, and balanced infrastructure cost.",
+      "solution": "Designed a multi-tier AWS architecture combining CloudFront, EC2, Lambda, and security best practices.",
+      "contributions": "Architected the AWS service topology, deployment flow, and cost-optimisation choices.",
+      "architecture": "An Application Load Balancer distributes traffic across an EC2 Auto Scaling group. CloudFront delivers cached content, S3 stores assets with lifecycle rules, and API Gateway with Lambda offloads selected requests from EC2.",
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "EC2",
+        "CloudFront",
+        "Lambda"
+      ],
+      "role": "Cloud Solution Engineer",
+      "outcome": "Cloud architecture and cost optimisation",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/-AWS-Project-Giftos-E-commerce-Platform"
+        }
+      ]
+    },
+    {
+      "id": "jabil-tariff-copilot",
+      "number": 7,
+      "title": "Jabil Tariff Co-Pilot",
+      "meta": "ENTERPRISE AI Â· INTERNSHIP",
+      "category": [
+        "ai",
+        "cloud"
+      ],
+      "flagship": false,
+      "route": "work/jabil-tariff-copilot/",
+      "cover": "assets/project-covers/07-jabil-tariff-copilot.webp",
+      "alt": "Jabil Tariff Co-Pilot workflow cover",
+      "shortDescription": "A governed tariff workflow concept developed around simulated shipment processing.",
+      "overview": "An enterprise AI workflow concept developed for Jabil IT ECP Bootcamp 3.0 around simulated shipment tariff classification, risk assessment, and analyst approval.",
+      "problem": "Manual tariff and shipment compliance reviews involve repetitive multi-step checks across complex trade rules.",
+      "solution": "Designed an eight-step human-in-the-loop co-pilot flow with structured classification, risk flags, analyst sign-off, and audit logging.",
+      "contributions": "Served as Team Leader, AI Developer, and System Workflow Designerâ€”translating the business problem into a governed workflow prototype.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Agent workflow",
+        "Business analysis"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Private project Â· CV-level summary",
+      "metrics": [],
+      "repositories": []
+    },
+    {
+      "id": "chin-hin-ai-hackathon",
+      "number": 8,
+      "title": "Chin Hin AI Hackathon",
+      "meta": "ENTERPRISE DECISION SUPPORT",
+      "category": [
+        "ai",
+        "data"
+      ],
+      "flagship": false,
+      "route": "work/chin-hin-ai-hackathon/",
+      "cover": "assets/project-covers/08-chin-hin-ai-hackathon.webp",
+      "alt": "Chin Hin AI Hackathon decision-support cover",
+      "shortDescription": "Two connected AI products for key-account intelligence and procurement planning.",
+      "overview": "Two connected enterprise decision-support solutions built for the Chin Hin AI Hackathon: an AI Key Account Manager for dealer health & visit prioritisation, and an Intelligent Procurement Planning Agent.",
+      "problem": "Commercial and procurement teams need timely visibility into dealer churn signals and inventory replenishment priorities.",
+      "solution": "Built two linked AI products combining RFM segmentation, account health scoring, stock-alert monitoring, and procurement recommendations.",
+      "contributions": "Led the team as Team Leader, AI Developer, and Solution Designer, winning the Most Practical Award.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "AI workflow",
+        "Decision support",
+        "Planning"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Two connected enterprise AI products",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Account Manager",
+          "url": "https://github.com/sky12ler/BC2-AI-Key-Account-Manager"
+        },
+        {
+          "label": "Procurement Agent",
+          "url": "https://github.com/sky12ler/BC4-intelligent-Procurement-Planning-Agent"
+        }
+      ]
+    },
+    {
+      "id": "signifyai",
+      "number": 9,
+      "title": "SignifyAI",
+      "meta": "ACCESSIBILITY Â· EDGE AI",
+      "category": [
+        "ai"
+      ],
+      "flagship": false,
+      "route": "work/signifyai/",
+      "cover": "assets/project-covers/09-signifyai.webp",
+      "alt": "SignifyAI accessibility edge-AI cover",
+      "shortDescription": "A Tech4Good finalist proposal for multimodal distress detection and communication.",
+      "overview": "A Tech4Good Challenge 2025 Healthcare track finalist proposal exploring privacy-preserving edge-AI multimodal distress detection and assistive communication.",
+      "problem": "People with speech or mobility barriers need fast, on-device assistive alerting without relying on continuous cloud streaming.",
+      "solution": "Proposed a lightweight edge-AI architecture combining MediaPipe and TensorFlow Lite on Raspberry Pi.",
+      "contributions": "Led Team No Sleep No Gain in framing the AI workflow, assistive scenario, and finalist presentation.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "MediaPipe",
+        "TFLite",
+        "Raspberry Pi"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Tech4Good finalist Â· No public repository",
+      "metrics": [],
+      "repositories": []
+    },
+    {
+      "id": "edubridge-career-os",
+      "number": 10,
+      "title": "EduBridge Career OS",
+      "meta": "CAREER TECH Â· AGENTIC AI",
+      "category": [
+        "ai",
+        "software"
+      ],
+      "flagship": false,
+      "route": "work/edubridge-career-os/",
+      "cover": "assets/project-covers/10-edubridge-career-os.webp",
+      "alt": "EduBridge Career OS cover",
+      "shortDescription": "A three-sided career workflow connecting students, employers, and education stakeholders.",
+      "overview": "An agentic career-ecosystem prototype linking Student Adaptive Profiles, Employer Smart Matching, and University Curriculum alignment.",
+      "problem": "Students, employers, and universities often lack shared visibility into evolving skill requirements and career readiness.",
+      "solution": "Designed a three-sided agentic workflow providing adaptive student pathway guidance alongside employer and curriculum intelligence.",
+      "contributions": "Led AI solution and workflow delivery for the product team.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Agentic AI",
+        "Workflow",
+        "Career tech"
+      ],
+      "role": "AI Solution & Workflow Engineer",
+      "outcome": "Private project",
+      "metrics": [],
+      "repositories": []
+    },
+    {
+      "id": "nypd-crime-pattern-analysis",
+      "number": 11,
+      "title": "NYPD Crime Pattern Analysis",
+      "meta": "LARGE-SCALE ANALYTICS",
+      "category": [
+        "data"
+      ],
+      "flagship": false,
+      "route": "work/nypd-crime-pattern-analysis/",
+      "cover": "assets/project-covers/11-nypd-crime-analysis.webp",
+      "alt": "NYPD Crime Pattern Analysis cover",
+      "shortDescription": "Exploratory and pattern analysis across a multi-million-record public crime dataset.",
+      "overview": "Large-scale data-science analysis examining temporal trends, borough distributions, and spatial hotspot clusters across a multi-million-record NYPD public dataset.",
+      "problem": "Extracting reliable spatial and temporal patterns from millions of raw civic records requires systematic cleaning and missing-data handling.",
+      "solution": "Built a Python and Pandas preprocessing, statistical profiling, and spatial hotspot analysis pipeline.",
+      "contributions": "Performed data cleaning, exploratory analysis, borough comparisons, and hotspot visualisations.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Python",
+        "Pandas",
+        "Analytics"
+      ],
+      "role": "Data Analyst",
+      "outcome": "Multi-million-record public dataset",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/Data-Science-NYPD-Crime-Pattern-Analysis"
+        }
+      ]
+    },
+    {
+      "id": "it-salary-prediction",
+      "number": 12,
+      "title": "IT Salary Prediction",
+      "meta": "MACHINE LEARNING",
+      "category": [
+        "data"
+      ],
+      "flagship": false,
+      "route": "work/it-salary-prediction/",
+      "cover": "assets/project-covers/12-it-salary-prediction.webp",
+      "alt": "IT Salary Prediction machine-learning cover",
+      "shortDescription": "Eight-model comparison for predicting salary categories from structured IT-career data.",
+      "overview": "A supervised machine-learning study comparing eight classification algorithms across structured IT-career survey features to predict salary categories.",
+      "problem": "Salary ranges depend on interacting role, experience, and location signals that challenge simple linear heuristics.",
+      "solution": "Engineered features, tuned hyperparameters, and evaluated eight scikit-learn classifiers on accuracy and weighted F1.",
+      "contributions": "Built the end-to-end preprocessing, training, and eight-model benchmarking pipeline.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "Machine Learning"
+      ],
+      "role": "Machine Learning Developer",
+      "outcome": "Eight-model comparison",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/Machine-Learning-IT-Salary-Category-Prediction"
+        }
+      ]
+    },
+    {
+      "id": "promotion-dbms",
+      "number": 13,
+      "title": "Promotion DBMS",
+      "meta": "DATABASE ENGINEERING",
+      "category": [
+        "data",
+        "software"
+      ],
+      "flagship": false,
+      "route": "work/promotion-dbms/",
+      "cover": "assets/project-covers/13-promotion-dbms.webp",
+      "alt": "Promotion DBMS database-engineering cover",
+      "shortDescription": "An Oracle and PL/SQL promotion management system with structured database workflows.",
+      "overview": "A relational database management system in Oracle and PL/SQL handling retail promotions, loyalty rules, stored procedures, and triggers.",
+      "problem": "Promotional campaigns and loyalty vouchers require strict data integrity and automated rule validation at the database layer.",
+      "solution": "Designed a normalised Oracle schema supported by PL/SQL procedures, triggers, and analytical queries.",
+      "contributions": "Authored the relational database schema, PL/SQL business-rule procedures, and query workflows.",
+      "architecture": null,
+      "implementation": "The Oracle workflow applies points-based membership tiers, birthday bonuses, tier-specific vouchers, and seasonal promotion rules. Voucher checks prevent duplicate redemption, while order and stock rules account for set meals and Ã  la carte items.",
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Oracle",
+        "PL/SQL",
+        "Database"
+      ],
+      "role": "Database Developer",
+      "outcome": "Structured promotion workflows",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/Promotion-DBMS"
+        }
+      ]
+    },
+    {
+      "id": "automated-leave-system",
+      "number": 14,
+      "title": "Automated Leave System",
+      "meta": "WORKFLOW AUTOMATION",
+      "category": [
+        "software"
+      ],
+      "flagship": false,
+      "route": "work/automated-leave-system/",
+      "cover": "assets/project-covers/14-automated-leave-system.webp",
+      "alt": "Automated Leave System workflow cover",
+      "shortDescription": "A structured leave-application workflow covering submission, review, and administration.",
+      "overview": "A structured software-engineering project automating employee leave submissions, manager approvals, and administrative record keeping.",
+      "problem": "Manual leave forms and spreadsheet tracking create approval bottlenecks and balance discrepancies.",
+      "solution": "Implemented an end-to-end leave workflow with role-based views, approval routing, and validation tests.",
+      "contributions": "Developed the leave-application workflow, interface views, and structured testing.",
+      "architecture": null,
+      "implementation": null,
+      "evaluation": null,
+      "limitations": null,
+      "tags": [
+        "Workflow",
+        "Software Engineering",
+        "Testing"
+      ],
+      "role": "Software Developer",
+      "outcome": "End-to-end leave workflow",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/LeaveApplicationSystem"
+        }
+      ]
+    },
+    {
+      "id": "amd-hybrid-ai-agent",
+      "number": 15,
+      "title": "AMD Hybrid AI Agent",
+      "meta": "HYBRID AI INFERENCE",
+      "category": [
+        "ai",
+        "cloud"
+      ],
+      "flagship": false,
+      "route": "work/amd-hybrid-ai-agent/",
+      "cover": "assets/project-covers/15-amd-hybrid-ai-agent.webp",
+      "alt": "AMD Hybrid AI Agent cover",
+      "shortDescription": "Local deterministic routing with cloud escalation across eight task categories.",
+      "overview": "A hybrid AI inference agent that routes routine requests through local deterministic handlers and escalates complex tasks across eight task categories.",
+      "problem": "Routing every user query to cloud LLMs increases latency and token usage unnecessarily.",
+      "solution": "Containerised a hybrid routing architecture in Docker that resolves deterministic tasks locally and escalates selectively.",
+      "contributions": "Built the task-routing logic, hybrid escalation pipeline, and Dockerised agent workflow.",
+      "architecture": null,
+      "implementation": "The Track 1 container reads a task batch from a mounted input file and writes a structured result file. It handles suitable tasks with deterministic solvers and escalates harder tasks to Fireworks models.",
+      "evaluation": "The repository supports optional development metrics for inspecting routing and model usage across the eight supported task categories.",
+      "limitations": null,
+      "tags": [
+        "Hybrid AI",
+        "Docker",
+        "Routing"
+      ],
+      "role": "AI Solution & Workflow Engineer (AI Engineer)",
+      "outcome": "Eight task categories",
+      "metrics": [],
+      "repositories": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/sky12ler/Adaptive-General-Purpose-AI-Agent"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "ai",
+      "logo": "assets/tech-logos/python.svg",
+      "projects": [
+        "University Workflow Intelligence",
+        "IT Salary Prediction",
+        "NYPD Crime Analysis"
+      ],
+      "application": "Used for agent orchestration, machine-learning experiments and large-scale data preparation."
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "ai",
+      "logo": "assets/tech-logos/langgraph.svg",
+      "projects": [
+        "University Workflow Intelligence"
+      ],
+      "application": "Applied to structured multi-agent routing, specialist hand-offs and fallback workflow design."
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "ai",
+      "logo": "assets/tech-logos/langchain.svg",
+      "projects": [
+        "University Workflow Intelligence",
+        "AI workflow prototypes"
+      ],
+      "application": "Used when prototyping tool-connected LLM and retrieval workflows."
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "category": "ai",
+      "logo": "assets/tech-logos/rag.svg",
+      "projects": [
+        "University Workflow Intelligence",
+        "Jabil internship"
+      ],
+      "application": "Applied to evidence-aware responses and explored in professional agent-workflow work."
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "category": "ai",
+      "logo": "assets/tech-logos/lora.svg",
+      "projects": [
+        "University Workflow Intelligence",
+        "Regional LLM League"
+      ],
+      "application": "Used for parameter-efficient specialist model adaptation and evaluation."
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "ai",
+      "logo": "assets/tech-logos/opencv.svg",
+      "projects": [
+        "Computer-vision coursework",
+        "Multimodal prototypes"
+      ],
+      "application": "Used for image-processing and computer-vision experimentation."
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "ai",
+      "logo": "assets/tech-logos/scikitlearn.svg",
+      "projects": [
+        "IT Salary Prediction"
+      ],
+      "application": "Used to compare eight classical machine-learning models across preprocessing plans."
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "cloud",
+      "logo": "assets/tech-logos/aws.png",
+      "projects": [
+        "Giftos E-commerce Platform",
+        "Regional LLM League"
+      ],
+      "application": "Applied to cloud architecture design and an end-to-end LLM development workflow."
+    },
+    {
+      "id": "amazon-sagemaker",
+      "name": "Amazon SageMaker",
+      "category": "cloud",
+      "logo": "assets/tech-logos/sagemaker.png",
+      "projects": [
+        "Regional LLM League"
+      ],
+      "application": "Used for cloud-based LLM development, fine-tuning and evaluation workflow work."
+    },
+    {
+      "id": "google-cloud-run",
+      "name": "Google Cloud Run",
+      "category": "cloud",
+      "logo": "assets/tech-logos/googlecloud.svg",
+      "projects": [
+        "VeriCargo"
+      ],
+      "application": "Used as the managed backend runtime for a Gmail-native document workflow."
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "cloud",
+      "logo": "assets/tech-logos/docker.svg",
+      "projects": [
+        "AMD Hybrid AI Agent"
+      ],
+      "application": "Used to package and run the hybrid local-and-cloud inference workflow."
+    },
+    {
+      "id": "firebase-firestore",
+      "name": "Firebase Firestore",
+      "category": "cloud",
+      "logo": "assets/tech-logos/firebase.svg",
+      "projects": [
+        "VeriCargo"
+      ],
+      "application": "Used for workflow state, evidence and human-review queue data."
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "cloud",
+      "logo": "assets/tech-logos/linux.svg",
+      "projects": [
+        "AI and cloud development environments"
+      ],
+      "application": "Used across model, container and cloud engineering environments."
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "data",
+      "logo": "assets/tech-logos/sql.svg",
+      "projects": [
+        "Promotion DBMS",
+        "Data analytics coursework"
+      ],
+      "application": "Used to model, query and validate structured operational data."
+    },
+    {
+      "id": "power-bi",
+      "name": "Power BI",
+      "category": "data",
+      "logo": "assets/tech-logos/powerbi.svg",
+      "projects": [
+        "Jabil internship"
+      ],
+      "application": "Used for business-analysis dashboard work during the Jabil internship."
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "data",
+      "logo": "assets/tech-logos/pandas.svg",
+      "projects": [
+        "NYPD Crime Analysis",
+        "IT Salary Prediction"
+      ],
+      "application": "Used for cleaning, transforming and analysing multi-feature datasets."
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "category": "data",
+      "logo": "assets/tech-logos/oracle.svg",
+      "projects": [
+        "Promotion DBMS"
+      ],
+      "application": "Used with PL/SQL to implement structured promotion-management workflows."
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "data",
+      "logo": "assets/tech-logos/mysql.svg",
+      "projects": [
+        "Database and software coursework"
+      ],
+      "application": "Used for relational schema design, queries and application data work."
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "category": "data",
+      "logo": "assets/tech-logos/analytics.svg",
+      "projects": [
+        "NYPD Crime Analysis",
+        "Jabil internship"
+      ],
+      "application": "Applied to exploratory crime-pattern analysis and business dashboard work."
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "software",
+      "logo": "assets/tech-logos/javascript.svg",
+      "projects": [
+        "VeriCargo",
+        "Web application projects"
+      ],
+      "application": "Used for browser interfaces, workflow interactions and application logic."
+    },
+    {
+      "id": "next-js",
+      "name": "Next.js",
+      "category": "software",
+      "logo": "assets/tech-logos/nextjs.svg",
+      "projects": [
+        "University Workflow Intelligence",
+        "VeriCargo"
+      ],
+      "application": "Used for the FYP interface and for VeriCargoâ€™s earlier fixture-backed workflow prototype."
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "software",
+      "logo": "assets/tech-logos/fastapi.svg",
+      "projects": [
+        "AI service prototypes"
+      ],
+      "application": "Used to expose Python AI capabilities through structured service endpoints."
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "software",
+      "logo": "assets/tech-logos/git.svg",
+      "projects": [
+        "Public portfolio repositories",
+        "Team projects"
+      ],
+      "application": "Used for version control, collaboration and maintaining project history."
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs",
+      "category": "software",
+      "logo": "assets/tech-logos/rest-api.svg",
+      "projects": [
+        "Cloud and AI workflow projects"
+      ],
+      "application": "Used to connect front ends, managed services and model-backed workflows."
+    },
+    {
+      "id": "software-testing",
+      "name": "Software Testing",
+      "category": "software",
+      "logo": "assets/tech-logos/testing.svg",
+      "projects": [
+        "AquaShift",
+        "University Workflow Intelligence"
+      ],
+      "application": "Applied through deterministic scenarios, workflow validation and model evaluation."
+    }
+  ],
+  "leadership": [
+    {
+      "id": "lead-1",
+      "role": "Vice Chairman & Chairman",
+      "org": "UTAR Kampar Computer Society",
+      "period": "Jul 2024 â€“ Oct 2026",
+      "cover": "assets/leadership/cs-deloitte-recruitment-day.jpg",
+      "events": [
+        {
+          "id": "lead-1-ev-1",
+          "title": "Deloitte Recruitment Day",
+          "date": "2024 â€“ 2025",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Coordinated the Deloitte recruitment and coding workshop with the society committee.",
+          "highlights": [
+            "Industry recruiters met students on campus",
+            "Coding workshop paired with a recruitment session"
+          ],
+          "outcome": "Built a direct bridge between students and an industry employer.",
+          "photo": "assets/leadership/cs-deloitte-recruitment-day.jpg"
+        },
+        {
+          "id": "lead-1-ev-2",
+          "title": "HackAttack 2.0 & 3.0",
+          "date": "2024 â€“ 2026",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Organised two editions of the society hackathon.",
+          "highlights": [
+            "Hackathon planning across two editions",
+            "Committee coordination and participant experience"
+          ],
+          "outcome": "Strengthened event strategy and team leadership at scale.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-3",
+          "title": "AI Workshop",
+          "date": "2024 â€“ 2026",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Organised an AI workshop for society members.",
+          "highlights": [
+            "Hands-on AI learning for students"
+          ],
+          "outcome": "Connected members with practical, current AI skills.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-4",
+          "title": "ENLIGHT 6.0 â€” Company Visitation Programme",
+          "date": "8 â€“ 10 Jun 2026",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Served as Chairperson overseeing the multi-company visitation programme.",
+          "highlights": [
+            "Coordinated planning, briefings, and industry networking across company visits"
+          ],
+          "outcome": "Expanded student exposure to real engineering workplaces.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-5",
+          "title": "Hilti Asia IT Services (ENLIGHT 6.0)",
+          "date": "9 Jun 2026",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Organised and led the Hilti Asia IT Services company visit under ENLIGHT 6.0.",
+          "highlights": [
+            "Workplace tour, technology-sharing, and career-sharing sessions (31 participants reported â€” pending final confirmation)"
+          ],
+          "outcome": "Connected students directly with enterprise IT engineering teams.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-6",
+          "title": "AMD & ViTrox Industry Visitation",
+          "date": "29 Jun 2026",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Coordinated industry visits to AMD and ViTrox.",
+          "highlights": [
+            "Semiconductor and automation industry exposure and technical-sharing sessions"
+          ],
+          "outcome": "Strengthened industry engagement for the society.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-7",
+          "title": "Google DevFest Penang 2025",
+          "date": "13 Dec 2025",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Represented UTAR Kampar Computer Society / Student Partner participation at DevFest Penang 2025.",
+          "highlights": [
+            "Community technology sessions and developer networking"
+          ],
+          "outcome": "Connected society members with the regional Google Developer ecosystem.",
+          "photo": null
+        },
+        {
+          "id": "lead-1-ev-8",
+          "title": "Blockchain Workshop",
+          "date": "2024",
+          "org": "UTAR Kampar Computer Society",
+          "position": "Vice Chairman & Chairman",
+          "contribution": "Managed the society blockchain workshop.",
+          "highlights": [
+            "Technical workshop for members"
+          ],
+          "outcome": "Broadened the societyâ€™s technical programme.",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "lead-2",
+      "role": "Assistant Secretary",
+      "org": "MBOT Student Chapter, Kampar",
+      "period": "Jul 2024 â€“ Oct 2025",
+      "cover": "assets/leadership/mbot-top-coder-1.jpg",
+      "events": [
+        {
+          "id": "lead-2-ev-1",
+          "title": "Top Coders National Coding Challenge",
+          "date": "22 Nov 2024",
+          "org": "MBOT Student Chapter, Kampar",
+          "position": "Assistant Secretary",
+          "contribution": "Coordinated the Top Coder competitive programming event.",
+          "highlights": [
+            "National-level coding challenge hosted on campus",
+            "Opening briefing in lecture theatre KB207"
+          ],
+          "outcome": "Delivered a competitive programming event for student coders.",
+          "photo": "assets/leadership/mbot-top-coder-1.jpg"
+        },
+        {
+          "id": "lead-2-ev-2",
+          "title": "Top Coder â€” Competition Floor",
+          "date": "22 Nov 2024",
+          "org": "MBOT Student Chapter, Kampar",
+          "position": "Assistant Secretary",
+          "contribution": "Supported event operations and participant coordination.",
+          "highlights": [
+            "Timed competitive programming",
+            "Operations and coordination on the day"
+          ],
+          "outcome": "Sharpened operational coordination under live-event pressure.",
+          "photo": "assets/leadership/mbot-top-coder-2.jpg"
+        },
+        {
+          "id": "lead-2-ev-3",
+          "title": "Hands-on MBOT Training",
+          "date": "2024 â€“ 2025",
+          "org": "MBOT Student Chapter, Kampar",
+          "position": "Assistant Secretary",
+          "contribution": "Coordinated hands-on training delivered by MBOT.",
+          "highlights": [
+            "Practical technical training for students"
+          ],
+          "outcome": "Linked students with professional technologist development.",
+          "photo": null
+        },
+        {
+          "id": "lead-2-ev-4",
+          "title": "Digital Nasional Berhad Industry Visit",
+          "date": "2024 â€“ 2025",
+          "org": "MBOT Student Chapter, Kampar",
+          "position": "Assistant Secretary",
+          "contribution": "Coordinated an industry visit to Digital Nasional Berhad.",
+          "highlights": [
+            "Industry visit for chapter members"
+          ],
+          "outcome": "Gave members first-hand industry exposure beyond the classroom.",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "lead-3",
+      "role": "AI Team & Workflow Lead",
+      "org": "Competition and Product Teams",
+      "period": "2025 â€“ 2026",
+      "cover": "assets/leadership/ai-ihax-best-pitch.jpg",
+      "events": [
+        {
+          "id": "lead-3-ev-1",
+          "title": "LogiWise",
+          "date": "Nov 2026",
+          "org": "AWS Cendekiawan National Bedrock Hackathon",
+          "position": "Team Leader Â· AI Developer Â· Solution Designer",
+          "contribution": "Structured the end-to-end solution and agent workflow.",
+          "highlights": [
+            "Connected document extraction, recommendations and incident classification",
+            "Kept human review central to the design"
+          ],
+          "outcome": "Project submission.",
+          "photo": "assets/project-covers/03-logiwise.webp"
+        },
+        {
+          "id": "lead-3-ev-2",
+          "title": "Jabil Tariff Co-Pilot",
+          "date": "May â€“ Jul 2026",
+          "org": "Jabil IT ECP Bootcamp 3.0",
+          "position": "Team Leader Â· AI Developer Â· System Workflow Designer",
+          "contribution": "Led the team and translated the business problem into a system workflow.",
+          "highlights": [
+            "Designed the AI-assisted processing and review flow",
+            "Aligned prototype and final presentation"
+          ],
+          "outcome": "Top 5 finalist â€” Consolation Award.",
+          "photo": "assets/project-covers/07-jabil-tariff-copilot.webp"
+        },
+        {
+          "id": "lead-3-ev-3",
+          "title": "Chin Hin AI Solutions",
+          "date": "Mar 2026",
+          "org": "Chin Hin AI Hackathon",
+          "position": "Team Leader Â· AI Developer Â· Solution Designer",
+          "contribution": "Designed two connected AI product workflows and coordinated delivery.",
+          "highlights": [
+            "AI Key Account Manager",
+            "Intelligent Procurement Planning Agent"
+          ],
+          "outcome": "Most Practical Award.",
+          "photo": "assets/project-covers/08-chin-hin-ai-hackathon.webp"
+        },
+        {
+          "id": "lead-3-ev-4",
+          "title": "EduBridge Career OS",
+          "date": "2025 â€“ 2026",
+          "org": "Product team",
+          "position": "AI Solution & Workflow Engineer",
+          "contribution": "Led AI solution and workflow delivery for a three-sided career platform.",
+          "highlights": [
+            "Connects students, employers and education stakeholders",
+            "Agentic AI workflow"
+          ],
+          "outcome": "Private project.",
+          "photo": "assets/project-covers/10-edubridge-career-os.webp"
+        },
+        {
+          "id": "lead-3-ev-5",
+          "title": "SignifyAI",
+          "date": "Jun 2025",
+          "org": "Tech4Good Challenge 2025 Â· Team No Sleep No Gain",
+          "position": "Team Leader Â· AI Solution & Workflow Developer",
+          "contribution": "Shaped the AI workflow and coordinated the finalist presentation.",
+          "highlights": [
+            "Multimodal sensing for an assistive-use scenario"
+          ],
+          "outcome": "Healthcare finalist.",
+          "photo": "assets/project-covers/09-signifyai.webp"
+        },
+        {
+          "id": "lead-3-ev-6",
+          "title": "I-HAX 24-Hour Hackathon",
+          "date": "Oct 2024",
+          "org": "Motherly â€” AI maternal-health concept",
+          "position": "Solution Developer Â· Pitch Contributor",
+          "contribution": "Helped shape the solution concept and pitch under time pressure.",
+          "highlights": [
+            "24-hour build",
+            "Technical narrative and pitch preparation"
+          ],
+          "outcome": "Best Pitching Award.",
+          "photo": "assets/leadership/ai-ihax-best-pitch.jpg"
+        }
+      ]
+    },
+    {
+      "id": "lead-4",
+      "role": "STEM & Community Facilitator",
+      "org": "Student Outreach and Field Research",
+      "period": "2024",
+      "cover": null,
+      "events": [
+        {
+          "id": "lead-4-ev-1",
+          "title": "STEM Learning at SJKC Bukit Pagar",
+          "date": "Apr 2024",
+          "org": "Student Outreach and Field Research",
+          "position": "STEM & Community Facilitator",
+          "contribution": "Organised STEM games and led a team of 10 as facilitator.",
+          "highlights": [
+            "Coordinated with teachers and organisers",
+            "Fostered creativity in young students"
+          ],
+          "outcome": "Demonstrated event coordination and team leadership.",
+          "photo": null
+        },
+        {
+          "id": "lead-4-ev-2",
+          "title": "STEM Learning at SJKC Choong Hua",
+          "date": "Apr 2024",
+          "org": "Student Outreach and Field Research",
+          "position": "STEM & Community Facilitator",
+          "contribution": "Guided primary students as an event facilitator.",
+          "highlights": [
+            "Explained complex concepts simply"
+          ],
+          "outcome": "Strengthened leadership and communication skills.",
+          "photo": null
+        },
+        {
+          "id": "lead-4-ev-3",
+          "title": "STEM & Japanese Culture, Kedah",
+          "date": "Jan 2024",
+          "org": "Student Outreach and Field Research",
+          "position": "STEM & Community Facilitator",
+          "contribution": "Combined STEM education with cultural exchange activities.",
+          "highlights": [
+            "Adapted content for different age groups"
+          ],
+          "outcome": "Bridged technology and cultural education.",
+          "photo": null
+        },
+        {
+          "id": "lead-4-ev-4",
+          "title": "New Village Survey â€” Mahang, Kedah",
+          "date": "Jan 2024",
+          "org": "Student Outreach and Field Research",
+          "position": "Research Interviewer",
+          "contribution": "Interviewed the village headman, school president and villagers.",
+          "highlights": [
+            "Compiled a comprehensive report",
+            "Edited a village promotional video"
+          ],
+          "outcome": "Enhanced interview design and reporting skills.",
+          "photo": null
+        },
+        {
+          "id": "lead-4-ev-5",
+          "title": "New Village Survey â€” Buntong",
+          "date": "Jan 2024",
+          "org": "Student Outreach and Field Research",
+          "position": "Research Interviewer",
+          "contribution": "Independently contacted the headman, mapped landmarks and ran interviews.",
+          "highlights": [
+            "Report and promotional video"
+          ],
+          "outcome": "Demonstrated independent project management.",
+          "photo": null
+        }
+      ]
+    }
+  ],
+  "explorerPaws": [
+    {
+      "id": "paw-sky",
+      "label": "The Sky",
+      "selector": "#top",
+      "corner": "tr"
+    },
+    {
+      "id": "paw-cafe",
+      "label": "Cat CafÃ©",
+      "selector": "#about",
+      "corner": "br"
+    },
+    {
+      "id": "paw-work",
+      "label": "Cloud Explorer",
+      "selector": "#work",
+      "corner": "tr"
+    },
+    {
+      "id": "paw-lab",
+      "label": "Engineering Lab",
+      "selector": "#experience",
+      "corner": "br"
+    },
+    {
+      "id": "paw-study",
+      "label": "Study Room",
+      "selector": "#stack",
+      "corner": "tr"
+    },
+    {
+      "id": "paw-gallery",
+      "label": "Memory Gallery",
+      "selector": "#leadership",
+      "corner": "br"
+    },
+    {
+      "id": "paw-trail",
+      "label": "Achievement Trail",
+      "selector": "#achievements",
+      "corner": "tr"
+    },
+    {
+      "id": "paw-academy",
+      "label": "Little Academy",
+      "selector": ".edu-storybook",
+      "corner": "br"
+    }
+  ]
+}

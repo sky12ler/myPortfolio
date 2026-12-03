@@ -842,9 +842,43 @@
   }
 
   /* =========================================================================
+     PHASE 3 — DEEP LINKS (/#vericargo) & CONNECTED TECH CHIPS (?tech=...)
+     ========================================================================= */
+  function initDeepLinksAndTechParam() {
+    if (document.body.dataset.projectSlug) return;
+    const hashSlug = (location.hash || '').replace(/^#/, '').trim();
+    if (hashSlug && projects.some(p => p.slug === hashSlug)) {
+      window.location.replace(`work/${hashSlug}/`);
+      return;
+    }
+
+    const techParam = new URLSearchParams(location.search).get('tech');
+    if (techParam) {
+      const target = techParam.toLowerCase();
+      setTimeout(() => {
+        const stackSec = document.getElementById('stack');
+        stackSec?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        const chip = [...document.querySelectorAll('.sc-m-chip')].find(b =>
+          b.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') === target ||
+          b.textContent.trim().toLowerCase() === target
+        );
+        chip?.click();
+        const cap = [...document.querySelectorAll('#stack .tool-capsule')].find(el =>
+          el.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') === target
+        );
+        if (cap) {
+          cap.classList.add('is-active');
+          cap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 280);
+    }
+  }
+
+  /* =========================================================================
      BOOT ALL ENHANCEMENTS SAFELY AFTER EXISTING CONTROLLERS
      ========================================================================= */
   function boot() {
+    initDeepLinksAndTechParam();
     initCloudPortalLinks();
     if (!document.body.dataset.projectSlug) {
       initSkillConstellation();

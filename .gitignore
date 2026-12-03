@@ -45,6 +45,12 @@ img/skyler-avatar-v3-casual.png
 # Local scratch
 tmp/
 
+# Local dependencies and credentials
+node_modules/
+.env
+.env.*
+!.env.example
+
 # Local source transcripts. The verified redacted portfolio copy is publishable.
 assets/documents/academic-transcript/*.pdf
 !assets/documents/academic-transcript/Hii-Zi-Wei-Academic-Transcript.pdf

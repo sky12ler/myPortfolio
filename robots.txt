@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tmp/
+Disallow: /tools/
+Disallow: /scripts/
+
+Sitemap: https://my-portfolio-6kce.vercel.app/sitemap.xml

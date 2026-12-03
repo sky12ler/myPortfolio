@@ -1,0 +1,147 @@
+/* ============================================================================
+   SKYLER — Phase 6: Shared-Element View Transitions, Scene Accents,
+   Subtle Desktop Cursor, Marquee Mobile Polish & Off-Screen Pausing
+   ============================================================================ */
+
+/* ---------- 1. Native Cross-Document View Transitions (Progressive) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+.project-card.is-portal-launching .project-cover img {
+  transform: scale(1.04);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Scene-Aware Category Accent Tokens ---------- */
+:root.has-scene-accents {
+  --accent-ai: #38bdf8;
+  --accent-cloud: #f59e0b;
+  --accent-data: #10b981;
+  --accent-software: #a78bfa;
+}
+
+[data-theme="light"].has-scene-accents {
+  --accent-ai: #0284c7;
+  --accent-cloud: #b45309;
+  --accent-data: #059669;
+  --accent-software: #6d28d9;
+}
+
+.has-scene-accents #work .filters button[data-filter="ai"].active,
+.has-scene-accents #stack .tech-controls button[data-tech-filter="ai"].active {
+  border-color: var(--accent-ai) !important;
+}
+.has-scene-accents #work .filters button[data-filter="cloud"].active,
+.has-scene-accents #stack .tech-controls button[data-tech-filter="cloud"].active {
+  border-color: var(--accent-cloud) !important;
+}
+.has-scene-accents #work .filters button[data-filter="data"].active,
+.has-scene-accents #stack .tech-controls button[data-tech-filter="data"].active {
+  border-color: var(--accent-data) !important;
+}
+.has-scene-accents #work .filters button[data-filter="software"].active,
+.has-scene-accents #stack .tech-controls button[data-tech-filter="software"].active {
+  border-color: var(--accent-software) !important;
+}
+
+/* ---------- 3. Genuine-Only Image Loading Skeleton ---------- */
+.p6-img-loading {
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.04) 75%);
+  background-size: 200% 100%;
+  animation: p6Shimmer 1.2s linear infinite;
+}
+
+@keyframes p6Shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---------- 4. Subtle Desktop Custom Cursor (Fine-Pointer Only) ---------- */
+.p6-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(251, 191, 36, 0.62);
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+  transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.p6-cursor-ring.is-visible { opacity: 1; }
+.p6-cursor-ring.is-hidden-input { opacity: 0 !important; }
+
+.p6-cursor-ring[data-mode="link"] {
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.p6-cursor-ring[data-mode="project"],
+.p6-cursor-ring[data-mode="inspect"],
+.p6-cursor-ring[data-mode="drag"] {
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  margin-top: -27px;
+  background: rgba(12, 20, 36, 0.78);
+  border-color: #fbbf24;
+}
+
+.p6-cursor-lbl {
+  font: 700 0.56rem/1 var(--mono, 'Space Mono', monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+[data-theme="light"] .p6-cursor-ring { border-color: rgba(180, 83, 9, 0.65); }
+[data-theme="light"] .p6-cursor-ring[data-mode="project"],
+[data-theme="light"] .p6-cursor-ring[data-mode="inspect"],
+[data-theme="light"] .p6-cursor-ring[data-mode="drag"] {
+  background: rgba(255, 252, 245, 0.92);
+  border-color: #b45309;
+}
+[data-theme="light"] .p6-cursor-lbl { color: #92400e; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .p6-cursor-ring { display: none !important; }
+}
+
+/* ---------- 5. Single-Row Mobile Ticker / Marquee Polish ---------- */
+@media (max-width: 768px) {
+  .ticker {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .ticker > div {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    gap: 18px !important;
+    font-size: 0.74rem !important;
+  }
+}
+
+/* ---------- 6. Off-Screen Section Ambient Pausing ---------- */
+.is-scene-offscreen .scene-environment *,
+.is-scene-offscreen .lh-fairy-bulbs circle {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p6-img-loading { animation: none !important; }
+  .ticker > div { animation: none !important; transform: none !important; }
+}
