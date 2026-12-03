@@ -4,10 +4,10 @@
   if (!grid || !Array.isArray(technologies)) return;
 
   const categories = [
-    { id: 'ai', label: 'AI & Machine Learning', short: 'AI & ML', code: 'MODEL / 01' },
-    { id: 'cloud', label: 'Cloud & Infrastructure', short: 'Cloud', code: 'DEPLOY / 02' },
-    { id: 'data', label: 'Data & Analytics', short: 'Data', code: 'SIGNAL / 03' },
-    { id: 'software', label: 'Software Engineering', short: 'Software', code: 'BUILD / 04' }
+    { id: 'ai', label: 'AI & Machine Learning', short: 'AI & ML', code: 'SHELF 01 · MODEL' },
+    { id: 'cloud', label: 'Cloud & Infrastructure', short: 'Cloud', code: 'SHELF 02 · DEPLOY' },
+    { id: 'data', label: 'Data & Analytics', short: 'Data', code: 'SHELF 03 · SIGNAL' },
+    { id: 'software', label: 'Software Engineering', short: 'Software', code: 'SHELF 04 · BUILD' }
   ];
 
   // Map project titles to their verified case-study detail page slugs
@@ -22,13 +22,14 @@
     return match ? match.slug : null;
   };
 
-  // Create Top-Level Collision-Aware Portal Tooltip attached to document.body
+  // Create Top-Level Collision-Aware Portal Tooltip (Desktop Instruction Label / Mobile Pocket Toolbox Drawer)
   let portal = document.getElementById('tech-portal-tooltip');
   if (!portal) {
     portal = document.createElement('div');
     portal.id = 'tech-portal-tooltip';
     portal.className = 'tech-portal-tooltip';
-    portal.setAttribute('role', 'tooltip');
+    portal.setAttribute('role', 'dialog');
+    portal.setAttribute('aria-modal', 'false');
     portal.setAttribute('aria-hidden', 'true');
     document.body.appendChild(portal);
   }
@@ -36,7 +37,9 @@
   let activeItem = null;
   let pinnedByClick = false;
   let hideTimer = 0;
-  const isCoarsePointer = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 820;
+  let touchStartY = 0;
+  const isMobileDrawer = () => window.innerWidth <= 820;
+  const isCoarsePointer = () => window.matchMedia('(pointer: coarse)').matches || isMobileDrawer();
 
   function renderPortalContent(tech, catMeta) {
     const projLinks = (tech.projects || []).map(pName => {
@@ -48,7 +51,9 @@
     }).join('');
 
     portal.dataset.category = tech.category;
+    portal.classList.toggle('is-mobile-drawer', isMobileDrawer());
     portal.innerHTML = `
+      <div class="tpt-drawer-handle" aria-hidden="true"><span></span></div>
       <div class="tpt-head">
         <span class="tpt-logo"><img src="${tech.logo}" alt="" decoding="async"></span>
         <div class="tpt-title-wrap">
@@ -71,10 +76,29 @@
     });
   }
 
+  // Swipe-down-to-close on mobile Pocket Toolbox Drawer
+  portal.addEventListener('touchstart', (e) => {
+    if (!isMobileDrawer()) return;
+    touchStartY = e.touches[0]?.clientY || 0;
+  }, { passive: true });
+  portal.addEventListener('touchend', (e) => {
+    if (!isMobileDrawer() || !touchStartY) return;
+    const dy = (e.changedTouches[0]?.clientY || 0) - touchStartY;
+    touchStartY = 0;
+    if (dy > 52) hidePortal(true);
+  }, { passive: true });
+
   function positionPortal() {
     if (!activeItem || portal.getAttribute('aria-hidden') === 'true') return;
+    if (isMobileDrawer()) {
+      portal.classList.add('is-mobile-drawer');
+      portal.style.width = '';
+      portal.style.transform = '';
+      return;
+    }
+
+    portal.classList.remove('is-mobile-drawer');
     const itemRect = activeItem.getBoundingClientRect();
-    // Hide if scrolled completely out of viewport
     if (itemRect.bottom < 64 || itemRect.top > window.innerHeight - 20) {
       hidePortal(true);
       return;
@@ -83,23 +107,18 @@
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const headerEl = document.querySelector('.site-header');
-    const dockEl = document.querySelector('.mobile-dock');
     const headerBottom = headerEl ? Math.max(60, headerEl.getBoundingClientRect().bottom) : 74;
-    const dockTop = (dockEl && getComputedStyle(dockEl).display !== 'none')
-      ? dockEl.getBoundingClientRect().top
-      : vh;
 
-    // Reserve right gutter for Sleeping Cat Hammock Scrollbar
-    const rightGutter = vw >= 1024 ? 76 : 52;
-    const safeLeft = 12;
+    const rightGutter = vw >= 1024 ? 82 : 56;
+    const safeLeft = 14;
     const safeRight = vw - rightGutter;
     const safeTop = headerBottom + 10;
-    const safeBottom = dockTop - 12;
+    const safeBottom = vh - 16;
 
-    const tipW = Math.min(310, safeRight - safeLeft);
+    const tipW = Math.min(316, safeRight - safeLeft);
     portal.style.width = `${tipW}px`;
     const tipRect = portal.getBoundingClientRect();
-    const tipH = tipRect.height || 170;
+    const tipH = tipRect.height || 176;
 
     const spaceAbove = itemRect.top - safeTop;
     const spaceBelow = safeBottom - itemRect.bottom;
@@ -111,14 +130,11 @@
       top = itemRect.bottom + 12;
     }
 
-    // Clamp vertical position inside safe viewport band
     top = Math.max(safeTop, Math.min(safeBottom - tipH, top));
-
     const itemCenterX = itemRect.left + itemRect.width * 0.5;
     let left = itemCenterX - tipW * 0.5;
     left = Math.max(safeLeft, Math.min(safeRight - tipW, left));
-
-    const arrowX = Math.max(20, Math.min(tipW - 20, itemCenterX - left));
+    const arrowX = Math.max(22, Math.min(tipW - 22, itemCenterX - left));
 
     portal.dataset.placement = placement;
     portal.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
@@ -134,6 +150,7 @@
     renderPortalContent(tech, catMeta);
     portal.setAttribute('aria-hidden', 'false');
     portal.classList.add('is-open');
+    if (isMobileDrawer()) window.SKY?.mascot?.setHammockOverlayHidden?.(true);
     positionPortal();
   }
 
@@ -145,6 +162,7 @@
       if (activeItem) activeItem.classList.remove('is-tooltip-open');
       activeItem = null;
       pinnedByClick = false;
+      window.SKY?.mascot?.setHammockOverlayHidden?.(false);
     };
     if (immediate) doHide();
     else hideTimer = setTimeout(doHide, 140);
@@ -156,7 +174,7 @@
   });
 
   window.addEventListener('scroll', () => {
-    if (activeItem) positionPortal();
+    if (activeItem && !isMobileDrawer()) positionPortal();
   }, { passive: true });
   window.addEventListener('resize', () => {
     if (activeItem) positionPortal();
@@ -174,13 +192,12 @@
   const createTechnology = (technology, index, catMeta) => {
     const item = document.createElement('article');
     const tooltipId = `tech-tooltip-${technology.category}-${index}`;
-    item.className = 'tech-item';
+    item.className = 'tech-item tool-capsule';
     item.tabIndex = 0;
     item.setAttribute('role', 'button');
     item.setAttribute('aria-describedby', tooltipId);
     item.style.setProperty('--tech-delay', `${Math.min(index * 45, 270)}ms`);
 
-    // Keep sr-only inline description for accessibility while portal handles visual floating display
     item.innerHTML = `
       <span class="tech-logo"><img src="${technology.logo}" alt="" loading="lazy" decoding="async"></span>
       <strong>${technology.name}</strong>
@@ -188,22 +205,16 @@
     `;
 
     item.addEventListener('pointerenter', () => {
-      if (!isCoarsePointer() && !pinnedByClick) {
-        showPortal(item, technology, catMeta, false);
-      }
+      if (!isCoarsePointer() && !pinnedByClick) showPortal(item, technology, catMeta, false);
     });
     item.addEventListener('pointerleave', () => {
-      if (!isCoarsePointer() && !pinnedByClick) {
-        hidePortal(false);
-      }
+      if (!isCoarsePointer() && !pinnedByClick) hidePortal(false);
     });
     item.addEventListener('focus', () => {
-      showPortal(item, technology, catMeta, false);
+      if (!isMobileDrawer()) showPortal(item, technology, catMeta, false);
     });
     item.addEventListener('blur', (e) => {
-      if (!portal.contains(e.relatedTarget) && !pinnedByClick) {
-        hidePortal(false);
-      }
+      if (!portal.contains(e.relatedTarget) && !pinnedByClick) hidePortal(false);
     });
     item.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -223,16 +234,37 @@
     return item;
   };
 
+  // Build Open Illustrated Engineering Tool Shelves (replacing card-inside-card .tech-bento)
+  grid.classList.add('tool-shelf-wall');
   categories.forEach((category, categoryIndex) => {
-    const module = document.createElement('section');
+    const shelf = document.createElement('section');
     const categoryTechnologies = technologies.filter(technology => technology.category === category.id);
-    module.className = `tech-module tech-module-${category.id} reveal`;
-    module.dataset.techCategory = category.id;
-    module.style.setProperty('--module-delay', `${categoryIndex * 70}ms`);
-    module.innerHTML = `<header class="tech-module-head"><div><span>${category.code}</span><h3>${category.label}</h3></div><b>${String(categoryTechnologies.length).padStart(2, '0')} tools</b></header><div class="tech-list"></div>`;
-    const list = module.querySelector('.tech-list');
+    shelf.className = `tech-module tool-shelf-unit tech-module-${category.id} reveal`;
+    shelf.dataset.techCategory = category.id;
+    shelf.style.setProperty('--module-delay', `${categoryIndex * 70}ms`);
+    shelf.innerHTML = `
+      <header class="shelf-nameplate">
+        <i class="snp-screw snp-screw-l" aria-hidden="true"></i>
+        <div class="snp-meta">
+          <span class="snp-code">${category.code}</span>
+          <h3>${category.label}</h3>
+        </div>
+        <b class="snp-count">${String(categoryTechnologies.length).padStart(2, '0')} TOOLS</b>
+        <i class="snp-screw snp-screw-r" aria-hidden="true"></i>
+      </header>
+      <div class="shelf-stage">
+        <div class="tech-list shelf-tools-row"></div>
+        <div class="shelf-plank" aria-hidden="true">
+          <span class="shelf-plank-top"></span>
+          <span class="shelf-plank-front"></span>
+          <span class="shelf-bracket shelf-bracket-l"></span>
+          <span class="shelf-bracket shelf-bracket-r"></span>
+        </div>
+      </div>
+    `;
+    const list = shelf.querySelector('.tech-list');
     categoryTechnologies.forEach((technology, index) => list.appendChild(createTechnology(technology, index, category)));
-    grid.appendChild(module);
+    grid.appendChild(shelf);
   });
 
   // Upgrade Technology Filters (.tech-controls) and Project Filters (.filters) into Iridescent Rainbow Soap Bubbles
@@ -244,7 +276,6 @@
     buttons.forEach((btn, idx) => {
       const key = btn.getAttribute(attrName);
       const rawText = btn.textContent.trim();
-      // Separate label and count if present
       const cleanLabel = rawText.replace(/\s+\d+$/, '').replace(/^All technologies$/i, 'All');
       const count = getCountFn ? getCountFn(key) : '';
       btn.classList.add('soap-bubble-btn');

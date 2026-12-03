@@ -358,32 +358,38 @@
     if (isDetailPage() || sessionStorage.getItem(HIDE_KEY) === '1') return;
 
     const SCENE_COMPANIONS = [
-      { selector: '#about', id: 'about', scene: 'cat-cafe', pose: 'coffee', prop: 'assets/worlds/shared/decorations/coffee-cup.webp' },
-      { selector: '#stack', id: 'stack', scene: 'study-room', pose: 'sleeping', prop: 'assets/worlds/shared/decorations/cat-bed.webp' },
-      { selector: '#work', id: 'work', scene: 'cloud-explorer', pose: 'airplane', prop: 'assets/worlds/shared/decorations/cloud.webp' },
-      { selector: '#experience', id: 'experience', scene: 'engineering-lab', pose: 'engineer', prop: 'assets/worlds/shared/decorations/open-book.webp' },
-      { selector: '#leadership', id: 'leadership', scene: 'memory-gallery', pose: 'curious', prop: 'assets/worlds/shared/decorations/plant.webp' },
-      { selector: '#achievements .achievement-panel-viewport', id: 'education-academy', scene: 'academy', pose: 'graduation', prop: 'assets/worlds/shared/decorations/books.webp' },
-      { selector: '#contact', id: 'contact', scene: 'contact-horizon', pose: 'waving', prop: 'assets/worlds/shared/decorations/mailbox.webp' }
+      { selector: '#about', id: 'about', scene: 'cat-cafe', pose: 'coffee', prop: 'assets/worlds/shared/decorations/coffee-cup.webp', tag: 'Café Table' },
+      { selector: '#stack', id: 'stack', scene: 'study-room', pose: 'sleeping', prop: 'assets/worlds/shared/decorations/cat-bed.webp', tag: 'Tool Shelf' },
+      { selector: '#work', id: 'work', scene: 'cloud-explorer', pose: 'airplane', prop: 'assets/worlds/shared/decorations/cloud.webp', tag: 'Cloud Flight' },
+      { selector: '#experience', id: 'experience', scene: 'engineering-lab', pose: 'engineer', prop: 'assets/worlds/shared/decorations/open-book.webp', tag: 'Workstation Desk' },
+      { selector: '#leadership', id: 'leadership', scene: 'memory-gallery', pose: 'curious', prop: 'assets/worlds/shared/decorations/plant.webp', tag: 'Memory Wall' },
+      { selector: '#achievements .achievement-panel-viewport', id: 'education-academy', scene: 'academy', pose: 'graduation', prop: 'assets/worlds/shared/decorations/books.webp', tag: 'Honours Study' },
+      { selector: '#contact', id: 'contact', scene: 'contact-horizon', pose: 'waving', prop: 'assets/worlds/shared/decorations/mailbox.webp', tag: 'Next Adventure' }
     ];
 
     SCENE_COMPANIONS.forEach((cfgItem) => {
       const host = document.querySelector(cfgItem.selector);
       if (!host || host.querySelector(':scope > .scene-mascot-stage')) return;
 
+      const isContactLegacy = cfgItem.id === 'contact';
       const stage = document.createElement('div');
-      stage.className = `scene-mascot-stage is-scene-${cfgItem.scene}`;
+      stage.className = isContactLegacy
+        ? `scene-mascot-stage is-scene-${cfgItem.scene}`
+        : `scene-mascot-stage is-cardless is-scene-${cfgItem.scene}`;
       stage.dataset.scene = cfgItem.scene;
       stage.dataset.pose = cfgItem.pose;
 
       const copy = getActivityCopy(cfgItem.pose);
-      const activity = document.createElement('div');
-      activity.className = 'scene-mascot-activity';
-      activity.innerHTML = `
-        <span class="scene-activity-kicker">🐾 Companion Activity</span>
-        <strong class="scene-activity-title">${copy.title}</strong>
-        <span class="scene-activity-sub">${copy.sub}</span>
-      `;
+      let activity = null;
+      if (isContactLegacy) {
+        activity = document.createElement('div');
+        activity.className = 'scene-mascot-activity';
+        activity.innerHTML = `
+          <span class="scene-activity-kicker">🐾 Companion Activity</span>
+          <strong class="scene-activity-title">${copy.title}</strong>
+          <span class="scene-activity-sub">${copy.sub}</span>
+        `;
+      }
 
       const propImg = document.createElement('img');
       propImg.className = 'scene-mascot-prop';
@@ -392,6 +398,10 @@
       propImg.loading = 'lazy';
       propImg.decoding = 'async';
 
+      const sceneCaption = document.createElement('span');
+      sceneCaption.className = 'scene-cat-note';
+      sceneCaption.textContent = cfgItem.tag;
+
       const bubble = document.createElement('div');
       bubble.className = 'sky-mascot-bubble scene-mascot-bubble';
       bubble.setAttribute('aria-live', 'polite');
@@ -399,7 +409,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'scene-mascot-btn';
-      btn.setAttribute('aria-label', `${getCharName()} (${copy.title}). Click to interact.`);
+      btn.setAttribute('aria-label', `${getCharName()} (${copy.title}). ${isContactLegacy ? 'Click' : 'Tap'} to interact.`);
       btn.innerHTML = catSVG(cfgItem.pose);
       btn.addEventListener('click', () => {
         const theme = getTheme();
@@ -414,7 +424,11 @@
         showReaction(curP, btn, bubble);
       });
 
-      stage.append(bubble, activity, propImg, btn);
+      if (isContactLegacy && activity) {
+        stage.append(bubble, activity, propImg, btn);
+      } else {
+        stage.append(bubble, propImg, btn, sceneCaption);
+      }
 
       const head = host.querySelector(':scope > .section-head');
       if (head) {
@@ -814,6 +828,10 @@
     measureHammockBounds();
   }
 
+  function setHammockOverlayHidden(hidden) {
+    hammockRoot?.classList.toggle('is-overlay-tucked', !!hidden);
+  }
+
   SKY.mascot = {
     catSVG,
     setPose,
@@ -833,7 +851,8 @@
     mountSceneCompanions,
     mountInlineMascots,
     mountHammockScrollbar,
-    measureHammockBounds
+    measureHammockBounds,
+    setHammockOverlayHidden
   };
 
   SKY.on?.('theme:change', refreshTheme);

@@ -111,76 +111,51 @@
 
   function updateBounds() {
     if (!initialized || !hero || !badge) return;
-    const cfg = P();
     const vw = window.innerWidth;
-    const margin = Math.max(16, cfg.protectMargin ?? 18);
-    const minW = cfg.minBadgeWidth ?? 124;
-
-    const useStacked = vw <= 820;
+    const useStacked = vw < 960;
 
     if (useStacked) {
       stage.classList.add('is-stacked');
       bounds.stacked = true;
       const stageRect = stage.getBoundingClientRect();
-      const targetW = Math.max(136, Math.min(196, Math.round(stageRect.width * 0.46)));
+      const targetW = Math.max(132, Math.min(194, Math.round(stageRect.width * 0.46)));
       badge.style.width = `${targetW}px`;
       const bRect = badge.getBoundingClientRect();
       bounds.badgeW = bRect.width || targetW;
       bounds.badgeH = bRect.height || targetW * 1.42;
 
-      const stageH = Math.round(bounds.badgeH + 64);
+      const stageH = Math.round(bounds.badgeH + 62);
       stage.style.height = `${stageH}px`;
 
       const tier = tierParams(vw);
       const maxRot = (tier.rot * Math.PI) / 180;
       const rotHalfW = (bounds.badgeW * 0.5) * Math.cos(maxRot) + bounds.badgeH * Math.sin(maxRot) * 0.55;
 
-      // On mobile/tablet stacked mode, keep badge on the left-center of the stage so the right side stays clear for the hero cat & hammock scrollbar
-      const usableRight = stageRect.width - (vw <= 480 ? 84 : 110);
-      const centerTarget = Math.max(rotHalfW + 14, Math.min(stageRect.width * 0.44, usableRight - rotHalfW));
+      const usableRight = stageRect.width - (vw <= 480 ? 84 : 112);
+      const centerTarget = Math.max(rotHalfW + 12, Math.min(stageRect.width * 0.42, usableRight - rotHalfW));
 
       bounds.anchorX = centerTarget;
       bounds.anchorY = 4;
-      bounds.ropeLen = 38;
-      bounds.safeMinX = rotHalfW + 10;
-      bounds.safeMaxX = Math.max(bounds.safeMinX + 8, usableRight - rotHalfW);
-      bounds.safeMinY = 14;
+      bounds.ropeLen = 36;
+      bounds.safeMinX = rotHalfW + 8;
+      bounds.safeMaxX = Math.max(bounds.safeMinX + 6, usableRight - rotHalfW);
+      bounds.safeMinY = 12;
       bounds.safeMaxY = stageH - bounds.badgeH - 6;
-      bounds.dropStartY = 14;
+      bounds.dropStartY = 12;
     } else {
       stage.classList.remove('is-stacked');
       stage.style.height = '';
       bounds.stacked = false;
 
-      const heroRect = hero.getBoundingClientRect();
-      const avatarRect = avatarEl ? avatarEl.getBoundingClientRect() : null;
-      const copyRect = copyEl ? copyEl.getBoundingClientRect() : null;
-      const discRect = disciplinesEl ? disciplinesEl.getBoundingClientRect() : null;
-      const mascotEl = hero.querySelector('.sky-mascot-companion.is-hero');
-      const mascotRect = mascotEl ? mascotEl.getBoundingClientRect() : null;
+      // In desktop 3-column Hero grid, .lanyard-stage IS Column 3 (guaranteed disjoint from Column 1 text & Column 2 avatar)
+      const stageRect = stage.getBoundingClientRect();
+      const availWidth = Math.max(148, stageRect.width);
+      const availHeight = Math.max(300, stageRect.height);
 
-      // Measure actual visible right shoulder edge of the avatar figure (inner 78% of object-fit:contain box)
-      const avatarRight = avatarRect ? ((avatarRect.left - heroRect.left) + avatarRect.width * 0.78) : heroRect.width * 0.66;
-      const copyRight = copyRect ? (copyRect.right - heroRect.left) : heroRect.width * 0.43;
-
-      const topClear = (headerEl ? headerEl.offsetHeight : 74) + 12;
-      let bottomLimit = discRect ? (discRect.top - heroRect.top - 16) : (heroRect.height - 110);
-      if (mascotRect && mascotRect.width > 0 && (mascotRect.top - heroRect.top) > topClear + 180) {
-        bottomLimit = Math.min(bottomLimit, mascotRect.top - heroRect.top - 12);
-      }
-
-      // Reserve 74px on the right edge for the Sleeping Cat Hammock Scrollbar gutter
-      const rightGutter = vw >= 1280 ? 82 : 68;
-      const availLeft = Math.max(avatarRight + margin, copyRight + margin, heroRect.width * 0.68);
-      const availRight = heroRect.width - rightGutter;
-      const availWidth = Math.max(120, availRight - availLeft);
-      const availHeight = Math.max(220, bottomLimit - topClear);
-
-      // Scale badge width to fitboth available width AND available vertical height above the hero mascot
-      const preferredW = vw >= 1600 ? 226 : vw >= 1360 ? 204 : vw >= 1180 ? 184 : 152;
-      const maxByWidth = Math.floor(availWidth * 0.86);
-      const maxByHeight = Math.floor((availHeight - 48) / 1.44);
-      const targetW = Math.max(116, Math.min(preferredW, maxByWidth, maxByHeight));
+      const preferredW = vw >= 1600 ? 220 : vw >= 1360 ? 200 : vw >= 1180 ? 182 : 162;
+      const maxByWidth = Math.floor((availWidth - 16) * 0.88);
+      const maxByHeight = Math.floor((availHeight - 150) / 1.44);
+      const targetW = Math.max(122, Math.min(preferredW, maxByWidth, maxByHeight));
       badge.style.width = `${targetW}px`;
 
       const bRect = badge.getBoundingClientRect();
@@ -189,15 +164,17 @@
 
       const tier = tierParams(vw);
       const maxRot = (tier.rot * Math.PI) / 180;
-      const rotHalfW = (bounds.badgeW * 0.5) * Math.cos(maxRot) + bounds.badgeH * Math.sin(maxRot) * 0.55;
+      const rotHalfW = (bounds.badgeW * 0.5) * Math.cos(maxRot) + bounds.badgeH * Math.sin(maxRot) * 0.52;
 
-      bounds.safeMinX = availLeft + rotHalfW + 4;
-      bounds.safeMaxX = Math.max(bounds.safeMinX + 4, availRight - rotHalfW - 4);
+      bounds.safeMinX = Math.min(availWidth * 0.5, rotHalfW + 6);
+      bounds.safeMaxX = Math.max(bounds.safeMinX + 4, availWidth - rotHalfW - 6);
       bounds.anchorX = (bounds.safeMinX + bounds.safeMaxX) * 0.5;
-      bounds.anchorY = topClear;
+      bounds.anchorY = 4;
 
-      const maxRope = Math.max(32, bottomLimit - bounds.anchorY - bounds.badgeH - 8);
-      const idealRope = Math.min(72, Math.max(34, availHeight * 0.16));
+      // Leave 136px at the bottom of Column 3 for the Hero Oreny/Bluey companion
+      const bottomLimit = Math.max(bounds.badgeH + 46, availHeight - 136);
+      const maxRope = Math.max(30, bottomLimit - bounds.anchorY - bounds.badgeH - 8);
+      const idealRope = Math.min(64, Math.max(32, availHeight * 0.12));
       bounds.ropeLen = Math.min(idealRope, maxRope);
       bounds.safeMinY = bounds.anchorY + 12;
       bounds.safeMaxY = Math.max(bounds.safeMinY + 6, bottomLimit - bounds.badgeH - 4);

@@ -1,6 +1,6 @@
-/* Leadership section: 3D flip cards + in-place expandable highlights gallery.
- * Progressive enhancement over the existing .leadership-card markup in home.html,
- * so the verified card copy stays the single source of truth. */
+/* Leadership section: 3D Hanging Flip Cards + Authoritative Memory-Gallery Overlay Controller.
+ * Preserves the original 4 Hanging Flip Cards and verified window.LEADERSHIP_DATA.
+ * State lifecycle: closed -> category -> event -> lightbox (each layer independently reversible). */
 (() => {
   const section = document.getElementById('leadership');
   const grid = section && section.querySelector('.leadership-grid');
@@ -9,15 +9,12 @@
 
   const cards = Array.from(grid.querySelectorAll('.leadership-card'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const EASE = 'cubic-bezier(.22,.8,.2,1)';
-  const T = { open: 640, slide: 380, fade: 200 };
-  const dur = (ms) => (reduceMotion.matches ? 0 : ms);
   const pad = (n) => String(n).padStart(2, '0');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   const CHEV = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d === 'prev' ? 'M15 5 8 12l7 7' : 'm9 5 7 7-7 7'}"/></svg>`;
 
-  /* ---------- 1. Upgrade cards into flip cards ---------- */
+  /* ---------- 1. Upgrade original 4 cards into 3D Hanging Flip Cards ---------- */
   cards.forEach((card, i) => {
     const info = data[i];
     if (!info) return;
@@ -36,10 +33,9 @@
         <p class="lead-back-meta">${pad(i + 1)} / ${esc(info.period)}</p>
         <h4>${esc(info.back.label)}</h4>
         <p class="lead-back-org">${esc(info.org)}</p>
-        <span class="lead-explore">Explore Highlights ${ARROW}</span>
+        <span class="lead-explore">Explore Highlights · ${info.events.length} Events ${ARROW}</span>
       </div>`;
 
-    // Touch devices: visible photo preview on the front, no hover required.
     const preview = document.createElement('span');
     preview.className = 'lead-preview';
     preview.innerHTML = `${info.back.src ? `<img src="${esc(info.back.src)}" alt="" loading="lazy" decoding="async">` : '<i></i>'}<span>Explore Highlights · ${info.events.length} events</span>${ARROW}`;
@@ -54,205 +50,397 @@
     card.setAttribute('role', 'button');
     card.setAttribute('aria-expanded', 'false');
     card.setAttribute('aria-controls', 'leadership-gallery');
-    card.setAttribute('aria-label', `${info.role}, ${info.org}. Open leadership highlights gallery`);
-    card.addEventListener('click', () => open(i));
+    card.setAttribute('aria-label', `${info.role}, ${info.org}. Open leadership highlights`);
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCategory(i, card);
+    });
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCategory(i, card);
+      }
     });
   });
 
-  /* ---------- 2. Gallery ---------- */
-  let state = null; // { i, idx, el, card, busy }
+  /* ---------- 2. Authoritative Single-Portal Overlay State Controller ---------- */
+  // States: view = 'closed' | 'category' | 'event' | 'lightbox'
+  const ctrl = {
+    view: 'closed',
+    catIdx: -1,
+    eventIdx: 0,
+    triggerCard: null,
+    savedScrollY: 0,
+    projectorTimer: 0,
+    root: null,
+    backdrop: null,
+    shell: null,
+    lightbox: null
+  };
 
-  function mediaHTML(ev, n) {
-    if (ev.photo) {
-      return `<figure class="lg-media${ev.contain ? ' is-contain' : ''}">
-        <img src="${esc(ev.photo)}" alt="${esc(ev.alt || ev.title)}" decoding="async">
-        <figcaption>${esc(ev.photoNote || '')}</figcaption></figure>`;
+  function ensurePortal() {
+    if (ctrl.root && document.body.contains(ctrl.root)) return;
+    // Remove any stale duplicate portal if present
+    document.querySelectorAll('.lg-overlay-root').forEach(n => n.remove());
+
+    const root = document.createElement('div');
+    root.className = 'lg-overlay-root';
+    root.id = 'leadership-gallery';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Leadership highlights');
+    root.hidden = true;
+
+    root.innerHTML = `
+      <div class="lg-backdrop" data-lg-backdrop></div>
+      <div class="lg-modal-shell" data-lg-shell tabindex="-1">
+        <div class="lg-projector-beam" aria-hidden="true"></div>
+        <div class="lg-topbar">
+          <div class="lg-nav-group">
+            <button type="button" class="lg-nav-btn lg-back-events" data-lg-action="back-events" hidden>← Back to Events</button>
+            <button type="button" class="lg-nav-btn lg-back-cards" data-lg-action="close-all">← Back to Leadership</button>
+          </div>
+          <button type="button" class="lg-close-btn" data-lg-action="close-all" aria-label="Close Leadership view">
+            <span>Close</span><b aria-hidden="true">×</b>
+          </button>
+        </div>
+        <div class="lg-body" data-lg-body></div>
+      </div>
+      <div class="lg-lightbox" data-lg-lightbox hidden role="dialog" aria-modal="true" aria-label="Enlarged event photograph">
+        <div class="lg-lb-backdrop" data-lg-action="close-lightbox"></div>
+        <figure class="lg-lb-frame">
+          <button type="button" class="lg-lb-close" data-lg-action="close-lightbox" aria-label="Close enlarged photograph">Close ×</button>
+          <img class="lg-lb-img" src="" alt="">
+          <figcaption class="lg-lb-cap"></figcaption>
+        </figure>
+      </div>
+    `;
+
+    document.body.appendChild(root);
+    ctrl.root = root;
+    ctrl.backdrop = root.querySelector('[data-lg-backdrop]');
+    ctrl.shell = root.querySelector('[data-lg-shell]');
+    ctrl.lightbox = root.querySelector('[data-lg-lightbox]');
+
+    // Click outside active modal shell -> dismiss active layer
+    ctrl.backdrop.addEventListener('click', (e) => {
+      if (e.target === ctrl.backdrop) {
+        if (ctrl.view === 'event') backToCategory();
+        else closeAll();
+      }
+    });
+
+    // Delegated button actions inside portal (never blocked by animations)
+    root.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-lg-action]');
+      if (!actionEl) return;
+      e.stopPropagation();
+      const act = actionEl.dataset.lgAction;
+      if (act === 'close-all') closeAll();
+      else if (act === 'back-events') backToCategory();
+      else if (act === 'close-lightbox') closeLightbox();
+      else if (act === 'open-event') openEvent(Number(actionEl.dataset.evIdx));
+      else if (act === 'step-event') stepEvent(Number(actionEl.dataset.dir));
+      else if (act === 'open-lightbox') openLightbox();
+      else if (act === 'switch-cat') openCategory(Number(actionEl.dataset.catIdx), cards[Number(actionEl.dataset.catIdx)]);
+    });
+
+    // Touch swipe on Film Reel / Event stage without accidentally dismissing modal
+    let sx = 0, sy = 0;
+    ctrl.shell.addEventListener('touchstart', (e) => {
+      if (ctrl.view !== 'event') return;
+      sx = e.touches[0]?.clientX || 0;
+      sy = e.touches[0]?.clientY || 0;
+    }, { passive: true });
+    ctrl.shell.addEventListener('touchend', (e) => {
+      if (ctrl.view !== 'event' || !sx) return;
+      if (e.target.closest('.lg-filmreel-strip')) return; // let native filmstrip horizontal scroll work
+      const dx = (e.changedTouches[0]?.clientX || 0) - sx;
+      const dy = (e.changedTouches[0]?.clientY || 0) - sy;
+      sx = 0;
+      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepEvent(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
+  function lockBodyScroll(lock) {
+    if (lock) {
+      document.documentElement.classList.add('lg-scroll-locked');
+      document.body.classList.add('lg-scroll-locked');
+      window.SKY?.mascot?.setHammockOverlayHidden?.(true);
+    } else {
+      document.documentElement.classList.remove('lg-scroll-locked');
+      document.body.classList.remove('lg-scroll-locked');
+      window.SKY?.mascot?.setHammockOverlayHidden?.(false);
     }
-    return `<figure class="lg-media is-fallback" role="img" aria-label="${esc(ev.title)}">
-      <span class="lg-fb-num">${pad(n)}</span>
-      <span class="lg-fb-title">${esc(ev.title)}</span>
-      <span class="lg-fb-date">${esc(ev.date)}</span>
-      <figcaption>No public event photograph</figcaption></figure>`;
   }
 
-  function detailHTML(info, ev) {
-    return `<article class="lg-detail">
-      <p class="lg-date">${esc(ev.date)}</p>
-      <h4>${esc(ev.title)}</h4>
-      <p class="lg-org">${esc(ev.org || info.org)}</p>
-      <dl>
-        <div><dt>Position</dt><dd>${esc(ev.position || info.role)}</dd></div>
-        <div><dt>Contribution</dt><dd>${esc(ev.contribution)}</dd></div>
-      </dl>
-      <ul>${ev.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-      <p class="lg-outcome"><span>Outcome</span>${esc(ev.outcome)}</p>
-    </article>`;
+  function triggerProjectorReveal() {
+    clearTimeout(ctrl.projectorTimer);
+    if (!ctrl.shell) return;
+    ctrl.shell.classList.remove('is-projector-active');
+    if (reduceMotion.matches) return;
+    void ctrl.shell.offsetWidth;
+    ctrl.shell.classList.add('is-projector-active');
+    ctrl.projectorTimer = setTimeout(() => {
+      ctrl.shell?.classList.remove('is-projector-active');
+    }, 480);
   }
 
-  function buildGallery(i) {
-    const info = data[i];
-    const total = info.events.length;
-    const el = document.createElement('section');
-    el.className = 'lead-gallery';
-    el.id = 'leadership-gallery';
-    el.setAttribute('aria-roledescription', 'carousel');
-    el.setAttribute('aria-label', `${info.role} highlights`);
-    el.innerHTML = `
-      <div class="lg-stage" aria-live="off"></div>
-      <div class="lg-side">
-        <header class="lg-head">
-          <p class="lg-kicker">Leadership Highlights</p>
+  function syncTopbar() {
+    if (!ctrl.root) return;
+    const backEv = ctrl.root.querySelector('.lg-back-events');
+    const backCards = ctrl.root.querySelector('.lg-back-cards');
+    if (backEv) backEv.hidden = ctrl.view !== 'event';
+    if (backCards) backCards.textContent = ctrl.view === 'event' ? 'All Leadership Cards' : '← Back to Leadership';
+  }
+
+  /* ---------- 3. Render Category Event Collection ---------- */
+  function renderCategory() {
+    const info = data[ctrl.catIdx];
+    const body = ctrl.root.querySelector('[data-lg-body]');
+    if (!info || !body) return;
+
+    const catTabs = data.map((d, idx) => `
+      <button type="button" class="lg-cat-pill${idx === ctrl.catIdx ? ' is-active' : ''}" data-lg-action="switch-cat" data-cat-idx="${idx}">
+        <span>${pad(idx + 1)}</span> ${esc(d.role)}
+      </button>
+    `).join('');
+
+    const cardsHTML = info.events.map((ev, idx) => `
+      <button type="button" class="lg-ev-card" data-lg-action="open-event" data-ev-idx="${idx}">
+        <div class="lg-ev-thumb${ev.photo ? '' : ' is-fallback'}">
+          ${ev.photo
+            ? `<img src="${esc(ev.photo)}" alt="${esc(ev.alt || ev.title)}" loading="lazy" decoding="async" onerror="this.closest('.lg-ev-thumb').classList.add('is-fallback');this.remove();">`
+            : `<span class="lg-ev-num">${pad(idx + 1)}</span>`}
+          <span class="lg-ev-badge">${pad(idx + 1)} / ${pad(info.events.length)}</span>
+        </div>
+        <div class="lg-ev-copy">
+          <span class="lg-ev-date">${esc(ev.date)}</span>
+          <h4>${esc(ev.title)}</h4>
+          <p>${esc(ev.contribution)}</p>
+          <span class="lg-ev-cta">Open Event &amp; Film Reel ${ARROW}</span>
+        </div>
+      </button>
+    `).join('');
+
+    body.innerHTML = `
+      <div class="lg-category-view">
+        <header class="lg-cat-header">
+          <p class="lg-kicker">MEMORY GALLERY · LEADERSHIP CATEGORY ${pad(ctrl.catIdx + 1)}</p>
           <h3>${esc(info.role)}</h3>
           <p class="lg-meta">${esc(info.org)} <b>·</b> ${esc(info.period)}</p>
+          <div class="lg-cat-switcher" role="navigation" aria-label="Switch leadership category">${catTabs}</div>
         </header>
-        <div class="lg-details" aria-live="polite"></div>
+        <div class="lg-ev-grid">${cardsHTML}</div>
       </div>
-      <div class="lg-controls">
-        <button type="button" class="lg-arrow" data-dir="-1" aria-label="Previous event">${CHEV('prev')}</button>
-        <p class="lg-count"><b>01</b> / ${pad(total)}</p>
-        <div class="lg-dots" role="tablist" aria-label="Choose event">
-          ${info.events.map((ev, n) => `<button type="button" role="tab" aria-label="${esc(ev.title)}" data-go="${n}"></button>`).join('')}
+    `;
+    syncTopbar();
+    ctrl.shell.scrollTop = 0;
+  }
+
+  /* ---------- 4. Render Individual Event + Film Reel Gallery ---------- */
+  function renderEvent() {
+    const info = data[ctrl.catIdx];
+    const ev = info?.events?.[ctrl.eventIdx];
+    const body = ctrl.root.querySelector('[data-lg-body]');
+    if (!info || !ev || !body) return;
+
+    const total = info.events.length;
+    const mediaHTML = ev.photo
+      ? `<button type="button" class="lg-photo-stage${ev.contain ? ' is-contain' : ''}" data-lg-action="open-lightbox" aria-label="Enlarge photograph of ${esc(ev.title)}">
+           <img src="${esc(ev.photo)}" alt="${esc(ev.alt || ev.title)}" decoding="async" onerror="this.closest('.lg-photo-stage').classList.add('is-img-failed');this.remove();">
+           <span class="lg-photo-zoom-pill">🔍 Tap to Enlarge</span>
+           ${ev.photoNote ? `<span class="lg-photo-cap">${esc(ev.photoNote)}</span>` : ''}
+         </button>`
+      : `<div class="lg-photo-stage is-fallback" role="img" aria-label="${esc(ev.title)}">
+           <span class="lg-fb-num">${pad(ctrl.eventIdx + 1)}</span>
+           <strong class="lg-fb-title">${esc(ev.title)}</strong>
+           <span class="lg-fb-date">${esc(ev.date)}</span>
+           <span class="lg-photo-cap">Verified leadership record · No public event photograph</span>
+         </div>`;
+
+    const reelFrames = info.events.map((item, idx) => `
+      <button type="button" class="lg-reel-frame${idx === ctrl.eventIdx ? ' is-active' : ''}" data-lg-action="open-event" data-ev-idx="${idx}" aria-current="${idx === ctrl.eventIdx ? 'true' : 'false'}">
+        <span class="lg-reel-thumb${item.photo ? '' : ' is-fallback'}">
+          ${item.photo
+            ? `<img src="${esc(item.photo)}" alt="" loading="lazy" decoding="async" onerror="this.remove();">`
+            : `<b>${pad(idx + 1)}</b>`}
+        </span>
+        <span class="lg-reel-title">${esc(item.title)}</span>
+      </button>
+    `).join('');
+
+    body.innerHTML = `
+      <div class="lg-event-layout">
+        <div class="lg-visual-col">
+          ${mediaHTML}
+          <div class="lg-filmreel-box" aria-label="Event Film Reel Gallery">
+            <div class="lg-reel-head">
+              <span class="lg-reel-kicker">🎞 FILM REEL GALLERY · ${pad(ctrl.eventIdx + 1)} / ${pad(total)}</span>
+              <div class="lg-reel-arrows">
+                <button type="button" class="lg-arrow-btn" data-lg-action="step-event" data-dir="-1" aria-label="Previous event">${CHEV('prev')}</button>
+                <button type="button" class="lg-arrow-btn" data-lg-action="step-event" data-dir="1" aria-label="Next event">${CHEV('next')}</button>
+              </div>
+            </div>
+            <div class="lg-filmreel-strip" role="list">${reelFrames}</div>
+          </div>
         </div>
-        <button type="button" class="lg-arrow" data-dir="1" aria-label="Next event">${CHEV('next')}</button>
+
+        <article class="lg-info-col">
+          <p class="lg-kicker">${esc(info.role)} · ${esc(ev.date)}</p>
+          <h3 class="lg-ev-title">${esc(ev.title)}</h3>
+          <p class="lg-ev-org">${esc(ev.org || info.org)}</p>
+
+          <dl class="lg-dl">
+            <div><dt>Position</dt><dd>${esc(ev.position || info.role)}</dd></div>
+            <div><dt>Contribution</dt><dd>${esc(ev.contribution)}</dd></div>
+          </dl>
+
+          <div class="lg-highlights-block">
+            <span class="lg-sub-label">Key Contributions &amp; Highlights</span>
+            <ul class="lg-highlights-list">${(ev.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+          </div>
+
+          <p class="lg-outcome-box"><span>Outcome</span>${esc(ev.outcome)}</p>
+
+          <div class="lg-event-footer-nav">
+            <button type="button" class="lg-step-pill" data-lg-action="step-event" data-dir="-1">‹ Previous Event</button>
+            <button type="button" class="lg-step-pill" data-lg-action="step-event" data-dir="1">Next Event ›</button>
+          </div>
+        </article>
       </div>
-      <button type="button" class="lg-close" aria-label="Close gallery">Close Gallery <span aria-hidden="true">×</span></button>`;
+    `;
 
-    el.querySelector('.lg-close').addEventListener('click', close);
-    el.querySelectorAll('.lg-arrow').forEach((b) => b.addEventListener('click', () => step(+b.dataset.dir)));
-    el.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
+    syncTopbar();
+    triggerProjectorReveal();
 
-    // Swipe
-    let sx = 0, sy = 0;
-    el.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    el.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
-    }, { passive: true });
-    return el;
+    // Scroll active filmstrip thumbnail into view gently
+    body.querySelector('.lg-reel-frame.is-active')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    window.SKY?.mascot?.reactTo?.('leadership', 'curious', `Viewing ${ev.title}!`);
   }
 
-  function renderSlide(idx, dir) {
-    const { el, i } = state;
-    const info = data[i];
-    const ev = info.events[idx];
-    const stage = el.querySelector('.lg-stage');
-    const details = el.querySelector('.lg-details');
-    const oldM = stage.lastElementChild, oldD = details.lastElementChild;
-
-    stage.insertAdjacentHTML('beforeend', mediaHTML(ev, idx + 1));
-    details.insertAdjacentHTML('beforeend', detailHTML(info, ev));
-    const newM = stage.lastElementChild, newD = details.lastElementChild;
-
-    el.querySelector('.lg-count b').textContent = pad(idx + 1);
-    el.querySelectorAll('[data-go]').forEach((b, n) => {
-      b.setAttribute('aria-selected', String(n === idx));
-      b.classList.toggle('is-active', n === idx);
-    });
-
-    const d = dur(T.slide);
-    if (dir && d) {
-      const x = 7 * dir;
-      [[oldM, newM, x], [oldD, newD, x * 0.5]].forEach(([o, n, dx]) => {
-        if (o) o.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${-dx}%)`, opacity: 0 }], { duration: d, easing: EASE, fill: 'forwards' }).onfinish = () => o.remove();
-        n.animate([{ transform: `translateX(${dx}%)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: d, easing: EASE });
-      });
-    } else { oldM && oldM.remove(); oldD && oldD.remove(); }
-
-    // Preload neighbours only (secondary photos stay lazy).
-    [-1, 1].forEach((o) => {
-      const p = info.events[(idx + o + info.events.length) % info.events.length].photo;
-      if (p) { const im = new Image(); im.decoding = 'async'; im.src = p; }
-    });
+  /* ---------- 5. Public Lifecycle Transitions ---------- */
+  function openCategory(catIdx, cardEl) {
+    if (!data[catIdx]) return;
+    ensurePortal();
+    if (ctrl.view === 'closed') {
+      ctrl.savedScrollY = window.scrollY;
+      ctrl.triggerCard = cardEl || cards[catIdx] || null;
+      grid.classList.add('lh-paused');
+      lockBodyScroll(true);
+      document.addEventListener('keydown', onKey);
+    }
+    cards.forEach((c, idx) => c.setAttribute('aria-expanded', String(idx === catIdx)));
+    ctrl.catIdx = catIdx;
+    ctrl.eventIdx = 0;
+    ctrl.view = 'category';
+    ctrl.lightbox.hidden = true;
+    ctrl.root.hidden = false;
+    ctrl.root.classList.add('is-open');
+    renderCategory();
+    ctrl.root.querySelector('.lg-close-btn')?.focus({ preventScroll: true });
   }
 
-  function go(idx) {
-    if (!state || state.busy || idx === state.idx) return;
-    const dir = idx > state.idx ? 1 : -1;
-    state.idx = idx;
-    renderSlide(idx, dir);
-  }
-  function step(dir) {
-    if (!state || state.busy) return;
-    const n = data[state.i].events.length;
-    state.idx = (state.idx + dir + n) % n;
-    renderSlide(state.idx, dir);
+  function openEvent(evIdx) {
+    const info = data[ctrl.catIdx];
+    if (!info) return;
+    const total = info.events.length;
+    ctrl.eventIdx = ((evIdx % total) + total) % total;
+    ctrl.view = 'event';
+    ctrl.lightbox.hidden = true;
+    renderEvent();
   }
 
-  const clip = (c, h, w) => `inset(${c.t}px ${w - c.l - c.w}px ${h - c.t - c.h}px ${c.l}px round 2px)`;
-
-  function open(i) {
-    if (state) return;
-    const card = cards[i];
-    const g = grid.getBoundingClientRect();
-    const cr = card.getBoundingClientRect();
-    const c = { t: cr.top - g.top, l: cr.left - g.left, w: cr.width, h: cr.height };
-    const h0 = g.height;
-
-    state = { i, idx: 0, card, busy: true, el: buildGallery(i) };
-    const el = state.el;
-    grid.style.height = `${h0}px`;
-    card.classList.add('is-source');
-    card.setAttribute('aria-expanded', 'true');
-    grid.classList.add('lead-open');
-    grid.appendChild(el);
-    renderSlide(0, 0);
-
-    const h1 = el.offsetHeight;
-    const d = dur(T.open);
-    grid.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: d, easing: EASE });
-    grid.style.height = `${h1}px`;
-    const a = el.animate([{ clipPath: clip(c, h1, g.width) }, { clipPath: 'inset(0px 0px 0px 0px round 2px)' }], { duration: d, easing: EASE });
-    setTimeout(() => el.classList.add('is-ready'), d * 0.45);
-
-    a.onfinish = () => {
-      grid.classList.add('lead-settled');
-      grid.style.height = '';
-      state.busy = false;
-      el.querySelector('.lg-close').focus({ preventScroll: true });
-      const r = el.getBoundingClientRect();
-      if (r.top < 90 || r.top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    };
-    document.addEventListener('keydown', onKey);
+  function stepEvent(dir) {
+    if (ctrl.view !== 'event') return;
+    openEvent(ctrl.eventIdx + dir);
   }
 
-  function close() {
-    if (!state || state.busy) return;
-    state.busy = true;
-    const { el, card } = state;
-    el.classList.remove('is-ready');
-    const hNow = grid.offsetHeight;
-    grid.style.height = `${hNow}px`;
-    grid.classList.remove('lead-settled'); // cards return to layout (still invisible)
+  function backToCategory() {
+    if (ctrl.view === 'closed') return;
+    clearTimeout(ctrl.projectorTimer);
+    ctrl.shell?.classList.remove('is-projector-active');
+    ctrl.lightbox.hidden = true;
+    ctrl.view = 'category';
+    renderCategory();
+  }
 
-    const g = grid.getBoundingClientRect();
-    const cr = card.getBoundingClientRect();
-    const c = { t: cr.top - g.top, l: cr.left - g.left, w: cr.width, h: cr.height };
-    const h0 = Math.max(...cards.map((k) => k.getBoundingClientRect().bottom)) - g.top;
-    const d = dur(T.open);
+  function openLightbox() {
+    const ev = data[ctrl.catIdx]?.events?.[ctrl.eventIdx];
+    if (!ev || !ev.photo || !ctrl.lightbox) return;
+    const img = ctrl.lightbox.querySelector('.lg-lb-img');
+    const cap = ctrl.lightbox.querySelector('.lg-lb-cap');
+    img.src = ev.photo;
+    img.alt = ev.alt || ev.title;
+    cap.textContent = ev.photoNote ? `${ev.title} — ${ev.photoNote}` : ev.title;
+    ctrl.view = 'lightbox';
+    ctrl.lightbox.hidden = false;
+    ctrl.lightbox.querySelector('.lg-lb-close')?.focus({ preventScroll: true });
+  }
 
-    setTimeout(() => {
-      grid.animate([{ height: `${hNow}px` }, { height: `${h0}px` }], { duration: d, easing: EASE });
-      grid.style.height = `${h0}px`;
-      const a = el.animate([{ clipPath: 'inset(0px 0px 0px 0px round 2px)' }, { clipPath: clip(c, hNow, g.width) }], { duration: d, easing: EASE, fill: 'forwards' });
-      a.onfinish = () => {
-        el.remove();
-        grid.classList.remove('lead-open');
-        card.classList.remove('is-source');
-        card.setAttribute('aria-expanded', 'false');
-        grid.style.height = '';
-        card.focus({ preventScroll: true });
-        state = null;
-      };
-    }, dur(T.fade));
+  function closeLightbox() {
+    if (!ctrl.lightbox) return;
+    ctrl.lightbox.hidden = true;
+    if (ctrl.view === 'lightbox') {
+      ctrl.view = 'event';
+      ctrl.root?.querySelector('.lg-photo-stage')?.focus({ preventScroll: true });
+    }
+  }
+
+  function closeAll() {
+    clearTimeout(ctrl.projectorTimer);
+    if (ctrl.shell) ctrl.shell.classList.remove('is-projector-active');
+    if (ctrl.lightbox) ctrl.lightbox.hidden = true;
+    if (ctrl.root) {
+      ctrl.root.classList.remove('is-open');
+      ctrl.root.hidden = true;
+    }
+    cards.forEach(c => c.setAttribute('aria-expanded', 'false'));
+    grid.classList.remove('lh-paused', 'lead-open', 'lead-settled');
+    grid.style.height = '';
+    lockBodyScroll(false);
     document.removeEventListener('keydown', onKey);
+
+    const prevCard = ctrl.triggerCard;
+    const prevY = ctrl.savedScrollY;
+    ctrl.view = 'closed';
+    ctrl.catIdx = -1;
+    ctrl.triggerCard = null;
+
+    if (typeof prevY === 'number' && Math.abs(window.scrollY - prevY) > 40) {
+      window.scrollTo({ top: prevY, behavior: 'instant' });
+    }
+    prevCard?.focus({ preventScroll: true });
   }
 
   function onKey(e) {
-    if (!state) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (ctrl.view === 'closed') return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (ctrl.view === 'lightbox') closeLightbox();
+      else if (ctrl.view === 'event') backToCategory();
+      else closeAll();
+    } else if (ctrl.view === 'event' && e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepEvent(1);
+    } else if (ctrl.view === 'event' && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepEvent(-1);
+    }
   }
+
+  // Expose clean inspection API for tests & debugging
+  window.SKY = window.SKY || {};
+  window.SKY.leadership = {
+    openCategory,
+    openEvent,
+    backToCategory,
+    openLightbox,
+    closeLightbox,
+    closeAll,
+    getState: () => ({ view: ctrl.view, catIdx: ctrl.catIdx, eventIdx: ctrl.eventIdx })
+  };
 })();
